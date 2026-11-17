@@ -1,0 +1,1219 @@
+/**
+ * ==============================================================================
+ * PORTAL WEB UPTD PSDA WILAYAH SUNGAI CILIWUNG - CISADANE
+ * DINAS SUMBER DAYA AIR PROVINSI JAWA BARAT
+ * ------------------------------------------------------------------------------
+ * File: js/app.js
+ * Deskripsi: Logika Halaman Utama Publik Multi-View SPA
+ * - Switch Public Views (Halaman Terpisah, Bukan Mode Gulir)
+ * - Auto-Slider Foto Beranda (Maksimal 5 Foto, Siklus 2 Detik)
+ * - Auto-Slider Foto Fasilitas Kantor di Profil (Siklus 2 Detik)
+ * - Carousel Pegawai Bergulir Halus (Siklus 2 Detik)
+ * - Pemantauan Real-time Tinggi Muka Air (Katulampa & Empang)
+ * - Chart.js Visualisasi Historis Elevasi Air
+ * - Efek Partikel Air Canvas
+ * - Modal Satuan Pelayanan & Layanan Publik (Pengaduan, Narasumber, PKL)
+ * ==============================================================================
+ */
+
+// Global State & Timers
+let currentPSDAData = null;
+let tmaChartInstance = null;
+let heroSlideTimer = null;
+let currentHeroSlideIndex = 0;
+let profilSlideTimer = null;
+let currentProfilSlideIndex = 0;
+let pegawaiSlideTimer = null;
+let currentPegawaiSlideIndex = 0;
+let uploadedFileObject = null;
+
+/**
+ * Inisialisasi Aplikasi Saat DOM Selesai Dimuat
+ */
+document.addEventListener('DOMContentLoaded', async () => {
+  // 1. Muat master data (LocalStorage / Fallback JSON / API)
+  currentPSDAData = await syncWithServerPHP();
+
+  // 2. Render seluruh komponen
+  renderKontakTopbar();
+  renderHeroContent();
+  initHeroSlider();
+  initWaterParticleCanvas();
+  renderTMACards();
+  initTMAChart();
+  initProfilSlider();
+  renderProfilOrganisasi();
+  initPegawaiSlider();
+  renderWilayahLayanan();
+  renderBeritaPublik();
+  setupDragAndDrop();
+
+  // 3. Inisialisasi Ticker Jam Real-time
+  setInterval(updateLiveClock, 1000);
+  updateLiveClock();
+
+  // 4. Deteksi URL Hash untuk Routing Multi-View SPA (e.g. #tma, #profil)
+  initViewRouting();
+
+  // 5. Polling otomatis ke server setiap 60 detik untuk sinkronisasi TMA & konten
+  setInterval(async () => {
+    const freshData = await fetchPSDAData();
+    if (freshData && freshData.monitoringTMA && freshData.monitoringTMA.length) {
+      currentPSDAData = freshData;
+      renderTMACards();
+      updateTMAChart();
+    }
+  }, 60000);
+
+  window.addEventListener('psdaDataUpdated', (event) => {
+    currentPSDAData = event.detail;
+    refreshAllViews();
+  });
+});
+
+/**
+ * ------------------------------------------------------------------------------
+ * MULTI-VIEW SPA SWITCHER (Halaman Terpisah, Bukan Mode Gulir)
+ * ------------------------------------------------------------------------------
+ */
+function switchPublicView(viewName) {
+  const validViews = ['beranda', 'tma', 'profil', 'wilayah', 'layanan', 'berita', 'kontak'];
+  const target = validViews.includes(viewName) ? viewName : 'beranda';
+
+  // Sembunyikan semua panel view dan tampilkan view terpilih
+  document.querySelectorAll('.view-panel').forEach((panel) => {
+    panel.classList.remove('active');
+  });
+
+  const activePanel = document.getElementById(`view-${target}`);
+  if (activePanel) {
+    activePanel.classList.add('active');
+  }
+
+  // Perbarui status aktif pada tombol navigasi desktop
+  document.querySelectorAll('[data-view-target]').forEach((btn) => {
+    if (btn.getAttribute('data-view-target') === target) {
+      btn.classList.add('active-nav');
+    } else {
+      btn.classList.remove('active-nav');
+    }
+  });
+
+  // Gulir halaman ke posisi atas secara mulus
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Sinkronisasi URL Hash tanpa loncatan kasar
+  if (history.pushState) {
+    history.pushState(null, null, `#${target}`);
+  } else {
+    window.location.hash = `#${target}`;
+  }
+
+  // Tindakan spesifik per view
+  if (target === 'tma') {
+    setTimeout(() => {
+      if (tmaChartInstance) {
+        tmaChartInstance.resize();
+        tmaChartInstance.update();
+      } else {
+        initTMAChart();
+      }
+    }, 120);
+  }
+}
+
+function initViewRouting() {
+  const hash = window.location.hash.replace('#', '').trim();
+  if (hash) {
+    switchPublicView(hash);
+  }
+
+  window.addEventListener('hashchange', () => {
+    const newHash = window.location.hash.replace('#', '').trim();
+    if (newHash) {
+      switchPublicView(newHash);
+    }
+  });
+}
+
+function toggleMobileNav() {
+  const menu = document.getElementById('mobileNavMenu');
+  if (menu) {
+    menu.classList.toggle('hidden');
+  }
+}
+
+function refreshAllViews() {
+  renderKontakTopbar();
+  renderHeroContent();
+  initHeroSlider();
+  renderTMACards();
+  updateTMAChart();
+  initProfilSlider();
+  renderProfilOrganisasi();
+  initPegawaiSlider();
+  renderWilayahLayanan();
+  renderBeritaPublik();
+}
+
+/**
+ * Live Clock Ticker
+ */
+function updateLiveClock() {
+  const syncTimeEl = document.getElementById('tmaSyncTime');
+  if (syncTimeEl) {
+    syncTimeEl.textContent = new Date().toLocaleTimeString('id-ID') + " WIB";
+  }
+}
+
+/**
+ * ------------------------------------------------------------------------------
+ * 1. RENDER INFORMASI KONTAK RESMI & TOPBAR
+ * ------------------------------------------------------------------------------
+ */
+function renderKontakTopbar() {
+  const k = currentPSDAData.kontak;
+  if (!k) return;
+
+  const topAlamat = document.getElementById('topAlamat');
+  const topTelepon = document.getElementById('topTelepon');
+  const topEmail = document.getElementById('topEmail');
+  const topJamKerja = document.getElementById('topJamKerja');
+  const topInstagram = document.getElementById('topInstagram');
+
+  const kontakAlamat = document.getElementById('kontakAlamat');
+  const kontakTelepon = document.getElementById('kontakTelepon');
+  const kontakEmail = document.getElementById('kontakEmail');
+  const kontakJamKerja = document.getElementById('kontakJamKerja');
+  const kontakInstagram = document.getElementById('kontakInstagram');
+
+  if (topAlamat) topAlamat.textContent = k.alamat;
+  if (topTelepon) topTelepon.textContent = k.telepon;
+  if (topEmail) topEmail.textContent = k.email;
+  if (topJamKerja) topJamKerja.textContent = k.jamKerja;
+  if (topInstagram) {
+    topInstagram.textContent = k.instagram;
+    topInstagram.href = `https://instagram.com/${k.instagram.replace('@', '')}`;
+  }
+
+  if (kontakAlamat) kontakAlamat.textContent = k.alamat;
+  if (kontakTelepon) kontakTelepon.textContent = k.telepon;
+  if (kontakEmail) kontakEmail.textContent = k.email;
+  if (kontakJamKerja) kontakJamKerja.textContent = k.jamKerja;
+  if (kontakInstagram) kontakInstagram.textContent = k.instagram;
+}
+
+/**
+ * ------------------------------------------------------------------------------
+ * 2. HERO BANNER & AUTO-SLIDER (MAKSIMAL 5 FOTO, ROTASI 2 DETIK)
+ * ------------------------------------------------------------------------------
+ */
+function renderHeroContent() {
+  const h = currentPSDAData.hero;
+  if (!h) return;
+
+  const heroBadge = document.getElementById('heroBadge');
+  const heroTagline = document.getElementById('heroTagline');
+  const heroDeskripsi = document.getElementById('heroDeskripsi');
+
+  if (heroBadge) heroBadge.textContent = h.badge;
+  if (heroTagline) heroTagline.textContent = h.tagline;
+  if (heroDeskripsi) heroDeskripsi.textContent = h.deskripsi;
+}
+
+function initHeroSlider() {
+  const container = document.getElementById('heroSliderContainer');
+  if (!container || !currentPSDAData.hero || !currentPSDAData.hero.sliderImages) return;
+
+  container.innerHTML = '';
+  // Batasi maksimal 5 foto
+  const images = currentPSDAData.hero.sliderImages.slice(0, 5);
+  if (images.length === 0) return;
+
+  images.forEach((item, index) => {
+    const slide = document.createElement('div');
+    slide.className = `hero-slide ${index === 0 ? 'active' : ''}`;
+    slide.innerHTML = `
+      <img src="${item.url}" alt="${item.judul}" class="w-full h-full object-cover">
+      <div class="absolute bottom-8 right-8 hidden md:block bg-black/60 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/10 text-white max-w-sm">
+        <p class="text-xs font-bold text-jabar-gold">${item.judul}</p>
+        <p class="text-[11px] text-slate-300 mt-0.5">${item.keterangan || ''}</p>
+      </div>
+    `;
+    container.appendChild(slide);
+  });
+
+  currentHeroSlideIndex = 0;
+
+  // Siklus ganti foto otomatis setiap 2 DETIK (2000ms) sesuai spesifikasi
+  if (heroSlideTimer) clearInterval(heroSlideTimer);
+  heroSlideTimer = setInterval(() => {
+    const slides = container.querySelectorAll('.hero-slide');
+    if (!slides.length) return;
+    slides[currentHeroSlideIndex].classList.remove('active');
+    currentHeroSlideIndex = (currentHeroSlideIndex + 1) % slides.length;
+    slides[currentHeroSlideIndex].classList.add('active');
+  }, 2000);
+}
+
+/**
+ * ------------------------------------------------------------------------------
+ * 3. EFEK ANIMASI PARTIKEL AIR (CANVAS)
+ * ------------------------------------------------------------------------------
+ */
+function initWaterParticleCanvas() {
+  const canvas = document.getElementById('particleCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  let width = (canvas.width = canvas.parentElement.offsetWidth);
+  let height = (canvas.height = canvas.parentElement.offsetHeight);
+
+  window.addEventListener('resize', () => {
+    if (!canvas.parentElement) return;
+    width = canvas.width = canvas.parentElement.offsetWidth;
+    height = canvas.height = canvas.parentElement.offsetHeight;
+  });
+
+  const bubbles = [];
+  const bubbleCount = 40;
+
+  for (let i = 0; i < bubbleCount; i++) {
+    bubbles.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: Math.random() * 3 + 1,
+      speedY: Math.random() * 0.8 + 0.3,
+      alpha: Math.random() * 0.4 + 0.1
+    });
+  }
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, width, height);
+
+    bubbles.forEach((b) => {
+      b.y -= b.speedY;
+      b.x += Math.sin(b.y * 0.02) * 0.4;
+
+      if (b.y < -10) {
+        b.y = height + 10;
+        b.x = Math.random() * width;
+      }
+
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(125, 211, 252, ${b.alpha})`;
+      ctx.fill();
+    });
+
+    requestAnimationFrame(animateParticles);
+  }
+
+  animateParticles();
+}
+
+/**
+ * ------------------------------------------------------------------------------
+ * 4. RENDER REAL-TIME MONITORING TINGGI MUKA AIR (TMA)
+ * ------------------------------------------------------------------------------
+ */
+function renderTMACards() {
+  const container = document.getElementById('tmaCardsGrid');
+  if (!container || !currentPSDAData.monitoringTMA) return;
+
+  container.innerHTML = '';
+
+  currentPSDAData.monitoringTMA.forEach((pos) => {
+    const statusMeta = hitungStatusTMA(pos.tinggi, pos.ambang);
+
+    // Persentase indikator gauge
+    const maxGauge = pos.ambang.siaga1 ? pos.ambang.siaga1 + 50 : 250;
+    const persentase = Math.min(100, Math.round((pos.tinggi / maxGauge) * 100));
+
+    const card = document.createElement('div');
+    card.className = `glass-panel rounded-3xl p-6 sm:p-8 border ${statusMeta.border} shadow-lg transition-all hover:shadow-2xl relative overflow-hidden`;
+
+    card.innerHTML = `
+      <!-- Status Badge Top -->
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">${pos.sungai}</span>
+          <h3 class="text-xl sm:text-2xl font-black text-jabar-navy mt-0.5">${pos.namaPos}</h3>
+        </div>
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full ${statusMeta.bg} ${statusMeta.badgeColor} text-xs font-black uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full ${statusMeta.indicator}"></span>
+          <span>${pos.status}</span>
+        </div>
+      </div>
+
+      <!-- Main Elevation Gauge Display -->
+      <div class="py-6 flex items-baseline justify-between">
+        <div>
+          <p class="text-xs font-bold text-slate-400 uppercase">Tinggi Muka Air (TMA)</p>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span class="text-5xl sm:text-6xl font-black ${statusMeta.textColor} tracking-tight">${pos.tinggi}</span>
+            <span class="text-xl font-bold text-slate-500">cm</span>
+          </div>
+        </div>
+
+        <!-- Mini Weather & Officer -->
+        <div class="text-right text-xs space-y-1">
+          <p class="font-bold text-slate-700 flex items-center justify-end gap-1">
+            <i class="ph-bold ph-cloud-sun text-sky-500"></i>
+            <span>${pos.kondisiCuaca || 'Berawan'}</span>
+          </p>
+          <p class="text-[11px] text-slate-500">Petugas: <span class="font-semibold text-slate-800">${pos.petugasPiket || 'Piket PSDA'}</span></p>
+        </div>
+      </div>
+
+      <!-- Progress Meter Bar -->
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-[11px] font-semibold text-slate-500">
+          <span>Level Tampungan: ${persentase}%</span>
+          <span>Batas Siaga 4: ${pos.ambang.siaga4} cm</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden p-0.5 border border-slate-200">
+          <div class="h-full rounded-full transition-all duration-700 ${statusMeta.barColor}" style="width: ${persentase}%"></div>
+        </div>
+      </div>
+
+      <!-- Card Footer: Last Update -->
+      <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+        <span class="flex items-center gap-1">
+          <i class="ph-bold ph-broadcast text-sky-500"></i>
+          <span>Telemetri Otomatis</span>
+        </span>
+        <span>Terakhir diperbarui: <strong class="text-slate-600">${formatTanggalIndo(pos.lastUpdate)}</strong></span>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+async function refreshTMADataManual() {
+  const freshData = await fetchPSDAData();
+  if (freshData && freshData.monitoringTMA && freshData.monitoringTMA.length) {
+    currentPSDAData = freshData;
+    renderTMACards();
+    updateTMAChart();
+    showToast('Data TMA berhasil disegarkan dari server!', 'info');
+  }
+}
+
+/**
+ * ------------------------------------------------------------------------------
+ * 5. CHART.JS VISUALISASI HISTORIS TMA MODERN & SMOOTH (4 POS, GRADIENT, CROSSHAIR)
+ * ------------------------------------------------------------------------------
+ */
+const TMA_CHART_PALETTE = [
+  { border: '#0ea5e9', top: 'rgba(14, 165, 233, 0.32)', bottom: 'rgba(14, 165, 233, 0.0)' },
+  { border: '#10b981', top: 'rgba(16, 185, 129, 0.28)', bottom: 'rgba(16, 185, 129, 0.0)' },
+  { border: '#f59e0b', top: 'rgba(245, 158, 11, 0.28)', bottom: 'rgba(245, 158, 11, 0.0)' },
+  { border: '#8b5cf6', top: 'rgba(139, 92, 246, 0.28)', bottom: 'rgba(139, 92, 246, 0.0)' }
+];
+
+// Plugin kustom Chart.js: Garis Crosshair Vertikal + Garis Batas Ambang Siaga 4
+const tmaModernOverlayPlugin = {
+  id: 'tmaModernOverlay',
+  afterDraw(chart) {
+    const { ctx, chartArea, scales } = chart;
+    if (!chartArea || !scales.y) return;
+
+    // 1. Garis putus-putus Ambang Siaga 4 untuk pos pertama yang sedang aktif/terlihat
+    const posList = (currentPSDAData && currentPSDAData.monitoringTMA) || [];
+    let activePos = null;
+    for (let i = 0; i < posList.length; i++) {
+      if (chart.isDatasetVisible(i)) {
+        activePos = posList[i];
+        break;
+      }
+    }
+
+    if (activePos && activePos.ambang && activePos.ambang.siaga4) {
+      const siaga4Val = activePos.ambang.siaga4;
+      const yPos = scales.y.getPixelForValue(siaga4Val);
+      if (yPos >= chartArea.top && yPos <= chartArea.bottom) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([6, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(239, 68, 68, 0.65)';
+        ctx.moveTo(chartArea.left, yPos);
+        ctx.lineTo(chartArea.right, yPos);
+        ctx.stroke();
+
+        // Label Ambang Siaga 4
+        const labelText = `Batas Siaga 4 (${activePos.namaPos}): ${siaga4Val} cm`;
+        ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
+        const textWidth = ctx.measureText(labelText).width;
+        const boxX = chartArea.right - textWidth - 16;
+        const boxY = Math.max(chartArea.top + 4, yPos - 20);
+
+        ctx.fillStyle = 'rgba(254, 242, 242, 0.92)';
+        ctx.strokeStyle = 'rgba(252, 165, 165, 0.9)';
+        ctx.setLineDash([]);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(boxX, boxY, textWidth + 12, 17, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#dc2626';
+        ctx.fillText(labelText, boxX + 6, boxY + 12);
+        ctx.restore();
+      }
+    }
+
+    // 2. Garis Crosshair Vertikal saat kursor diarahkan (hover)
+    const activeElements = chart.tooltip && chart.tooltip.getActiveElements ? chart.tooltip.getActiveElements() : [];
+    if (activeElements.length > 0) {
+      const x = activeElements[0].element.x;
+      ctx.save();
+      ctx.beginPath();
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = 'rgba(15, 43, 92, 0.35)';
+      ctx.moveTo(x, chartArea.top);
+      ctx.lineTo(x, chartArea.bottom);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+};
+
+function buildTMADatasets(ctx) {
+  const posList = (currentPSDAData && currentPSDAData.monitoringTMA) || [];
+  return posList.map((pos, idx) => {
+    const pal = TMA_CHART_PALETTE[idx % TMA_CHART_PALETTE.length];
+    const grad = ctx.createLinearGradient(0, 0, 0, 340);
+    grad.addColorStop(0, pal.top);
+    grad.addColorStop(1, pal.bottom);
+
+    return {
+      label: pos.namaPos,
+      data: pos.histori || [],
+      borderColor: pal.border,
+      backgroundColor: grad,
+      fill: true,
+      cubicInterpolationMode: 'monotone',
+      tension: 0.42,
+      borderWidth: 3,
+      pointRadius: 0,
+      pointHoverRadius: 7,
+      pointHoverBackgroundColor: pal.border,
+      pointHoverBorderColor: '#ffffff',
+      pointHoverBorderWidth: 3,
+      pointHitRadius: 20
+    };
+  });
+}
+
+function initTMAChart() {
+  const canvas = document.getElementById('tmaChartCanvas');
+  if (!canvas || !currentPSDAData.monitoringTMA || !currentPSDAData.monitoringTMA.length) return;
+
+  const firstPos = currentPSDAData.monitoringTMA[0];
+  const labels = (firstPos && firstPos.historiWaktu) || ['12:00', '13:00', '14:00', '15:00', '16:00', 'Sekarang'];
+  const ctx = canvas.getContext('2d');
+
+  if (tmaChartInstance) {
+    tmaChartInstance.destroy();
+  }
+
+  tmaChartInstance = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: buildTMADatasets(ctx)
+    },
+    plugins: [tmaModernOverlayPlugin],
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: {
+        mode: 'index',
+        intersect: false
+      },
+      animation: {
+        duration: 1100,
+        easing: 'easeOutQuart'
+      },
+      transitions: {
+        active: {
+          animation: { duration: 250 }
+        }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: 'rgba(7, 25, 56, 0.94)',
+          titleColor: '#f8fafc',
+          bodyColor: '#e2e8f0',
+          borderColor: 'rgba(212, 175, 55, 0.45)',
+          borderWidth: 1,
+          titleFont: { family: 'Plus Jakarta Sans', size: 12, weight: '800' },
+          bodyFont: { family: 'Plus Jakarta Sans', size: 11, weight: '600' },
+          padding: 12,
+          cornerRadius: 14,
+          boxPadding: 6,
+          usePointStyle: true,
+          callbacks: {
+            title: function (items) {
+              return items.length ? `Jam Pantauan: ${items[0].label} WIB` : '';
+            },
+            label: function (ctxItem) {
+              const pos = currentPSDAData.monitoringTMA[ctxItem.datasetIndex];
+              const val = ctxItem.raw;
+              const st = pos ? hitungStatusTMA(val, pos.ambang).text : 'Normal';
+              return ` ${ctxItem.dataset.label}: ${val} cm (${st})`;
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          suggestedMax: 350,
+          border: { display: false },
+          grid: {
+            color: 'rgba(226, 232, 240, 0.75)',
+            drawTicks: false
+          },
+          ticks: {
+            padding: 10,
+            color: '#64748b',
+            font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' },
+            callback: (v) => v + ' cm'
+          }
+        },
+        x: {
+          border: { display: false },
+          grid: { display: false },
+          ticks: {
+            padding: 8,
+            color: '#64748b',
+            font: { family: 'Plus Jakarta Sans', size: 11, weight: '700' }
+          }
+        }
+      }
+    }
+  });
+
+  renderTMAChartLegend();
+}
+
+function renderTMAChartLegend() {
+  const legendContainer = document.getElementById('tmaChartLegend');
+  if (!legendContainer || !currentPSDAData.monitoringTMA) return;
+
+  legendContainer.innerHTML = '';
+
+  currentPSDAData.monitoringTMA.forEach((pos, idx) => {
+    const pal = TMA_CHART_PALETTE[idx % TMA_CHART_PALETTE.length];
+    const isVisible = tmaChartInstance ? tmaChartInstance.isDatasetVisible(idx) : true;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `chart-chip ${isVisible ? '' : 'inactive'}`;
+    btn.innerHTML = `
+      <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background-color: ${pal.border}"></span>
+      <span>${pos.namaPos}</span>
+      <span class="font-mono text-[10px] text-slate-400">(${pos.tinggi} cm)</span>
+    `;
+    btn.onclick = () => toggleTMADataset(idx);
+    legendContainer.appendChild(btn);
+  });
+}
+
+function toggleTMADataset(idx) {
+  if (!tmaChartInstance) return;
+  const isVisible = tmaChartInstance.isDatasetVisible(idx);
+  tmaChartInstance.setDatasetVisibility(idx, !isVisible);
+  tmaChartInstance.update();
+  renderTMAChartLegend();
+}
+
+function updateTMAChart() {
+  const canvas = document.getElementById('tmaChartCanvas');
+  if (!tmaChartInstance || !canvas) {
+    initTMAChart();
+    return;
+  }
+
+  const posList = currentPSDAData.monitoringTMA || [];
+  if (posList.length !== tmaChartInstance.data.datasets.length) {
+    initTMAChart();
+    return;
+  }
+
+  if (posList[0] && posList[0].historiWaktu) {
+    tmaChartInstance.data.labels = posList[0].historiWaktu;
+  }
+
+  posList.forEach((pos, idx) => {
+    if (tmaChartInstance.data.datasets[idx]) {
+      tmaChartInstance.data.datasets[idx].data = pos.histori || [];
+      tmaChartInstance.data.datasets[idx].label = pos.namaPos;
+    }
+  });
+
+  tmaChartInstance.update();
+  renderTMAChartLegend();
+}
+
+/**
+ * ------------------------------------------------------------------------------
+ * 6. SLIDER FOTO FASILITAS KANTOR DI PROFIL (ROTASI 2 DETIK)
+ * ------------------------------------------------------------------------------
+ */
+function initProfilSlider() {
+  const container = document.getElementById('profilSliderContainer');
+  const indicators = document.getElementById('profilSlideIndicators');
+  const titleEl = document.getElementById('profilSlideTitle');
+  const descEl = document.getElementById('profilSlideDesc');
+
+  if (!container || !currentPSDAData.profil || !currentPSDAData.profil.sliderImages) return;
+
+  const images = currentPSDAData.profil.sliderImages;
+  if (images.length === 0) return;
+
+  container.innerHTML = '';
+  if (indicators) indicators.innerHTML = '';
+
+  images.forEach((item, index) => {
+    // Slide Item
+    const slide = document.createElement('div');
+    slide.className = `profil-slide ${index === 0 ? 'active' : ''}`;
+    slide.innerHTML = `<img src="${item.url}" alt="${item.judul}" class="w-full h-full object-cover">`;
+    container.appendChild(slide);
+
+    // Indicator Dot
+    if (indicators) {
+      const dot = document.createElement('button');
+      dot.className = `w-2.5 h-2.5 rounded-full transition-all ${index === 0 ? 'bg-jabar-gold w-6' : 'bg-white/50'}`;
+      dot.onclick = () => setProfilSlide(index);
+      indicators.appendChild(dot);
+    }
+  });
+
+  currentProfilSlideIndex = 0;
+  if (titleEl) titleEl.textContent = images[0].judul;
+  if (descEl) descEl.textContent = images[0].keterangan || '';
+
+  // Rotasi halus setiap 2 DETIK (2000ms)
+  if (profilSlideTimer) clearInterval(profilSlideTimer);
+  profilSlideTimer = setInterval(() => {
+    const slides = container.querySelectorAll('.profil-slide');
+    if (!slides.length) return;
+    setProfilSlide((currentProfilSlideIndex + 1) % slides.length);
+  }, 2000);
+}
+
+function setProfilSlide(index) {
+  const container = document.getElementById('profilSliderContainer');
+  const indicators = document.getElementById('profilSlideIndicators');
+  const titleEl = document.getElementById('profilSlideTitle');
+  const descEl = document.getElementById('profilSlideDesc');
+
+  if (!container || !currentPSDAData.profil.sliderImages) return;
+  const images = currentPSDAData.profil.sliderImages;
+  const slides = container.querySelectorAll('.profil-slide');
+  if (!slides.length || index >= slides.length) return;
+
+  slides[currentProfilSlideIndex].classList.remove('active');
+  currentProfilSlideIndex = index;
+  slides[currentProfilSlideIndex].classList.add('active');
+
+  if (titleEl) titleEl.textContent = images[index].judul;
+  if (descEl) descEl.textContent = images[index].keterangan || '';
+
+  if (indicators) {
+    const dots = indicators.querySelectorAll('button');
+    dots.forEach((d, i) => {
+      if (i === index) {
+        d.className = 'w-6 h-2.5 rounded-full bg-jabar-gold transition-all';
+      } else {
+        d.className = 'w-2.5 h-2.5 rounded-full bg-white/50 transition-all';
+      }
+    });
+  }
+}
+
+/**
+ * ------------------------------------------------------------------------------
+ * 7. PROFIL TEKS & CAROUSEL PEGAWAI BERGULIR HALUS (ROTASI 2 DETIK)
+ * ------------------------------------------------------------------------------
+ */
+function renderProfilOrganisasi() {
+  const p = currentPSDAData.profil;
+  if (!p) return;
+
+  const profilVisi = document.getElementById('profilVisi');
+  const profilDeskripsi = document.getElementById('profilDeskripsi');
+  const profilTugasPokok = document.getElementById('profilTugasPokok');
+  const profilMisiList = document.getElementById('profilMisiList');
+  const totalBadge = document.getElementById('totalPegawaiBadge');
+
+  if (profilVisi) profilVisi.textContent = `"${p.visi}"`;
+  if (profilDeskripsi) profilDeskripsi.textContent = p.deskripsi;
+  if (profilTugasPokok) profilTugasPokok.textContent = p.tugasPokok;
+
+  if (profilMisiList && p.misi) {
+    profilMisiList.innerHTML = '';
+    p.misi.forEach((m) => {
+      const li = document.createElement('li');
+      li.className = 'flex items-start gap-2';
+      li.innerHTML = `<i class="ph-bold ph-check-circle text-emerald-500 mt-0.5 flex-shrink-0"></i><span>${m}</span>`;
+      profilMisiList.appendChild(li);
+    });
+  }
+
+  if (totalBadge && p.pegawai) {
+    totalBadge.textContent = p.pegawai.length;
+  }
+}
+
+function initPegawaiSlider() {
+  const track = document.getElementById('pegawaiSliderTrack');
+  const viewport = document.getElementById('pegawaiSliderViewport');
+  if (!track || !currentPSDAData.profil || !currentPSDAData.profil.pegawai) return;
+
+  const pegawaiList = currentPSDAData.profil.pegawai;
+  if (pegawaiList.length === 0) return;
+
+  track.innerHTML = '';
+
+  pegawaiList.forEach((peg) => {
+    const cardWrapper = document.createElement('div');
+    cardWrapper.className = 'pegawai-slide-card';
+    cardWrapper.innerHTML = `
+      <div class="glass-panel rounded-3xl p-5 border border-slate-200/80 hover:shadow-xl transition-all flex items-center gap-4 group bg-white h-full">
+        <img src="${peg.foto}" alt="${peg.nama}" class="w-16 h-16 rounded-2xl object-cover ring-2 ring-slate-100 group-hover:ring-sky-500 transition-all flex-shrink-0">
+        <div class="overflow-hidden">
+          <span class="text-[9px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md uppercase tracking-wider">${peg.bidang || 'Aparatur'}</span>
+          <h4 class="text-xs font-black text-slate-800 truncate mt-1">${peg.nama}</h4>
+          <p class="text-[11px] font-bold text-sky-600 truncate">${peg.jabatan}</p>
+          <p class="text-[10px] text-slate-400 font-mono mt-0.5">NIP: ${peg.nip}</p>
+        </div>
+      </div>
+    `;
+    track.appendChild(cardWrapper);
+  });
+
+  currentPegawaiSlideIndex = 0;
+  updatePegawaiTrackPosition();
+
+  // Rotasi bergulir halus otomatis setiap 2 DETIK (2000ms)
+  startPegawaiAutoSlide();
+
+  // Pause on hover
+  if (viewport) {
+    viewport.onmouseenter = () => {
+      if (pegawaiSlideTimer) clearInterval(pegawaiSlideTimer);
+    };
+    viewport.onmouseleave = () => {
+      startPegawaiAutoSlide();
+    };
+  }
+}
+
+function startPegawaiAutoSlide() {
+  if (pegawaiSlideTimer) clearInterval(pegawaiSlideTimer);
+  pegawaiSlideTimer = setInterval(() => {
+    nextPegawaiSlide();
+  }, 2000);
+}
+
+function getMaxPegawaiSlideIndex() {
+  const pegawaiList = currentPSDAData.profil ? currentPSDAData.profil.pegawai || [] : [];
+  let visibleCount = 1;
+  if (window.innerWidth >= 1024) {
+    visibleCount = 3;
+  } else if (window.innerWidth >= 640) {
+    visibleCount = 2;
+  }
+  return Math.max(0, pegawaiList.length - visibleCount);
+}
+
+function nextPegawaiSlide() {
+  const maxIndex = getMaxPegawaiSlideIndex();
+  if (currentPegawaiSlideIndex >= maxIndex) {
+    currentPegawaiSlideIndex = 0;
+  } else {
+    currentPegawaiSlideIndex++;
+  }
+  updatePegawaiTrackPosition();
+}
+
+function prevPegawaiSlide() {
+  const maxIndex = getMaxPegawaiSlideIndex();
+  if (currentPegawaiSlideIndex <= 0) {
+    currentPegawaiSlideIndex = maxIndex;
+  } else {
+    currentPegawaiSlideIndex--;
+  }
+  updatePegawaiTrackPosition();
+}
+
+function updatePegawaiTrackPosition() {
+  const track = document.getElementById('pegawaiSliderTrack');
+  if (!track) return;
+
+  let slideWidthPercent = 100;
+  if (window.innerWidth >= 1024) {
+    slideWidthPercent = 33.333333;
+  } else if (window.innerWidth >= 640) {
+    slideWidthPercent = 50;
+  }
+
+  const offset = currentPegawaiSlideIndex * slideWidthPercent;
+  track.style.transform = `translateX(-${offset}%)`;
+}
+
+window.addEventListener('resize', () => {
+  updatePegawaiTrackPosition();
+});
+
+/**
+ * ------------------------------------------------------------------------------
+ * 8. RENDER WILAYAH SATUAN PELAYANAN (SATPEL)
+ * ------------------------------------------------------------------------------
+ */
+function renderWilayahLayanan() {
+  const container = document.getElementById('satpelGridContainer');
+  if (!container || !currentPSDAData.wilayahLayanan) return;
+
+  container.innerHTML = '';
+  currentPSDAData.wilayahLayanan.forEach((sp) => {
+    const card = document.createElement('div');
+    card.className = 'glass-panel rounded-3xl p-6 border border-slate-200/80 hover:border-jabar-gold/60 hover:shadow-xl transition-all space-y-4 group cursor-pointer';
+    card.onclick = () => openSatpelDetailModal(sp.id);
+    card.innerHTML = `
+      <div class="flex items-center justify-between">
+        <span class="text-[10px] font-black tracking-widest text-jabar-gold bg-jabar-dark px-3 py-1 rounded-lg">
+          ${sp.kode}
+        </span>
+        <span class="text-xs text-slate-400 font-semibold">${sp.panjangSungai}</span>
+      </div>
+
+      <div class="space-y-1">
+        <h4 class="text-base font-black text-jabar-navy group-hover:text-sky-600 transition-colors">
+          ${sp.nama}
+        </h4>
+        <p class="text-xs text-slate-500 line-clamp-2">${sp.cakupan}</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-center">
+        <div class="bg-slate-50 p-2 rounded-xl">
+          <p class="text-xs font-black text-slate-800">${sp.jumlahPos} Pos</p>
+          <p class="text-[9px] text-slate-400">Pos Duga Air</p>
+        </div>
+        <div class="bg-slate-50 p-2 rounded-xl">
+          <p class="text-xs font-black text-slate-800">${sp.luasIrigasi}</p>
+          <p class="text-[9px] text-slate-400">Daerah Irigasi</p>
+        </div>
+      </div>
+
+      <div class="pt-2 flex items-center justify-between text-xs font-bold text-sky-600 group-hover:text-sky-700">
+        <span>Lihat Detail Satpel</span>
+        <i class="ph-bold ph-arrow-right"></i>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function openSatpelDetailModal(spId) {
+  const sp = currentPSDAData.wilayahLayanan.find((item) => item.id === spId);
+  if (!sp) return;
+
+  const modal = document.getElementById('modalSatpelDetail');
+  document.getElementById('satpelDetailNama').textContent = sp.nama;
+  document.getElementById('satpelDetailKode').textContent = `Kode Satuan: ${sp.kode}`;
+  document.getElementById('satpelDetailCakupan').textContent = sp.cakupan;
+  document.getElementById('satpelDetailLuas').textContent = sp.luasIrigasi;
+  document.getElementById('satpelDetailSungai').textContent = sp.panjangSungai;
+  document.getElementById('satpelDetailKoordinator').textContent = sp.koordinator || 'Koordinator Satpel Wilayah';
+  document.getElementById('satpelDetailAlamat').textContent = sp.alamatKantor || 'Kantor Satpel WS Ciliwung Cisadane';
+
+  modal.classList.remove('hidden');
+  document.body.classList.add('overflow-hidden');
+}
+
+function closeSatpelDetailModal() {
+  const modal = document.getElementById('modalSatpelDetail');
+  if (modal) {
+    modal.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+  }
+}
+
+/**
+ * ------------------------------------------------------------------------------
+ * 9. RENDER BERITA PUBLIKASI
+ * ------------------------------------------------------------------------------
+ */
+function renderBeritaPublik() {
+  const berandaGrid = document.getElementById('berandaBeritaGrid');
+  const mainGrid = document.getElementById('beritaGridContainer');
+  if (!currentPSDAData.berita) return;
+
+  const beritaList = currentPSDAData.berita;
+
+  // Render 3 berita di Beranda
+  if (berandaGrid) {
+    berandaGrid.innerHTML = '';
+    beritaList.slice(0, 3).forEach((item) => {
+      berandaGrid.appendChild(createBeritaCard(item));
+    });
+  }
+
+  // Render seluruh berita di View Berita
+  if (mainGrid) {
+    mainGrid.innerHTML = '';
+    beritaList.forEach((item) => {
+      mainGrid.appendChild(createBeritaCard(item));
+    });
+  }
+}
+
+function createBeritaCard(item) {
+  const card = document.createElement('div');
+  card.className = 'glass-panel rounded-3xl overflow-hidden border border-white hover:shadow-2xl transition-all flex flex-col justify-between group bg-white shadow-sm';
+  card.innerHTML = `
+    <div>
+      <div class="relative h-48 overflow-hidden bg-slate-100">
+        <img src="${item.foto}" alt="${item.judul}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        <span class="absolute top-4 left-4 bg-jabar-navy/90 backdrop-blur-md text-jabar-gold text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+          ${item.kategori || 'Publikasi'}
+        </span>
+      </div>
+      <div class="p-6 space-y-2.5">
+        <p class="text-[10px] text-slate-400 font-mono">${formatTanggalIndo(item.tanggal)} • ${item.penulis || 'Humas PSDA'}</p>
+        <h3 class="text-base font-extrabold text-jabar-navy leading-snug group-hover:text-sky-600 transition-colors line-clamp-2">
+          ${item.judul}
+        </h3>
+        <p class="text-xs text-slate-500 line-clamp-3 leading-relaxed">
+          ${item.ringkasan}
+        </p>
+      </div>
+    </div>
+
+    <div class="px-6 pb-6 pt-2 border-t border-slate-50">
+      <button onclick="bacaBeritaPopup('${encodeURIComponent(item.judul)}', '${encodeURIComponent(item.ringkasan)}')" class="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1.5 transition-colors">
+        <span>Baca Selengkapnya</span>
+        <i class="ph-bold ph-arrow-right"></i>
+      </button>
+    </div>
+  `;
+  return card;
+}
+
+function bacaBeritaPopup(judulEnc, descEnc) {
+  const judul = decodeURIComponent(judulEnc);
+  const desc = decodeURIComponent(descEnc);
+  alert(`[BERITA UPTD PSDA WS CILIWUNG - CISADANE]\n\n${judul}\n\n${desc}`);
+}
+
+/**
+ * ------------------------------------------------------------------------------
+ * 10. MODAL FORMULIR LAYANAN PUBLIK & DRAG & DROP FILE
+ * ------------------------------------------------------------------------------
+ */
+function openServiceModal(type = 'pengaduan') {
+  const modal = document.getElementById('modalLayananForm');
+  const typeInput = document.getElementById('serviceTypeInput');
+  const title = document.getElementById('modalLayananTitle');
+  const subtitle = document.getElementById('modalLayananSubtitle');
+  const icon = document.getElementById('modalLayananIcon');
+
+  const fPengaduan = document.getElementById('fieldsPengaduan');
+  const fNarasumber = document.getElementById('fieldsNarasumber');
+  const fPKL = document.getElementById('fieldsPKL');
+
+  if (!modal) return;
+
+  typeInput.value = type;
+  clearUploadedFile();
+
+  // Hide all sections first
+  fPengaduan.classList.add('hidden');
+  fNarasumber.classList.add('hidden');
+  fPKL.classList.add('hidden');
+
+  if (type === 'pengaduan') {
+    title.textContent = 'Formulir Pengaduan / Aspirasi Kerusakan Air';
+    subtitle.textContent = 'Laporkan kerusakan tanggul, saluran irigasi, atau pencemaran sungai';
+    icon.className = 'w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl';
+    icon.innerHTML = '<i class="ph-bold ph-megaphone"></i>';
+    fPengaduan.classList.remove('hidden');
+  } else if (type === 'narasumber') {
+    title.textContent = 'Permohonan Narasumber Teknis';
+    subtitle.textContent = 'Undangan narasumber untuk seminar, FGD, atau sosialisasi SDA';
+    icon.className = 'w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl';
+    icon.innerHTML = '<i class="ph-bold ph-chalkboard-teacher"></i>';
+    fNarasumber.classList.remove('hidden');
+  } else if (type === 'pkl') {
+    title.textContent = 'Layanan PKL, Magang & Riset Ilmiah';
+    subtitle.textContent = 'Pengajuan izin penelitian atau praktik kerja di UPTD PSDA';
+    icon.className = 'w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl';
+    icon.innerHTML = '<i class="ph-bold ph-student"></i>';
+    fPKL.classList.remove('hidden');
+  }
+
+  modal.classList.remove('hidden');
+  document.body.classList.add('overflow-hidden');
+}
+
+function closeServiceModal() {
+  const modal = document.getElementById('modalLayananForm');
+  if (modal) {
+    modal.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+  }
+}
+
+function setupDragAndDrop() {
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('fileUploadInput');
+
+  if (!dropZone || !fileInput) return;
+
+  dropZone.onclick = () => fileInput.click();
+
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('dragover');
+  });
+
+  dropZone.addEventListener('dragleave', () => {
+    dropZone.classList.remove('dragover');
+  });
+
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files.length) {
+      handleFileSelected(e.dataTransfer.files);
+    }
+  });
+}
+
+function handleFileSelected(files) {
+  if (!files || !files.length) return;
+  const file = files[0];
+
+  // Batas 5MB
+  if (file.size > 5 * 1024 * 1024) {
+    showToast('Ukuran berkas melebihi 5MB!', 'error');
+    return;
+  }
+
+  uploadedFileObject = file;
+  const info = document.getElementById('uploadedFileInfo');
+  const nameEl = document.getElementById('uploadedFileName');
+  const sizeEl = document.getElementById('uploadedFileSize');
+
+  if (info && nameEl && sizeEl) {
+    info.classList.remove('hidden');
+    nameEl.textContent = file.name;
+    sizeEl.textContent = `(${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+  }
+}
+
+function clearUploadedFile() {
+  uploadedFileObject = null;
+  const info = document.getElementById('uploadedFileInfo');
+  const fileInput = document.getElementById('fileUploadInput');
+  if (info) info.classList.add('hidden');
+  if (fileInput) fileInput.value = '';
+}
+
+async function handlePublicServiceSubmit(e) {
+  e.preventDefault();
+  const type = document.getElementById('serviceTypeInput').value;
+
+  let nama = '';
+  let kontak = '';
+  let lokasi = '';
+  let detail = '';
+
+  if (type === 'pengaduan') {
+    nama = document.getElementById('pengaduanNama').value.trim();
+    kontak = '+62' + document.getElementById('pengaduanKontak').value.trim();
+    lokasi = document.getElementById('pengaduanLokasi').value.trim();
+    detail = `[Kategori: ${document.getElementById('pengaduanKategori').value}] ${document.getElementById('pengaduanDetail').value.trim()}`;
+  } else if (type === 'narasumber') {
+    nama = `${document.getElementById('narasumberNama').value.trim()} (${document.getElementById('narasumberInstansi').value.trim()})`;
+    kontak = '+62' + document.getElementById('narasumberKontak').value.trim();
+    lokasi = `Acara Tgl: ${document.getElementById('narasumberTanggal').value}`;
+    detail = document.getElementById('narasumberDetail').value.trim();
+  } else if (type === 'pkl') {
+    nama = `${document.getElementById('pklNama').value.trim()} (NIM: ${document.getElementById('pklNIM').value.trim()})`;
+    kontak = '+62' + document.getElementById('pklKontak').value.trim();
+    lokasi = `${document.getElementById('pklKampus').value.trim()} - ${document.getElementById('pklJurusan').value.trim()}`;
+    detail = `[Periode: ${document.getElementById('pklPeriode').value.trim()}] ${document.getElementById('pklDetail').value.trim()}`;
+  }
+
+  try {
+    const formData = new FormData();
+    formData.append('tipe', type);
+    formData.append('nama', nama);
+    formData.append('kontak', kontak);
+    formData.append('lokasi', lokasi);
+    formData.append('detail', detail);
+    if (uploadedFileObject) {
+      formData.append('lampiran', uploadedFileObject);
+    }
+
+    const res = await fetch('api/pengaduan.php', { method: 'POST', body: formData });
+    const json = await res.json();
+
+    if (!res.ok || json.status !== 'success') {
+      showToast(json.message || 'Gagal mengirim permohonan, silakan coba lagi.', 'error');
+      return;
+    }
+
+    const tiket = (json.data && json.data.tiket) || 'REQ-OK';
+    closeServiceModal();
+    e.target.reset();
+    clearUploadedFile();
+    showToast(`Permohonan berhasil dikirim! Nomor Tiket Anda: ${tiket}`, 'success');
+  } catch (err) {
+    showToast('Gagal menghubungi server layanan publik.', 'error');
+  }
+}
+
+/**
+ * ------------------------------------------------------------------------------
+ * 11. TOAST NOTIFICATION UTILITY
+ * ------------------------------------------------------------------------------
+ */
+function showToast(message, type = 'success') {
+  const container = document.getElementById('toastContainer');
+  if (!container) return;
+
+  const toast = document.createElement('div');
+  const colors = {
+    success: 'bg-emerald-600',
+    info: 'bg-jabar-navy',
+    error: 'bg-rose-600'
+  };
+
+  const bg = colors[type] || colors.info;
+  toast.className = `toast-item pointer-events-auto flex items-center gap-3 ${bg} text-white px-5 py-3 rounded-2xl shadow-xl text-xs font-bold border border-white/20`;
+  toast.innerHTML = `
+    <i class="ph-bold ph-check-circle text-base"></i>
+    <span>${message}</span>
+  `;
+
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(10px)';
+    toast.style.transition = 'all 0.3s ease';
+    setTimeout(() => toast.remove(), 300);
+  }, 4000);
+}

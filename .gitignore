@@ -1,0 +1,10 @@
+# Abaikan berkas lampiran pengaduan warga
+uploads/*
+!uploads/.htaccess
+!uploads/images/
+uploads/images/*
+!uploads/images/.gitkeep
+
+# File sistem OS / editor
+Thumbs.db
+.DS_Store

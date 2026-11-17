@@ -1,0 +1,285 @@
+{
+  "kontak": {
+    "instansi": "UPTD PSDA Wilayah Sungai Ciliwung - Cisadane",
+    "dinas": "Dinas Sumber Daya Air Provinsi Jawa Barat",
+    "alamat": "Jl. Paledang No. 35, Bogor, Jawa Barat 16122",
+    "telepon": "(0251) 8355254",
+    "email": "dissda@jabarprov.go.id",
+    "jamKerja": "Senin - Jumat 07:30 - 16:00 WIB",
+    "instagram": "@uptdpsdacilcis",
+    "koordinat": "-6.5976, 106.7915"
+  },
+  "hero": {
+    "badge": "Pemerintah Provinsi Jawa Barat",
+    "tagline": "Pengelolaan Sumber Daya Air Berkelanjutan, Berkeadilan, dan Siaga",
+    "deskripsi": "UPTD PSDA Wilayah Sungai Ciliwung-Cisadane bertugas menyelenggarakan pemantauan tinggi muka air, operasi & pemeliharaan prasarana jaringan irigasi, serta perlindungan kawasan sungai.",
+    "sliderImages": [
+      {
+        "url": "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1600",
+        "judul": "Monitoring Elevasi Bendung Katulampa",
+        "keterangan": "Sistem telemetri debit air hulu Ciliwung untuk deteksi dini banjir."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1468436139062-f60851436e2a?w=1600",
+        "judul": "Pemeliharaan Saluran Irigasi Teknis",
+        "keterangan": "Memastikan suplai air andalan bagi persawahan dan kebutuhan pertanian."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=1600",
+        "judul": "Konservasi Wilayah Sungai Cisadane",
+        "keterangan": "Pengendalian daya rusak air dan penghijauan sempadan daerah aliran sungai."
+      }
+    ]
+  },
+  "profil": {
+    "deskripsi": "UPTD Pengelolaan Sumber Daya Air (PSDA) Wilayah Sungai Ciliwung-Cisadane merupakan Unit Pelaksana Teknis Dinas di bawah Dinas Sumber Daya Air Provinsi Jawa Barat yang bertugas melaksanakan sebagian kegiatan teknis operasional dan penunjang di bidang pengelolaan sumber daya air pada Wilayah Sungai Ciliwung-Cisadane.",
+    "visi": "Terwujudnya Pengelolaan Sumber Daya Air yang Berkelanjutan, Berkeadilan, dan Berwawasan Lingkungan Menuju Jawa Barat Juara Lahir Batin.",
+    "misi": [
+      "Meningkatkan konservasi sumber daya air dan perlindungan daerah tangkapan air secara berkelanjutan.",
+      "Mengoptimalkan pendayagunaan sumber daya air untuk ketahanan pangan dan kebutuhan air baku masyarakat.",
+      "Mengendalikan daya rusak air dan memitigasi risiko bencana banjir di sepanjang aliran sungai.",
+      "Meningkatkan pemberdayaan masyarakat dan kelembagaan petani pemakai air (P3A)."
+    ],
+    "tugasPokok": "Melaksanakan sebagian kegiatan teknis operasional Dinas di bidang pengelolaan sumber daya air yang meliputi operasi dan pemeliharaan jaringan irigasi, pengelolaan sumber air, dan pemantauan kondisi sungai di Wilayah Sungai Ciliwung-Cisadane.",
+    "fungsi": [
+      "Penyusunan rencana teknis dan program operasional pengelolaan sumber daya air.",
+      "Pelaksanaan operasi dan pemeliharaan jaringan irigasi dan prasarana sumber daya air.",
+      "Pemantauan dan evaluasi kondisi sungai, situ/waduk, dan sumber air lainnya.",
+      "Pengelolaan data hidrologi, telemetri pos duga air, dan kualitas air sungai.",
+      "Koordinasi teknis dengan instansi terkait dan pemerintah daerah perbatasan.",
+      "Pemberian bimbingan teknis dan pelayanan partisipasi masyarakat."
+    ],
+    "sliderImages": [
+      {
+        "url": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600",
+        "judul": "Gedung Kantor Operasional",
+        "keterangan": "Kantor UPTD PSDA Wilayah Sungai Ciliwung - Cisadane di Bogor"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600",
+        "judul": "Ruang Command Center",
+        "keterangan": "Pusat Pengolahan Data Telemetri & Hidrometri Real-time"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1541888946425-d0fbb186f5f7?w=1600",
+        "judul": "Kesiapsiagaan Tim Lapangan",
+        "keterangan": "Aparatur Teknis Operasi & Pemeliharaan Jaringan Irigasi"
+      }
+    ],
+    "pegawai": [
+      {
+        "id": 1,
+        "nama": "Dr. Ir. Budi Santoso, M.T.",
+        "nip": "19700315 199803 1 001",
+        "jabatan": "Kepala UPTD PSDA WS Ciliwung-Cisadane",
+        "foto": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400",
+        "bidang": "Pimpinan"
+      },
+      {
+        "id": 2,
+        "nama": "Dra. Siti Rahayu, M.Si.",
+        "nip": "19750820 200012 2 002",
+        "jabatan": "Kepala Sub Bagian Tata Usaha",
+        "foto": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400",
+        "bidang": "Tata Usaha"
+      },
+      {
+        "id": 3,
+        "nama": "Ir. Ahmad Fauzi, M.T.",
+        "nip": "19801010 200501 1 003",
+        "jabatan": "Koordinator Satuan Pelayanan Ciliwung",
+        "foto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
+        "bidang": "Satpel Ciliwung"
+      },
+      {
+        "id": 4,
+        "nama": "Dewi Kusumawati, S.T.",
+        "nip": "19850225 201001 2 004",
+        "jabatan": "Koordinator Satuan Pelayanan Cisadane",
+        "foto": "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400",
+        "bidang": "Satpel Cisadane"
+      },
+      {
+        "id": 5,
+        "nama": "Hendra Wijaya, S.T., M.T.",
+        "nip": "19820614 200701 1 005",
+        "jabatan": "Analis Hidrologi & Telemetri Senior",
+        "foto": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400",
+        "bidang": "Hidrologi"
+      },
+      {
+        "id": 6,
+        "nama": "Nurul Hidayah, S.Si.",
+        "nip": "19900903 201501 2 006",
+        "jabatan": "Analis Kualitas Air Sungai",
+        "foto": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400",
+        "bidang": "Laboratorium"
+      }
+    ]
+  },
+  "monitoringTMA": [
+    {
+      "id": "katulampa",
+      "namaPos": "Bendung Katulampa",
+      "sungai": "Sungai Ciliwung (Hulu)",
+      "tinggi": 80,
+      "satuan": "cm",
+      "status": "Siaga 4",
+      "ambang": {
+        "normal": 50,
+        "siaga4": 80,
+        "siaga3": 150,
+        "siaga2": 200,
+        "siaga1": 250
+      },
+      "kondisiCuaca": "Hujan Ringan",
+      "lastUpdate": "2026-11-07T18:40:00+07:00",
+      "petugasPiket": "Ahmad Suhendra",
+      "histori": [40, 45, 50, 65, 75, 80],
+      "historiWaktu": ["12:00", "13:00", "14:00", "15:00", "16:00", "Sekarang"]
+    },
+    {
+      "id": "empang",
+      "namaPos": "Pos Duga Air Empang",
+      "sungai": "Sungai Cisadane",
+      "tinggi": 40,
+      "satuan": "cm",
+      "status": "Normal",
+      "ambang": {
+        "normal": 60,
+        "siaga4": 100,
+        "siaga3": 160,
+        "siaga2": 220,
+        "siaga1": 300
+      },
+      "kondisiCuaca": "Berawan",
+      "lastUpdate": "2026-11-07T18:40:00+07:00",
+      "petugasPiket": "Dedi Supriyadi",
+      "histori": [35, 38, 40, 42, 40, 40],
+      "historiWaktu": ["12:00", "13:00", "14:00", "15:00", "16:00", "Sekarang"]
+    },
+    {
+      "id": "depok",
+      "namaPos": "Pos Duga Air Depok",
+      "sungai": "Sungai Ciliwung (Tengah)",
+      "tinggi": 125,
+      "satuan": "cm",
+      "status": "Normal",
+      "ambang": {
+        "normal": 200,
+        "siaga4": 270,
+        "siaga3": 350,
+        "siaga2": 450,
+        "siaga1": 550
+      },
+      "kondisiCuaca": "Gerimis",
+      "lastUpdate": "2026-11-07T18:40:00+07:00",
+      "petugasPiket": "Rahmat Hidayat",
+      "histori": [110, 115, 120, 130, 128, 125],
+      "historiWaktu": ["12:00", "13:00", "14:00", "15:00", "16:00", "Sekarang"]
+    },
+    {
+      "id": "bekasi",
+      "namaPos": "Pos Pantau Kali Bekasi",
+      "sungai": "Sungai Kali Bekasi",
+      "tinggi": 310,
+      "satuan": "cm",
+      "status": "Normal",
+      "ambang": {
+        "normal": 400,
+        "siaga4": 500,
+        "siaga3": 600,
+        "siaga2": 700,
+        "siaga1": 850
+      },
+      "kondisiCuaca": "Cerah Berawan",
+      "lastUpdate": "2026-11-07T18:40:00+07:00",
+      "petugasPiket": "Agus Pratama",
+      "histori": [290, 300, 305, 315, 312, 310],
+      "historiWaktu": ["12:00", "13:00", "14:00", "15:00", "16:00", "Sekarang"]
+    }
+  ],
+  "wilayahLayanan": [
+    {
+      "id": "sp1",
+      "nama": "Satuan Pelayanan Cimanceuri - Cisadane",
+      "kode": "SP-01",
+      "cakupan": "Kabupaten Bogor bagian barat & perbatasan Tangerang",
+      "panjangSungai": "126 km",
+      "jumlahPos": 8,
+      "luasIrigasi": "4.250 Ha",
+      "koordinat": "-6.4139, 106.5832",
+      "sungaiUtama": ["Sungai Cisadane", "Sungai Cimanceuri", "Sungai Cianten"],
+      "infrastruktur": ["Bendung Empang", "Bendung Pasar Baru Tangerang", "Saluran Sekunder Ciampea"],
+      "deskripsi": "Mengelola aliran Sungai Cisadane utama dan anak sungai Cimanceuri, mencakup pengawasan daerah irigasi teknis dan pencegahan sedimentasi."
+    },
+    {
+      "id": "sp2",
+      "nama": "Satuan Pelayanan Kaliangke - Pasanggrahan",
+      "kode": "SP-02",
+      "cakupan": "Perbatasan Kota Depok, Jakarta Selatan & Jakarta Barat",
+      "panjangSungai": "91 km",
+      "jumlahPos": 6,
+      "luasIrigasi": "1.120 Ha",
+      "koordinat": "-6.1835, 106.7527",
+      "sungaiUtama": ["Kali Angke", "Sungai Pesanggrahan", "Kali Krukut"],
+      "infrastruktur": ["Pintu Air Angke Hulu", "Pos Pantau Sawangan", "Retensi Kolam Pengendali Banjir"],
+      "deskripsi": "Fokus pada retensi luapan air perkotaan, pemeliharaan tebing pelindung sungai, dan koordinasi hidrometri lintas batas daerah."
+    },
+    {
+      "id": "sp3",
+      "nama": "Satuan Pelayanan Ciliwung (Hulu - Hilir)",
+      "kode": "SP-03",
+      "cakupan": "Puncak, Kota & Kab. Bogor, Kota Depok, hingga Manggarai",
+      "panjangSungai": "119 km",
+      "jumlahPos": 12,
+      "luasIrigasi": "3.680 Ha",
+      "koordinat": "-6.5950, 106.8375",
+      "sungaiUtama": ["Sungai Ciliwung", "Sungai Ciesek", "Sungai Cibalok"],
+      "infrastruktur": ["Bendung Katulampa", "Pos Depok", "Pintu Air Manggarai", "Saluran Irigasi Ciawi"],
+      "deskripsi": "Pusat mitigasi banjir Jabodetabek dengan simpul utama Bendung Katulampa, mengontrol debit limpasan air hujan dari kawasan pegunungan."
+    },
+    {
+      "id": "sp4",
+      "nama": "Satuan Pelayanan Cikarang - Bekasi",
+      "kode": "SP-04",
+      "cakupan": "Kabupaten Bekasi & Kota Bekasi",
+      "panjangSungai": "104 km",
+      "jumlahPos": 7,
+      "luasIrigasi": "6.800 Ha",
+      "koordinat": "-6.2297, 107.0066",
+      "sungaiUtama": ["Kali Bekasi", "Sungai Cikarang", "Sungai Cileungsi"],
+      "infrastruktur": ["Bendung Bekasi Hulu", "Bendung Cikarang", "Saluran Tarum Barat"],
+      "deskripsi": "Menjamin ketersediaan pasokan air baku industri dan persawahan hilir serta pengendalian debit sungai Kali Bekasi."
+    }
+  ],
+  "berita": [
+    {
+      "id": 1,
+      "judul": "Kesiapsiagaan Menghadapi Siklus Hujan Ekstrem di Wilayah Hulu Ciliwung",
+      "kategori": "Mitigasi",
+      "tanggal": "2026-11-05",
+      "penulis": "Humas UPTD PSDA",
+      "ringkasan": "UPTD PSDA Ciliwung-Cisadane menyiagakan posko 24 jam di Bendung Katulampa untuk memantau fluktuasi debit air secara telemetri.",
+      "foto": "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800"
+    },
+    {
+      "id": 2,
+      "judul": "Pembersihan Sedimen Saluran Sekunder Irigasi di Wilayah Ciawi Rampung",
+      "kategori": "Pemeliharaan",
+      "tanggal": "2026-10-30",
+      "penulis": "Tim Operasi & Pemeliharaan",
+      "ringkasan": "Pengerukan lumpur sepanjang 2,8 km berhasil memulihkan debit distribusi air ke 450 hektar lahan persawahan petani.",
+      "foto": "https://images.unsplash.com/photo-1468436139062-f60851436e2a?w=800"
+    },
+    {
+      "id": 3,
+      "judul": "Sosialisasi Konservasi Sungai dan Penanaman Pohon di Sempadan Cisadane",
+      "kategori": "Konservasi",
+      "tanggal": "2026-10-22",
+      "penulis": "Satpel Cisadane",
+      "ringkasan": "Bersama komunitas peduli sungai, aksi tanam 1.000 bibit pohon penyerap air dilakukan guna memperkuat tebing alami dari abrasi.",
+      "foto": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=800"
+    }
+  ]
+}

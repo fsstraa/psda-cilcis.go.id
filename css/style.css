@@ -1,0 +1,373 @@
+/**
+ * ==============================================================================
+ * PORTAL WEB UPTD PSDA WILAYAH SUNGAI CILIWUNG - CISADANE
+ * DINAS SUMBER DAYA AIR PROVINSI JAWA BARAT
+ * ------------------------------------------------------------------------------
+ * File: css/style.css
+ * Deskripsi: Custom Styling, CSS Variables, Theme Jawa Barat & Water Animations
+ * ==============================================================================
+ */
+
+/* --------------------------------------------------------------------------
+ * CSS VARIABLES & COLOR PALETTE (JAWA BARAT & WATER IDENTITY)
+ * -------------------------------------------------------------------------- */
+:root {
+  /* Brand Navy & Deep Blue */
+  --color-primary-dark: #071938;
+  --color-primary-navy: #0f2b5c;
+  --color-primary-blue: #1a4480;
+  --color-secondary-blue: #0284c7;
+  --color-water-sky: #0ea5e9;
+  --color-water-light: #e0f2fe;
+
+  /* Jabar Gold Accent */
+  --color-jabar-gold: #d4af37;
+  --color-jabar-gold-light: #f59e0b;
+  --color-jabar-gold-dark: #b8860b;
+
+  /* Status Colors */
+  --status-normal: #10b981;
+  --status-siaga4: #0ea5e9;
+  --status-siaga3: #eab308;
+  --status-siaga2: #f97316;
+  --status-siaga1: #ef4444;
+
+  /* Surface Neutrals */
+  --bg-slate-soft: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-light: rgba(226, 232, 240, 0.8);
+}
+
+/* --------------------------------------------------------------------------
+ * GLOBAL RESETS & TYPOGRAPHY
+ * -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--bg-slate-soft);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------------------
+ * MULTI-VIEW SPA PANEL (Halaman Terpisah, Bukan Mode Gulir Panjang)
+ * -------------------------------------------------------------------------- */
+@keyframes fadeInView {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-panel {
+  display: none;
+}
+
+.view-panel.active {
+  display: block;
+  animation: fadeInView 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Nav Link Active Highlight */
+.nav-link.active-nav {
+  background-color: #ffffff !important;
+  color: #0284c7 !important;
+  box-shadow: 0 2px 8px -1px rgba(15, 23, 42, 0.08);
+  font-weight: 800 !important;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+/* --------------------------------------------------------------------------
+ * GLASSMORPHISM & CARD EFFECTS
+ * -------------------------------------------------------------------------- */
+.glass-header {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.05);
+}
+
+/* --------------------------------------------------------------------------
+ * WATER WAVE ANIMATION EFFECT
+ * -------------------------------------------------------------------------- */
+.wave-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  transform: translateZ(0);
+}
+
+.wave-svg {
+  position: relative;
+  display: block;
+  width: calc(100% + 1.3px);
+  height: 65px;
+}
+
+.wave-animation > use {
+  animation: moveWave 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+}
+
+.wave-animation > use:nth-child(1) {
+  animation-delay: -2s;
+  animation-duration: 7s;
+  fill: rgba(248, 250, 252, 0.25);
+}
+
+.wave-animation > use:nth-child(2) {
+  animation-delay: -3s;
+  animation-duration: 10s;
+  fill: rgba(248, 250, 252, 0.5);
+}
+
+.wave-animation > use:nth-child(3) {
+  animation-delay: -4s;
+  animation-duration: 13s;
+  fill: rgba(248, 250, 252, 0.75);
+}
+
+.wave-animation > use:nth-child(4) {
+  animation-delay: -5s;
+  animation-duration: 20s;
+  fill: var(--bg-slate-soft);
+}
+
+@keyframes moveWave {
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * PARTICLE CANVAS OVERLAY
+ * -------------------------------------------------------------------------- */
+#particleCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* --------------------------------------------------------------------------
+ * TMA STATUS & INTERACTIVE CHART CHIPS
+ * -------------------------------------------------------------------------- */
+.chart-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #334155;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.chart-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+}
+
+.chart-chip.inactive {
+  opacity: 0.45;
+  background-color: #f1f5f9;
+  text-decoration: line-through;
+}
+
+.status-normal {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #065f46;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.status-siaga4 {
+  background-color: rgba(14, 165, 233, 0.1);
+  color: #0369a1;
+  border-color: rgba(14, 165, 233, 0.3);
+}
+
+.status-siaga3 {
+  background-color: rgba(234, 179, 8, 0.12);
+  color: #854d0e;
+  border-color: rgba(234, 179, 8, 0.4);
+}
+
+.status-siaga2 {
+  background-color: rgba(249, 115, 22, 0.12);
+  color: #9a3412;
+  border-color: rgba(249, 115, 22, 0.4);
+}
+
+.status-siaga1 {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #991b1b;
+  border-color: rgba(239, 68, 68, 0.4);
+  animation: pulseCritical 1.5s infinite;
+}
+
+@keyframes pulseCritical {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * HERO & PROFIL CAROUSEL / SLIDER (2 DETIK SMOOTH TRANSITION)
+ * -------------------------------------------------------------------------- */
+.hero-slide, .profil-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 2s ease-out;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.hero-slide.active, .profil-slide.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* --------------------------------------------------------------------------
+ * PEGAWAI CAROUSEL (BERGULIR HALUS SETIAP 2 DETIK)
+ * -------------------------------------------------------------------------- */
+.pegawai-slider-viewport {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.pegawai-slider-track {
+  display: flex;
+  transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+.pegawai-slide-card {
+  flex: 0 0 100%;
+  padding: 0 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .pegawai-slide-card {
+    flex: 0 0 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pegawai-slide-card {
+    flex: 0 0 33.333333%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * DRAG & DROP FILE ZONE
+ * -------------------------------------------------------------------------- */
+.drop-zone {
+  border: 2px dashed #cbd5e1;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  background-color: #f8fafc;
+}
+
+.drop-zone:hover, .drop-zone.dragover {
+  border-color: #0284c7;
+  background-color: #f0f9ff;
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+ * MODAL & TOAST
+ * -------------------------------------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(7, 25, 56, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  transition: all 0.3s ease;
+}
+
+.modal-overlay.hidden {
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Toast Anim */
+@keyframes toastSlideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.toast-item {
+  animation: toastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* --------------------------------------------------------------------------
+ * CUSTOM SCROLLBAR
+ * -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
