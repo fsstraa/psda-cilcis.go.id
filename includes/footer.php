@@ -58,12 +58,36 @@
       <!-- Kolom 4: Informasi Kontak Cepat -->
       <div class="space-y-3">
         <p class="text-white font-bold text-sm tracking-wider uppercase">Kontak Informasi</p>
-        <p class="text-slate-400 leading-relaxed">
-          Jl. Paledang No. 35, Bogor 16122<br>
-          Telp: (0251) 8355254<br>
-          Email: dissda@jabarprov.go.id<br>
-          Jam Operasional: Senin-Jumat 07:30 - 16:00
-        </p>
+        <ul class="space-y-2 text-slate-400 leading-relaxed">
+          <li>
+            <a href="https://maps.google.com/?q=-6.5976,106.7915" target="_blank" rel="noopener noreferrer" class="hover:text-jabar-gold transition-colors flex items-center gap-1.5">
+              <i class="ph-fill ph-map-pin text-jabar-gold"></i>
+              <span>Jl. Paledang No. 35, Bogor 16122</span>
+            </a>
+          </li>
+          <li>
+            <a href="tel:+622518355254" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+              <i class="ph-fill ph-phone-call text-emerald-400"></i>
+              <span>Telp: (0251) 8355254</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:dissda@jabarprov.go.id" class="hover:text-sky-400 transition-colors flex items-center gap-1.5">
+              <i class="ph-fill ph-envelope-simple text-sky-400"></i>
+              <span>Email: dissda@jabarprov.go.id</span>
+            </a>
+          </li>
+          <li class="flex items-center gap-1.5">
+            <i class="ph-fill ph-clock text-amber-400"></i>
+            <span>Senin - Jumat 07:30 - 16:00 WIB</span>
+          </li>
+          <li>
+            <a href="https://instagram.com/uptdpsdacilcis" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition-colors flex items-center gap-1.5">
+              <i class="ph-bold ph-instagram-logo text-pink-400"></i>
+              <span>@uptdpsdacilcis</span>
+            </a>
+          </li>
+        </ul>
       </div>
 
     </div>

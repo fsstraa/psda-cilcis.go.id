@@ -10,48 +10,7 @@
  */
 
 require_once __DIR__ . '/config.php';
-$siteData = readJsonFile(DATA_FILE, []);
-$kontak = $siteData['kontak'] ?? [
-    'alamat' => 'Jl. Paledang No. 35, Bogor',
-    'telepon' => '(0251) 8355254',
-    'email' => 'dissda@jabarprov.go.id',
-    'jamKerja' => 'Senin - Jumat 07:30 - 16:00 WIB',
-    'instagram' => '@uptdpsdacilcis'
-];
 ?>
-<!-- TOP BAR INFORMASI KONTAK RESMI -->
-<div id="topBar" class="bg-jabar-dark text-slate-300 text-xs py-2.5 px-4 border-b border-slate-800/80 transition-all z-50">
-  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
-    <div class="flex items-center gap-4 flex-wrap justify-center md:justify-start">
-      <span class="flex items-center gap-1.5 text-slate-300">
-        <i class="ph-fill ph-map-pin text-jabar-gold text-sm"></i>
-        <span id="topAlamat" class="font-medium"><?php echo htmlspecialchars($kontak['alamat']); ?></span>
-      </span>
-      <span class="text-slate-600 hidden sm:inline">•</span>
-      <span class="flex items-center gap-1.5 text-slate-300">
-        <i class="ph-fill ph-phone-call text-emerald-400 text-sm"></i>
-        <span id="topTelepon" class="font-medium"><?php echo htmlspecialchars($kontak['telepon']); ?></span>
-      </span>
-      <span class="text-slate-600 hidden sm:inline">•</span>
-      <span class="flex items-center gap-1.5 text-slate-300">
-        <i class="ph-fill ph-envelope-simple text-sky-400 text-sm"></i>
-        <span id="topEmail" class="font-medium"><?php echo htmlspecialchars($kontak['email']); ?></span>
-      </span>
-    </div>
-    <div class="flex items-center gap-4">
-      <span class="flex items-center gap-1.5 text-slate-400">
-        <i class="ph-fill ph-clock text-amber-400 text-sm"></i>
-        <span id="topJamKerja"><?php echo htmlspecialchars($kontak['jamKerja']); ?></span>
-      </span>
-      <span class="text-slate-600">|</span>
-      <a id="topInstagram" href="https://instagram.com/<?php echo str_replace('@', '', $kontak['instagram']); ?>" target="_blank" class="flex items-center gap-1 text-slate-300 hover:text-jabar-gold transition-colors font-medium">
-        <i class="ph-bold ph-instagram-logo text-pink-400"></i>
-        <span><?php echo htmlspecialchars($kontak['instagram']); ?></span>
-      </a>
-    </div>
-  </div>
-</div>
-
 <!-- STICKY HEADER & NAVBAR (TRIPLE LOGO ASLI JABAR - DSDA - UPTD) -->
 <header class="sticky top-0 z-40 glass-header shadow-sm transition-all">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -175,9 +175,12 @@ $isPhpLoggedIn = isAdminLoggedIn();
             <span>Kontak & Hero Banner</span>
           </button>
 
-          <button onclick="switchTab('tab-pengaduan')" id="nav-tab-pengaduan" class="tab-nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl font-semibold text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
-            <i class="ph-bold ph-tray text-base"></i>
-            <span>Aspirasi Masuk</span>
+          <button onclick="switchTab('tab-pengaduan')" id="nav-tab-pengaduan" class="tab-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-xl font-semibold text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
+            <span class="flex items-center gap-3">
+              <i class="ph-bold ph-tray text-base"></i>
+              <span>Layanan & Pengaduan</span>
+            </span>
+            <span id="sidebarPengaduanBadge" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500 text-white">0</span>
           </button>
         </nav>
       </div>
@@ -251,20 +254,88 @@ $isPhpLoggedIn = isAdminLoggedIn();
             </div>
           </div>
 
-          <div class="glass-panel rounded-3xl p-6 border border-white flex items-center gap-4">
+          <div onclick="switchTab('tab-pengaduan')" class="glass-panel rounded-3xl p-6 border border-white hover:border-rose-200 cursor-pointer transition-all flex items-center gap-4">
             <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl flex-shrink-0">
               <i class="ph-bold ph-tray"></i>
             </div>
             <div>
-              <p class="text-xs text-slate-400 font-semibold uppercase">Aspirasi Masuk</p>
+              <p class="text-xs text-slate-400 font-semibold uppercase">Layanan & Pengaduan</p>
               <p id="statTotalPengaduan" class="text-2xl font-black text-jabar-navy">0</p>
-              <p class="text-[10px] text-slate-500 font-medium">Formulir Diterima</p>
+              <p class="text-[10px] text-rose-600 font-bold">Pengaduan, Magang & Narsum</p>
             </div>
           </div>
         </div>
 
+        <!-- Ringkasan Laporan Pelayanan Terbaru di Dashboard Utama -->
         <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white space-y-4">
-          <h3 class="text-base font-extrabold text-jabar-navy">Status TMA Real-Time (Snapshot)</h3>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-jabar-navy flex items-center gap-2">
+                <i class="ph-bold ph-bell-ringing text-rose-600"></i>
+                <span>Laporan Pelayanan Masuk Terbaru (Pengaduan, Magang/PKL & Narasumber)</span>
+              </h3>
+              <p class="text-xs text-slate-500">Notifikasi dikirim ke Telegram bot admin & Email Admin (<strong>fachrysatriaputra27@gmail.com</strong>).</p>
+            </div>
+            <button onclick="switchTab('tab-pengaduan')" class="px-3.5 py-2 rounded-xl bg-jabar-navy hover:bg-jabar-blue text-white text-xs font-bold flex items-center gap-1.5 self-start sm:self-auto">
+              <span>Kelola Semua Laporan</span>
+              <i class="ph-bold ph-arrow-right"></i>
+            </button>
+          </div>
+          <div id="dashboardRecentPengaduan" class="space-y-3"></div>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h3 class="text-base font-extrabold text-jabar-navy">Status TMA Real-Time & Konektor Telemetri</h3>
+            <button type="button" onclick="sinkronisasiTMAResmiCMS()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all self-start sm:self-auto">
+              <i class="ph-bold ph-cloud-arrow-down"></i>
+              <span>Sinkronkan API Resmi</span>
+            </button>
+          </div>
+
+          <!-- Banner Integrasi Sumber API Telemetri Resmi (Khusus Dashboard Admin) -->
+          <div class="bg-sky-50/70 rounded-2xl p-4 sm:p-5 border border-sky-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-white border border-sky-200 text-sky-600 flex items-center justify-center text-xl flex-shrink-0 shadow-sm">
+                <i class="ph-bold ph-plugs-connected"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-sky-100 text-sky-800">Konektor API Resmi Aktif</span>
+                  <span id="tmaActiveSourceLabel" class="text-xs font-bold text-jabar-navy">Posko Banjir Dinas SDA (EWS)</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Terhubung dengan jaringan Pos Duga Air (AWLR) resmi Kementerian PU (BBWS Ciliwung Cisadane), Dinas SDA, & Open API Kebencanaan:</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+              <a href="https://fmscc.sdatelemetry.com/live-report" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200 flex items-center gap-1 transition-all shadow-sm">
+                <i class="ph-bold ph-broadcast text-sky-600"></i>
+                <span>BBWS FMSCC</span>
+                <i class="ph-bold ph-arrow-up-right text-[10px]"></i>
+              </a>
+              <a href="https://sih3.sdatelemetry.com/pos-duga-air" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200 flex items-center gap-1 transition-all shadow-sm">
+                <i class="ph-bold ph-waves text-emerald-600"></i>
+                <span>SIH3 BBWS Cilicis</span>
+                <i class="ph-bold ph-arrow-up-right text-[10px]"></i>
+              </a>
+              <a href="https://hkabbwscc.higertech.com/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200 flex items-center gap-1 transition-all shadow-sm">
+                <i class="ph-bold ph-cpu text-amber-600"></i>
+                <span>Telemetri AWLR</span>
+                <i class="ph-bold ph-arrow-up-right text-[10px]"></i>
+              </a>
+              <a href="https://poskobanjir.dsdadki.web.id/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200 flex items-center gap-1 transition-all shadow-sm">
+                <i class="ph-bold ph-shield-warning text-rose-600"></i>
+                <span>Posko SDA</span>
+                <i class="ph-bold ph-arrow-up-right text-[10px]"></i>
+              </a>
+              <a href="api/tma_resmi.php" target="_blank" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 flex items-center gap-1 transition-all shadow-sm" title="Lihat Output Endpoint JSON Resmi">
+                <i class="ph-bold ph-code"></i>
+                <span>JSON API</span>
+              </a>
+            </div>
+          </div>
+
           <div id="dashboardTMAStatus" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs"></div>
         </div>
 
@@ -292,11 +363,20 @@ $isPhpLoggedIn = isAdminLoggedIn();
       <div id="tab-tma" class="tab-content space-y-8">
         <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white space-y-6">
           <div class="flex items-center justify-between flex-wrap gap-3">
-            <h3 class="text-base font-extrabold text-jabar-navy">Input Data Tinggi Muka Air (TMA)</h3>
-            <button onclick="simulasikanFluktuasiTMA()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-md transition-all">
-              <i class="ph-bold ph-arrows-clockwise"></i>
-              <span>Simulasi Fluktuasi Acak</span>
-            </button>
+            <div>
+              <h3 class="text-base font-extrabold text-jabar-navy">Sinkronisasi Telemetri Resmi & Override Pos TMA</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Terintegrasi dengan BBWS Ciliwung Cisadane (SIH3/FMSCC), Posko Banjir Dinas SDA, & PetaBencana Open API.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="sinkronisasiTMAResmiCMS()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-md transition-all">
+                <i class="ph-bold ph-cloud-arrow-down"></i>
+                <span>Tarik Data API Resmi (BBWS / DSDA)</span>
+              </button>
+              <button type="button" onclick="simulasikanFluktuasiTMA()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition-all">
+                <i class="ph-bold ph-arrows-clockwise"></i>
+                <span>Uji Simulasi</span>
+              </button>
+            </div>
           </div>
 
           <form onsubmit="handleSaveTMA(event)" class="space-y-6">
@@ -636,21 +716,153 @@ $isPhpLoggedIn = isAdminLoggedIn();
         </div>
       </div>
 
-      <!-- TAB 6: DAFTAR ASPIRASI / PENGADUAN MASUK -->
+      <!-- TAB 6: DAFTAR ASPIRASI / PENGADUAN / MAGANG / NARASUMBER MASUK -->
       <div id="tab-pengaduan" class="tab-content space-y-6">
-        <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white space-y-4">
-          <div class="flex items-center justify-between">
+        
+        <!-- Kartu Statistik Kategori Layanan -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-panel rounded-2xl p-4 border border-white flex items-center justify-between">
             <div>
-              <h3 class="text-base font-extrabold text-jabar-navy">Kotak Masuk Aspirasi & Pengaduan</h3>
-              <p class="text-xs text-slate-500">Daftar formulir permohonan yang dikirim masyarakat lewat portal publik.</p>
+              <p class="text-[10px] font-bold text-slate-400 uppercase">Total Semua Layanan</p>
+              <p id="countAllLayanan" class="text-xl font-black text-jabar-navy mt-0.5">0</p>
             </div>
-            <button onclick="hapusSemuaPengaduan()" class="text-xs font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1 transition-colors">
-              <i class="ph-bold ph-trash"></i>
-              <span>Kosongkan Kotak Masuk</span>
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-lg">
+              <i class="ph-bold ph-tray"></i>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-4 border border-white flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold text-slate-400 uppercase">Pengaduan Air</p>
+              <p id="countPengaduanItem" class="text-xl font-black text-rose-600 mt-0.5">0</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg">
+              <i class="ph-bold ph-megaphone"></i>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-4 border border-white flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold text-slate-400 uppercase">Pengajuan Magang/PKL</p>
+              <p id="countPKLItem" class="text-xl font-black text-emerald-600 mt-0.5">0</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg">
+              <i class="ph-bold ph-student"></i>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-4 border border-white flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold text-slate-400 uppercase">Permohonan Narsum</p>
+              <p id="countNarsumItem" class="text-xl font-black text-amber-600 mt-0.5">0</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg">
+              <i class="ph-bold ph-chalkboard-teacher"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Notifikasi: Telegram Admin, Email Admin & Auto-Reply Pelapor -->
+        <div class="glass-panel rounded-3xl p-6 border border-white space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl flex-shrink-0">
+                <i class="ph-bold ph-telegram-logo"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-jabar-navy">Pengaturan Notifikasi Otomatis</h3>
+                <p class="text-xs text-slate-500">Laporan baru dikirim ke Telegram bot admin & email admin. Pemohon menerima email bukti, serta email + WhatsApp saat permohonan disetujui.</p>
+              </div>
+            </div>
+            <button type="button" onclick="toggleNotifConfigPanel()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 self-start sm:self-auto">
+              <i class="ph-bold ph-gear"></i>
+              <span>Pengaturan Bot / SMTP / WhatsApp</span>
             </button>
           </div>
 
-          <div id="cmsPengaduanContainer" class="space-y-3"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+              <i class="ph-fill ph-telegram-logo text-sky-600 text-2xl"></i>
+              <div>
+                <p class="text-[10px] font-bold text-slate-400 uppercase">Bot Telegram ADMIN PSDA CILCIS (+6281514252430)</p>
+                <p id="labelTelegramActive" class="font-black text-slate-800">Belum aktif - isi Bot Token</p>
+              </div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+              <i class="ph-fill ph-envelope-simple text-sky-600 text-2xl"></i>
+              <div>
+                <p class="text-[10px] font-bold text-slate-400 uppercase">Email Admin Penerima Laporan</p>
+                <p id="labelAdminEmailActive" class="font-black text-slate-800">fachrysatriaputra27@gmail.com</p>
+              </div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+              <i class="ph-fill ph-paper-plane-tilt text-amber-600 text-2xl"></i>
+              <div>
+                <p class="text-[10px] font-bold text-slate-400 uppercase">Email Pengirim Otomatis ke User</p>
+                <p id="labelSenderEmailActive" class="font-black text-slate-800">fachrysatriaputra27@gmail.com</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="notifConfigForm" onsubmit="handleSaveNotifConfig(event)" class="hidden pt-3 border-t border-slate-200 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Email Admin & Pengirim Otomatis</label>
+                <input type="email" id="cfgAdminEmail" value="fachrysatriaputra27@gmail.com" required class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Gmail App Password (agar email terkirim via SMTP Gmail)</label>
+                <input type="password" id="cfgSmtpPassword" placeholder="16 digit App Password" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Telegram Bot Token (dari @BotFather)</label>
+                <input type="password" id="cfgTelegramToken" placeholder="123456789:AA..." class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Telegram Chat ID Admin (otomatis terdeteksi)</label>
+                <input type="text" id="cfgTelegramChatId" placeholder="Terisi otomatis setelah admin menekan /start di bot" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Token Gateway WhatsApp Fonnte (untuk WhatsApp otomatis ke pemohon saat disetujui)</label>
+                <input type="password" id="cfgFonnteToken" placeholder="Token API Fonnte" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white">
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">Langkah Telegram: buat bot bernama <strong>ADMIN PSDA CILCIS</strong> lewat @BotFather, tempel token di atas, lalu dari akun Telegram admin (+6281514252430) buka bot dan tekan <strong>Start</strong>. Klik <strong>Simpan & Tes Telegram</strong>.</p>
+            <div class="flex flex-wrap justify-end gap-2">
+              <button type="button" onclick="handleTelegramTest()" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow">Simpan & Tes Telegram</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-jabar-navy text-white text-xs font-bold shadow">Simpan Konfigurasi</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Daftar Laporan Masuk -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-jabar-navy">Kotak Masuk Pelayanan Publik (Pengaduan, Magang & Narasumber)</h3>
+              <p class="text-xs text-slate-500">Daftar seluruh laporan dan permohonan yang dikirimkan pengguna beserta data lengkapnya.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="loadCMSPengaduan()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1 transition-colors">
+                <i class="ph-bold ph-arrows-clockwise"></i>
+                <span>Muat Ulang</span>
+              </button>
+              <button onclick="hapusSemuaPengaduan()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold flex items-center gap-1 transition-colors">
+                <i class="ph-bold ph-trash"></i>
+                <span>Kosongkan Semua</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Kategori -->
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button type="button" onclick="filterCMSPengaduan('all')" id="filter-layanan-all" class="px-3.5 py-1.5 rounded-xl font-bold bg-jabar-navy text-white">Semua Layanan</button>
+            <button type="button" onclick="filterCMSPengaduan('pengaduan')" id="filter-layanan-pengaduan" class="px-3.5 py-1.5 rounded-xl font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Pengaduan Air</button>
+            <button type="button" onclick="filterCMSPengaduan('pkl')" id="filter-layanan-pkl" class="px-3.5 py-1.5 rounded-xl font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Pengajuan Magang / PKL</button>
+            <button type="button" onclick="filterCMSPengaduan('narasumber')" id="filter-layanan-narasumber" class="px-3.5 py-1.5 rounded-xl font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Permohonan Narasumber</button>
+          </div>
+
+          <div id="cmsPengaduanContainer" class="space-y-4"></div>
         </div>
       </div>
 

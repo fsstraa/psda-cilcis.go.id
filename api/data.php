@@ -10,6 +10,7 @@
  */
 
 require_once __DIR__ . '/../includes/config.php';
+require_once __DIR__ . '/tma_resmi.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
 
@@ -19,13 +20,15 @@ if ($method === 'OPTIONS') {
 }
 
 // ------------------------------------------------------------------------------
-// 1. GET: Ambil Data Publik PSDA (Tanpa Data Privasi Pengaduan Warga)
+// 1. GET: Ambil Data Publik PSDA + Sinkronisasi Otomatis Telemetri Resmi BBWS/DSDA
 // ------------------------------------------------------------------------------
 if ($method === 'GET') {
-    $data = readJsonFile(DATA_FILE, []);
+    $forceSync = isset($_GET['force_tma']) && $_GET['force_tma'] == '1';
+    $syncResult = syncOfficialTMAData($forceSync);
+    $data = $syncResult['data'] ?? readJsonFile(DATA_FILE, []);
     // Pastikan data pengaduan warga tidak pernah bocor lewat endpoint publik
     unset($data['pengaduanMasuk']);
-    jsonResponse('success', 'Data PSDA berhasil dimuat', $data);
+    jsonResponse('success', 'Data PSDA & Telemetri Resmi BBWS berhasil dimuat', $data);
 }
 
 // ------------------------------------------------------------------------------

@@ -1,0 +1,51 @@
+name: Deploy PHP Portal to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build_and_deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP CLI
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+
+      - name: Compile PHP Views into Static HTML for GitHub Pages
+        run: |
+          mkdir -p _site
+          php index.php > _site/index.html
+          php admin.php > _site/admin.html
+          sed -i 's/href="admin\.php"/href="admin.html"/g' _site/index.html _site/admin.html
+          sed -i 's/href="index\.php"/href="index.html"/g' _site/index.html _site/admin.html
+          cp -r assets css js _site/
+          mkdir -p _site/data
+          cp data/psda_data.json data/pengaduan.json _site/data/
+          touch _site/.nojekyll
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

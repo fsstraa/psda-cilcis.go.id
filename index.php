@@ -252,11 +252,11 @@ $hero = $siteData['hero'] ?? [
             </div>
             <div class="bg-emerald-50 border border-emerald-200 text-emerald-700 px-3 py-2 rounded-2xl text-[11px] font-bold flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>Auto-Refresh 60 dtk</span>
+              <span>Auto-Refresh Real-Time</span>
             </div>
-            <button onclick="refreshTMADataManual()" class="px-3.5 py-2 rounded-2xl bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 text-xs font-bold shadow-sm flex items-center gap-1.5 transition-all" title="Muat Ulang Data dari Server">
-              <i class="ph-bold ph-arrows-clockwise text-sm"></i>
-              <span>Segarkan</span>
+            <button onclick="refreshTMADataManual()" class="px-3.5 py-2 rounded-2xl bg-jabar-navy hover:bg-jabar-blue text-white border border-jabar-gold/40 text-xs font-bold shadow-sm flex items-center gap-1.5 transition-all" title="Muat Ulang Data TMA Terkini">
+              <i class="ph-bold ph-arrows-clockwise text-sm text-jabar-gold"></i>
+              <span>Segarkan Data</span>
             </button>
           </div>
         </div>
@@ -526,37 +526,46 @@ $hero = $siteData['hero'] ?? [
               <h3 class="text-base font-black text-jabar-navy border-b border-slate-100 pb-3">Informasi Kantor Resmi</h3>
 
               <div class="space-y-4 text-xs">
-                <div class="flex items-start gap-3.5">
-                  <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg flex-shrink-0 mt-0.5">
+                <a id="kontakAlamatLink" href="https://maps.google.com/?q=-6.5976,106.7915" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3.5 p-2.5 -mx-2.5 rounded-2xl hover:bg-sky-50/70 transition-all group">
+                  <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 group-hover:bg-sky-600 group-hover:text-white flex items-center justify-center text-lg flex-shrink-0 mt-0.5 transition-colors">
                     <i class="ph-bold ph-map-pin"></i>
                   </div>
-                  <div>
-                    <p class="text-slate-400 font-semibold uppercase text-[10px]">Alamat Gedung Kantor</p>
-                    <p id="kontakAlamat" class="font-bold text-slate-800 mt-0.5 leading-relaxed">Jl. Paledang No. 35, Bogor, Jawa Barat 16122</p>
+                  <div class="flex-1">
+                    <p class="text-slate-400 font-semibold uppercase text-[10px] flex items-center gap-1">
+                      <span>Alamat Gedung Kantor</span>
+                      <i class="ph-bold ph-arrow-up-right text-[10px] text-sky-600"></i>
+                    </p>
+                    <p id="kontakAlamat" class="font-bold text-slate-800 group-hover:text-sky-700 mt-0.5 leading-relaxed transition-colors">Jl. Paledang No. 35, Bogor, Jawa Barat 16122</p>
                   </div>
-                </div>
+                </a>
 
-                <div class="flex items-start gap-3.5">
-                  <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg flex-shrink-0 mt-0.5">
+                <a id="kontakTeleponLink" href="tel:+622518355254" class="flex items-start gap-3.5 p-2.5 -mx-2.5 rounded-2xl hover:bg-emerald-50/70 transition-all group">
+                  <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center text-lg flex-shrink-0 mt-0.5 transition-colors">
                     <i class="ph-bold ph-phone-call"></i>
                   </div>
-                  <div>
-                    <p class="text-slate-400 font-semibold uppercase text-[10px]">Saluran Telepon Kantor</p>
-                    <p id="kontakTelepon" class="font-bold text-slate-800 mt-0.5">(0251) 8355254</p>
+                  <div class="flex-1">
+                    <p class="text-slate-400 font-semibold uppercase text-[10px] flex items-center gap-1">
+                      <span>Saluran Telepon Kantor </span>
+                      <i class="ph-bold ph-arrow-up-right text-[10px] text-emerald-600"></i>
+                    </p>
+                    <p id="kontakTelepon" class="font-bold text-slate-800 group-hover:text-emerald-700 mt-0.5 transition-colors">(0251) 8355254</p>
                   </div>
-                </div>
+                </a>
 
-                <div class="flex items-start gap-3.5">
-                  <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg flex-shrink-0 mt-0.5">
+                <a id="kontakEmailLink" href="mailto:dissda@jabarprov.go.id" class="flex items-start gap-3.5 p-2.5 -mx-2.5 rounded-2xl hover:bg-blue-50/70 transition-all group">
+                  <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center text-lg flex-shrink-0 mt-0.5 transition-colors">
                     <i class="ph-bold ph-envelope"></i>
                   </div>
-                  <div>
-                    <p class="text-slate-400 font-semibold uppercase text-[10px]">Email Korespondensi</p>
-                    <p id="kontakEmail" class="font-bold text-slate-800 mt-0.5">dissda@jabarprov.go.id</p>
+                  <div class="flex-1">
+                    <p class="text-slate-400 font-semibold uppercase text-[10px] flex items-center gap-1">
+                      <span>Email Korespondensi </span>
+                      <i class="ph-bold ph-arrow-up-right text-[10px] text-blue-600"></i>
+                    </p>
+                    <p id="kontakEmail" class="font-bold text-slate-800 group-hover:text-blue-700 mt-0.5 transition-colors">dissda@jabarprov.go.id</p>
                   </div>
-                </div>
+                </a>
 
-                <div class="flex items-start gap-3.5">
+                <div class="flex items-start gap-3.5 p-2.5 -mx-2.5">
                   <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg flex-shrink-0 mt-0.5">
                     <i class="ph-bold ph-clock"></i>
                   </div>
@@ -566,15 +575,18 @@ $hero = $siteData['hero'] ?? [
                   </div>
                 </div>
 
-                <div class="flex items-start gap-3.5">
-                  <div class="w-9 h-9 rounded-xl bg-pink-100 text-pink-700 flex items-center justify-center text-lg flex-shrink-0 mt-0.5">
+                <a id="kontakInstagramLink" href="https://instagram.com/uptdpsdacilcis" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3.5 p-2.5 -mx-2.5 rounded-2xl hover:bg-pink-50/70 transition-all group">
+                  <div class="w-9 h-9 rounded-xl bg-pink-100 text-pink-700 group-hover:bg-pink-600 group-hover:text-white flex items-center justify-center text-lg flex-shrink-0 mt-0.5 transition-colors">
                     <i class="ph-bold ph-instagram-logo"></i>
                   </div>
-                  <div>
-                    <p class="text-slate-400 font-semibold uppercase text-[10px]">Media Sosial Resmi</p>
-                    <p id="kontakInstagram" class="font-bold text-slate-800 mt-0.5">@uptdpsdacilcis</p>
+                  <div class="flex-1">
+                    <p class="text-slate-400 font-semibold uppercase text-[10px] flex items-center gap-1">
+                      <span>Media Sosial Resmi </span>
+                      <i class="ph-bold ph-arrow-up-right text-[10px] text-pink-600"></i>
+                    </p>
+                    <p id="kontakInstagram" class="font-bold text-slate-800 group-hover:text-pink-600 mt-0.5 transition-colors">@uptdpsdacilcis</p>
                   </div>
-                </div>
+                </a>
               </div>
             </div>
           </div>
@@ -612,7 +624,7 @@ $hero = $siteData['hero'] ?? [
                 </div>
 
                 <div class="relative z-10 self-start bg-white/90 backdrop-blur-md px-3 py-1 rounded-lg text-[10px] font-bold text-slate-700 shadow-sm">
-                  Zona Hulu WS Ciliwung - Cisadane
+              
                 </div>
               </div>
             </div>
@@ -752,28 +764,36 @@ $hero = $siteData['hero'] ?? [
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Instansi / Lembaga Pengundang *</label>
-              <input type="text" id="narasumberInstansi" placeholder="Nama Universitas / Instansi / Komunitas" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white">
+              <input type="text" id="narasumberInstansi" placeholder="Nama Universitas / Instansi / Komunitas" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Nama PIC Penanggung Jawab *</label>
-              <input type="text" id="narasumberNama" placeholder="Nama lengkap PIC" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white">
+              <input type="text" id="narasumberNama" placeholder="Nama lengkap PIC" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp PIC (+62) *</label>
-              <input type="tel" id="narasumberKontak" placeholder="81234567890" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white">
+              <div class="flex items-center">
+                <span class="bg-slate-100 border border-r-0 border-slate-200 px-3 py-2.5 rounded-l-xl text-xs text-slate-600 font-bold">+62</span>
+                <input type="tel" id="narasumberKontak" placeholder="81234567890" class="w-full text-xs px-3.5 py-2.5 rounded-r-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              </div>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Acara yang Dimohonkan *</label>
-              <input type="date" id="narasumberTanggal" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Email Aktif *</label>
+              <input type="email" id="narasumberEmail" placeholder="email@instansi.ac.id" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
             </div>
           </div>
 
           <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Acara yang Dimohonkan *</label>
+            <input type="date" id="narasumberTanggal" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+          </div>
+
+          <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Topik Bahasan & Tempat Acara *</label>
-            <textarea id="narasumberDetail" rows="3" placeholder="Contoh: Webinar Konservasi Air DAS Ciliwung, via Zoom / Aula Kampus..." class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white"></textarea>
+            <textarea id="narasumberDetail" rows="3" placeholder="Contoh: Webinar Konservasi Air DAS Ciliwung, via Zoom / Aula Kampus..." class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none"></textarea>
           </div>
         </div>
 
@@ -782,39 +802,47 @@ $hero = $siteData['hero'] ?? [
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Nama Mahasiswa / Siswa Pemohon *</label>
-              <input type="text" id="pklNama" placeholder="Nama lengkap Anda" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white">
+              <input type="text" id="pklNama" placeholder="Nama lengkap Anda" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Nomor Induk Mahasiswa / NISN *</label>
-              <input type="text" id="pklNIM" placeholder="NIM / NISN" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white">
+              <input type="text" id="pklNIM" placeholder="NIM / NISN" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Asal Kampus / Sekolah *</label>
-              <input type="text" id="pklKampus" placeholder="Contoh: Institut Pertanian Bogor" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white">
+              <input type="text" id="pklKampus" placeholder="Contoh: Institut Pertanian Bogor" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Jurusan / Program Studi *</label>
-              <input type="text" id="pklJurusan" placeholder="Contoh: Teknik Sipil & Lingkungan" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white">
+              <input type="text" id="pklJurusan" placeholder="Contoh: Teknik Sipil & Lingkungan" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp (+62) *</label>
-              <input type="tel" id="pklKontak" placeholder="81234567890" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white">
+              <div class="flex items-center">
+                <span class="bg-slate-100 border border-r-0 border-slate-200 px-3 py-2.5 rounded-l-xl text-xs text-slate-600 font-bold">+62</span>
+                <input type="tel" id="pklKontak" placeholder="81234567890" class="w-full text-xs px-3.5 py-2.5 rounded-r-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              </div>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Rencana Periode Magang *</label>
-              <input type="text" id="pklPeriode" placeholder="Contoh: 1 Juli - 31 Agustus 2026" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Email Aktif *</label>
+              <input type="email" id="pklEmail" placeholder="mahasiswa@kampus.ac.id" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
             </div>
           </div>
 
           <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Rencana Periode Magang *</label>
+            <input type="text" id="pklPeriode" placeholder="Contoh: 1 Juli - 31 Agustus 2026" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+          </div>
+
+          <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Tujuan Magang / Judul Riset *</label>
-            <textarea id="pklDetail" rows="2" placeholder="Tuliskan fokus bidang kajian atau tujuan praktik kerja..." class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white"></textarea>
+            <textarea id="pklDetail" rows="2" placeholder="Tuliskan fokus bidang kajian atau tujuan praktik kerja..." class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none"></textarea>
           </div>
         </div>
 
@@ -846,7 +874,7 @@ $hero = $siteData['hero'] ?? [
           <button type="button" onclick="closeServiceModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all">
             Batal
           </button>
-          <button type="submit" class="px-6 py-2.5 rounded-xl bg-jabar-navy hover:bg-jabar-blue text-white text-xs font-bold shadow-md border border-jabar-gold/40 flex items-center gap-2 transition-all">
+          <button type="submit" id="btnSubmitService" class="px-6 py-2.5 rounded-xl bg-jabar-navy hover:bg-jabar-blue text-white text-xs font-bold shadow-md border border-jabar-gold/40 flex items-center gap-2 transition-all">
             <i class="ph-bold ph-paper-plane-right text-base text-jabar-gold"></i>
             <span>Kirim Permohonan Resmi</span>
           </button>
@@ -856,9 +884,44 @@ $hero = $siteData['hero'] ?? [
     </div>
   </div>
 
+  <!-- MODAL BUKTI PENGIRIMAN (DAPAT DIUNDUH PDF) -->
+  <div id="modalBuktiLaporan" class="modal-overlay hidden">
+    <div class="glass-panel rounded-3xl p-5 sm:p-7 w-full max-w-3xl max-h-[94vh] overflow-y-auto shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl shadow-sm">
+            <i class="ph-fill ph-check-circle"></i>
+          </div>
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Laporan Berhasil Terkirim</span>
+            <h3 class="text-base sm:text-lg font-black text-jabar-navy mt-0.5">Bukti Pengiriman Resmi</h3>
+          </div>
+        </div>
+        <button onclick="closeBuktiLaporanModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-slate-100 p-3">
+        <div id="buktiReceiptPreview" class="mx-auto"></div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-end gap-2">
+        <button type="button" onclick="downloadBuktiPdf()" id="btnDownloadBukti" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow flex items-center justify-center gap-2 transition-all">
+          <i class="ph-bold ph-file-pdf text-base"></i>
+          <span>Unduh Bukti (PDF)</span>
+        </button>
+        <button type="button" onclick="closeBuktiLaporanModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-jabar-navy hover:bg-jabar-blue text-white text-xs font-bold transition-all">
+          Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div id="toastContainer" class="fixed bottom-6 right-6 z-50 space-y-2 pointer-events-none flex flex-col items-end"></div>
 
   <!-- SCRIPTS LOGIKA DATA & APLIKASI -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
 </body>

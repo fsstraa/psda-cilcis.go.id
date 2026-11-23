@@ -8,21 +8,47 @@
  * ==============================================================================
  */
 
+const PSDA_DEMO_STORAGE_KEY = 'PSDA_CILCIS_LIVE_DEMO_V1';
+const PSDA_DEMO_PENGADUAN_KEY = 'PSDA_CILCIS_LIVE_PENGADUAN_V1';
+
 /**
  * Mengambil data utama portal dari server PHP (api/data.php)
- * @returns {Promise<Object>} Objek data PSDA dari data/psda_data.json
+ * dengan fallback otomatis ke data/psda_data.json & LocalStorage untuk GitHub Pages Live Demo
+ * @returns {Promise<Object>} Objek data PSDA
  */
 async function fetchPSDAData() {
   try {
     const res = await fetch('api/data.php', { cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const json = await res.json();
-    if (json && json.status === 'success' && json.data) {
-      return json.data;
+    const contentType = res.headers.get('content-type') || '';
+    if (res.ok && contentType.includes('application/json')) {
+      const json = await res.json();
+      if (json && json.status === 'success' && json.data) {
+        return json.data;
+      }
     }
-  } catch (error) {
-    console.error('Gagal memuat data dari server:', error);
+  } catch (_) {
+    // Fallback ke mode statis (GitHub Pages)
   }
+
+  // Fallback Mode Live Demo (GitHub Pages): cek LocalStorage dulu, lalu data/psda_data.json
+  try {
+    const localRaw = localStorage.getItem(PSDA_DEMO_STORAGE_KEY);
+    if (localRaw) {
+      const parsed = JSON.parse(localRaw);
+      if (parsed && parsed.monitoringTMA) return parsed;
+    }
+  } catch (_) {}
+
+  try {
+    const resJson = await fetch('data/psda_data.json', { cache: 'no-store' });
+    if (resJson.ok) {
+      const staticData = await resJson.json();
+      if (staticData && staticData.monitoringTMA) return staticData;
+    }
+  } catch (err) {
+    console.error('Gagal memuat data fallback:', err);
+  }
+
   return {
     kontak: {},
     hero: { sliderImages: [] },
@@ -41,34 +67,72 @@ async function syncWithServerPHP() {
 }
 
 /**
+ * Memicu sinkronisasi langsung ke endpoint API Telemetri Resmi
+ * (BBWS Ciliwung Cisadane SIH3/FMSCC, Posko Banjir Dinas SDA, PetaBencana Open API)
+ * @param {boolean} force Bypass cache interval server
+ * @returns {Promise<{ok: boolean, message: string, data?: Object, tmaMeta?: Object, syncedFromExternal?: boolean}>}
+ */
+async function syncOfficialTMAApi(force = true) {
+  try {
+    const url = `api/tma_resmi.php${force ? '?force=1' : ''}`;
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json();
+    if (json && json.status === 'success' && json.data) {
+      return {
+        ok: true,
+        message: json.message || 'Berhasil sinkronisasi data TMA resmi',
+        data: json.data.fullData,
+        tmaMeta: json.data.tmaMeta,
+        syncedFromExternal: Boolean(json.data.syncedFromExternal)
+      };
+    }
+    return { ok: false, message: (json && json.message) || 'Gagal menyinkronkan data TMA resmi' };
+  } catch (error) {
+    console.error('Gagal menghubungi endpoint telemetri resmi:', error);
+    return { ok: false, message: 'Gagal menghubungi konektor telemetri server' };
+  }
+}
+
+/**
  * Menyimpan perubahan data dari Admin CMS ke server PHP (api/data.php)
  * @param {Object} data Objek data PSDA yang telah diperbarui
  * @returns {Promise<{ok: boolean, message: string, unauthorized?: boolean}>}
  */
 async function savePSDAData(data) {
   try {
+    localStorage.setItem(PSDA_DEMO_STORAGE_KEY, JSON.stringify(data));
+  } catch (_) {}
+
+  try {
     const res = await fetch('api/data.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
     });
-    const json = await res.json();
-    if (res.status === 401) {
-      return { ok: false, unauthorized: true, message: json.message || 'Sesi login berakhir' };
+    const contentType = res.headers.get('content-type') || '';
+    if (contentType.includes('application/json')) {
+      const json = await res.json();
+      if (res.status === 401) {
+        return { ok: false, unauthorized: true, message: json.message || 'Sesi login berakhir' };
+      }
+      if (res.ok && json.status === 'success') {
+        window.dispatchEvent(new CustomEvent('psdaDataUpdated', { detail: data }));
+        return { ok: true, message: json.message || 'Data berhasil disimpan ke server' };
+      }
+      return { ok: false, message: (json && json.message) || 'Gagal menyimpan data ke server' };
     }
-    if (res.ok && json.status === 'success') {
-      window.dispatchEvent(new CustomEvent('psdaDataUpdated', { detail: data }));
-      return { ok: true, message: json.message || 'Data berhasil disimpan ke server' };
-    }
-    return { ok: false, message: (json && json.message) || 'Gagal menyimpan data ke server' };
-  } catch (error) {
-    console.error('Gagal menyimpan data ke server:', error);
-    return { ok: false, message: 'Koneksi ke server gagal' };
+  } catch (_) {
+    // Fallback mode GitHub Pages
   }
+
+  window.dispatchEvent(new CustomEvent('psdaDataUpdated', { detail: data }));
+  return { ok: true, message: 'Perubahan berhasil disimpan (Mode Live Demo)' };
 }
 
 /**
  * Mengunggah berkas gambar ke server melalui endpoint khusus Admin (api/upload.php)
+ * dengan fallback FileReader DataURL pada mode GitHub Pages Live Demo
  * @param {File} fileObj Berkas gambar (JPG/PNG/WebP, maks 5MB)
  * @returns {Promise<{ok: boolean, url?: string, message?: string}>}
  */
@@ -80,15 +144,24 @@ async function uploadImageToServer(fileObj) {
       method: 'POST',
       body: formData
     });
-    const json = await res.json();
-    if (res.ok && json.status === 'success' && json.data && json.data.url) {
-      return { ok: true, url: json.data.url };
+    const contentType = res.headers.get('content-type') || '';
+    if (res.ok && contentType.includes('application/json')) {
+      const json = await res.json();
+      if (json.status === 'success' && json.data && json.data.url) {
+        return { ok: true, url: json.data.url };
+      }
+      return { ok: false, message: (json && json.message) || 'Gagal mengunggah gambar' };
     }
-    return { ok: false, message: (json && json.message) || 'Gagal mengunggah gambar' };
-  } catch (error) {
-    console.error('Gagal mengunggah gambar:', error);
-    return { ok: false, message: 'Gagal menghubungi server upload' };
+  } catch (_) {
+    // Fallback ke DataURL untuk GitHub Pages
   }
+
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (e) => resolve({ ok: true, url: e.target.result });
+    reader.onerror = () => resolve({ ok: false, message: 'Gagal membaca berkas gambar' });
+    reader.readAsDataURL(fileObj);
+  });
 }
 
 /**

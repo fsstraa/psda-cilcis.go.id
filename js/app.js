@@ -175,32 +175,39 @@ function renderKontakTopbar() {
   const k = currentPSDAData.kontak;
   if (!k) return;
 
-  const topAlamat = document.getElementById('topAlamat');
-  const topTelepon = document.getElementById('topTelepon');
-  const topEmail = document.getElementById('topEmail');
-  const topJamKerja = document.getElementById('topJamKerja');
-  const topInstagram = document.getElementById('topInstagram');
-
   const kontakAlamat = document.getElementById('kontakAlamat');
   const kontakTelepon = document.getElementById('kontakTelepon');
   const kontakEmail = document.getElementById('kontakEmail');
   const kontakJamKerja = document.getElementById('kontakJamKerja');
   const kontakInstagram = document.getElementById('kontakInstagram');
 
-  if (topAlamat) topAlamat.textContent = k.alamat;
-  if (topTelepon) topTelepon.textContent = k.telepon;
-  if (topEmail) topEmail.textContent = k.email;
-  if (topJamKerja) topJamKerja.textContent = k.jamKerja;
-  if (topInstagram) {
-    topInstagram.textContent = k.instagram;
-    topInstagram.href = `https://instagram.com/${k.instagram.replace('@', '')}`;
-  }
+  const kontakAlamatLink = document.getElementById('kontakAlamatLink');
+  const kontakTeleponLink = document.getElementById('kontakTeleponLink');
+  const kontakEmailLink = document.getElementById('kontakEmailLink');
+  const kontakInstagramLink = document.getElementById('kontakInstagramLink');
 
   if (kontakAlamat) kontakAlamat.textContent = k.alamat;
   if (kontakTelepon) kontakTelepon.textContent = k.telepon;
   if (kontakEmail) kontakEmail.textContent = k.email;
   if (kontakJamKerja) kontakJamKerja.textContent = k.jamKerja;
   if (kontakInstagram) kontakInstagram.textContent = k.instagram;
+
+  if (kontakAlamatLink && k.alamat) {
+    const query = k.koordinat ? k.koordinat : encodeURIComponent(k.alamat);
+    kontakAlamatLink.href = `https://maps.google.com/?q=${query}`;
+  }
+  if (kontakTeleponLink && k.telepon) {
+    const digits = k.telepon.replace(/[^0-9+]/g, '');
+    const telHref = digits.startsWith('0') ? '+62' + digits.slice(1) : digits;
+    kontakTeleponLink.href = `tel:${telHref}`;
+  }
+  if (kontakEmailLink && k.email) {
+    kontakEmailLink.href = `mailto:${k.email.trim()}`;
+  }
+  if (kontakInstagramLink && k.instagram) {
+    const handle = k.instagram.replace('@', '').trim();
+    kontakInstagramLink.href = `https://instagram.com/${handle}`;
+  }
 }
 
 /**
@@ -330,39 +337,49 @@ function renderTMACards() {
     const maxGauge = pos.ambang.siaga1 ? pos.ambang.siaga1 + 50 : 250;
     const persentase = Math.min(100, Math.round((pos.tinggi / maxGauge) * 100));
 
+    const kodeStasiun = pos.kodeStasiun || `AWLR-${(pos.id || 'POS').toUpperCase()}`;
+    const debitAir = typeof pos.debit !== 'undefined' ? `${pos.debit} m³/dtk` : '-';
+
     const card = document.createElement('div');
     card.className = `glass-panel rounded-3xl p-6 sm:p-8 border ${statusMeta.border} shadow-lg transition-all hover:shadow-2xl relative overflow-hidden`;
 
     card.innerHTML = `
       <!-- Status Badge Top -->
-      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+      <div class="flex items-start justify-between gap-2 pb-4 border-b border-slate-100">
         <div>
-          <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">${pos.sungai}</span>
-          <h3 class="text-xl sm:text-2xl font-black text-jabar-navy mt-0.5">${pos.namaPos}</h3>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">${pos.sungai}</span>
+            <span class="text-[9px] font-mono font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md border border-slate-200">${kodeStasiun}</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black text-jabar-navy mt-1">${pos.namaPos}</h3>
         </div>
-        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full ${statusMeta.bg} ${statusMeta.badgeColor} text-xs font-black uppercase tracking-wider">
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full ${statusMeta.bg} ${statusMeta.badgeColor} text-xs font-black uppercase tracking-wider flex-shrink-0">
           <span class="w-2 h-2 rounded-full ${statusMeta.indicator}"></span>
           <span>${pos.status}</span>
         </div>
       </div>
 
       <!-- Main Elevation Gauge Display -->
-      <div class="py-6 flex items-baseline justify-between">
+      <div class="py-6 flex items-baseline justify-between gap-4">
         <div>
           <p class="text-xs font-bold text-slate-400 uppercase">Tinggi Muka Air (TMA)</p>
           <div class="flex items-baseline gap-2 mt-1">
             <span class="text-5xl sm:text-6xl font-black ${statusMeta.textColor} tracking-tight">${pos.tinggi}</span>
             <span class="text-xl font-bold text-slate-500">cm</span>
           </div>
+          <p class="text-[11px] font-semibold text-slate-500 mt-1">
+            Estimasi Debit: <span class="font-bold text-jabar-navy">${debitAir}</span>
+          </p>
         </div>
 
-        <!-- Mini Weather & Officer -->
-        <div class="text-right text-xs space-y-1">
+        <!-- Mini Weather & Telemetry Info -->
+        <div class="text-right text-xs space-y-1.5">
           <p class="font-bold text-slate-700 flex items-center justify-end gap-1">
             <i class="ph-bold ph-cloud-sun text-sky-500"></i>
             <span>${pos.kondisiCuaca || 'Berawan'}</span>
           </p>
-          <p class="text-[11px] text-slate-500">Petugas: <span class="font-semibold text-slate-800">${pos.petugasPiket || 'Piket PSDA'}</span></p>
+          <p class="text-[11px] text-slate-500">Unit: <span class="font-semibold text-slate-800">${pos.petugasPiket || 'Telemetri AWLR'}</span></p>
+          ${pos.koordinatPos ? `<p class="text-[10px] font-mono text-slate-400"><i class="ph-fill ph-map-pin text-rose-500"></i> ${pos.koordinatPos}</p>` : ''}
         </div>
       </div>
 
@@ -370,7 +387,7 @@ function renderTMACards() {
       <div class="space-y-1.5">
         <div class="flex justify-between text-[11px] font-semibold text-slate-500">
           <span>Level Tampungan: ${persentase}%</span>
-          <span>Batas Siaga 4: ${pos.ambang.siaga4} cm</span>
+          <span>Batas Siaga 4: ${pos.ambang.siaga4} cm | Siaga 1: ${pos.ambang.siaga1} cm</span>
         </div>
         <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden p-0.5 border border-slate-200">
           <div class="h-full rounded-full transition-all duration-700 ${statusMeta.barColor}" style="width: ${persentase}%"></div>
@@ -378,12 +395,12 @@ function renderTMACards() {
       </div>
 
       <!-- Card Footer: Last Update -->
-      <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-        <span class="flex items-center gap-1">
+      <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-400">
+        <span class="flex items-center gap-1.5 text-sky-600 font-bold">
           <i class="ph-bold ph-broadcast text-sky-500"></i>
-          <span>Telemetri Otomatis</span>
+          <span>Pos Telemetri AWLR</span>
         </span>
-        <span>Terakhir diperbarui: <strong class="text-slate-600">${formatTanggalIndo(pos.lastUpdate)}</strong></span>
+        <span>Update: <strong class="text-slate-600">${formatTanggalIndo(pos.lastUpdate)}</strong></span>
       </div>
     `;
 
@@ -392,6 +409,16 @@ function renderTMACards() {
 }
 
 async function refreshTMADataManual() {
+  showToast('Menghubungi server telemetri resmi BBWS Ciliwung Cisadane & DSDA...', 'info');
+  const syncRes = await syncOfficialTMAApi(true);
+  if (syncRes.ok && syncRes.data && syncRes.data.monitoringTMA) {
+    currentPSDAData = syncRes.data;
+    renderTMACards();
+    updateTMAChart();
+    showToast(syncRes.message || 'Data TMA resmi berhasil disinkronkan!', 'success');
+    return;
+  }
+
   const freshData = await fetchPSDAData();
   if (freshData && freshData.monitoringTMA && freshData.monitoringTMA.length) {
     currentPSDAData = freshData;
@@ -1021,6 +1048,17 @@ function bacaBeritaPopup(judulEnc, descEnc) {
  * 10. MODAL FORMULIR LAYANAN PUBLIK & DRAG & DROP FILE
  * ------------------------------------------------------------------------------
  */
+function setSectionRequired(sectionEl, isRequired) {
+  if (!sectionEl) return;
+  sectionEl.querySelectorAll('input, textarea, select').forEach((el) => {
+    if (isRequired) {
+      el.setAttribute('required', 'required');
+    } else {
+      el.removeAttribute('required');
+    }
+  });
+}
+
 function openServiceModal(type = 'pengaduan') {
   const modal = document.getElementById('modalLayananForm');
   const typeInput = document.getElementById('serviceTypeInput');
@@ -1037,10 +1075,13 @@ function openServiceModal(type = 'pengaduan') {
   typeInput.value = type;
   clearUploadedFile();
 
-  // Hide all sections first
+  // Hide all sections & disable required on hidden sections
   fPengaduan.classList.add('hidden');
   fNarasumber.classList.add('hidden');
   fPKL.classList.add('hidden');
+  setSectionRequired(fPengaduan, false);
+  setSectionRequired(fNarasumber, false);
+  setSectionRequired(fPKL, false);
 
   if (type === 'pengaduan') {
     title.textContent = 'Formulir Pengaduan / Aspirasi Kerusakan Air';
@@ -1048,18 +1089,21 @@ function openServiceModal(type = 'pengaduan') {
     icon.className = 'w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl';
     icon.innerHTML = '<i class="ph-bold ph-megaphone"></i>';
     fPengaduan.classList.remove('hidden');
+    setSectionRequired(fPengaduan, true);
   } else if (type === 'narasumber') {
     title.textContent = 'Permohonan Narasumber Teknis';
     subtitle.textContent = 'Undangan narasumber untuk seminar, FGD, atau sosialisasi SDA';
     icon.className = 'w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl';
     icon.innerHTML = '<i class="ph-bold ph-chalkboard-teacher"></i>';
     fNarasumber.classList.remove('hidden');
+    setSectionRequired(fNarasumber, true);
   } else if (type === 'pkl') {
     title.textContent = 'Layanan PKL, Magang & Riset Ilmiah';
     subtitle.textContent = 'Pengajuan izin penelitian atau praktik kerja di UPTD PSDA';
     icon.className = 'w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl';
     icon.innerHTML = '<i class="ph-bold ph-student"></i>';
     fPKL.classList.remove('hidden');
+    setSectionRequired(fPKL, true);
   }
 
   modal.classList.remove('hidden');
@@ -1072,6 +1116,164 @@ function closeServiceModal() {
     modal.classList.add('hidden');
     document.body.classList.remove('overflow-hidden');
   }
+}
+
+function closeBuktiLaporanModal() {
+  const modal = document.getElementById('modalBuktiLaporan');
+  if (modal) {
+    modal.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+  }
+}
+
+let lastReceiptRecord = null;
+
+function receiptFmtDate(iso) {
+  const d = iso ? new Date(iso) : new Date();
+  if (isNaN(d.getTime())) return '-';
+  return d.toLocaleString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB';
+}
+
+function buildReceiptHtml(r) {
+  const kontak = (currentPSDAData && currentPSDAData.kontak) || {};
+  const alamat = kontak.alamat || 'Jl. Paledang No. 35, Bogor, Jawa Barat 16122';
+  const telp = kontak.telepon || '(0251) 8355254';
+  const mail = kontak.email || 'dissda@jabarprov.go.id';
+  const metaLabels = {
+    kategori: 'Kategori Laporan', instansi: 'Instansi / Lembaga', tanggalAcara: 'Tanggal Acara',
+    nim: 'NIM / NISN', kampus: 'Asal Kampus / Sekolah', jurusan: 'Jurusan / Program Studi', periode: 'Periode Magang'
+  };
+  const rows = [
+    ['Nomor Tiket', `<strong style="font-size:15px;letter-spacing:1px;color:#0f2b5c;">${r.tiket || '-'}</strong>`],
+    ['Jenis Layanan', r.labelTipe || r.tipe || '-'],
+    ['Tanggal & Waktu Pengiriman', receiptFmtDate(r.tanggal)],
+    ['Status', r.status || 'Menunggu Verifikasi'],
+    ['Nama Pemohon', r.nama || '-'],
+    ['Nomor WhatsApp', r.kontak || '-'],
+    ['Email', r.email || '-'],
+    ['Lokasi / Instansi', r.lokasi || '-']
+  ];
+  Object.entries(r.metadata || {}).forEach(([k, v]) => {
+    if (v) rows.push([metaLabels[k] || k, v]);
+  });
+  rows.push(['Rincian Laporan / Pengajuan', `<div style="white-space:pre-line;">${r.detail || '-'}</div>`]);
+  rows.push(['Berkas Lampiran', r.lampiran ? 'Terlampir' : 'Tidak ada lampiran']);
+
+  const tr = rows.map(([k, v], i) => `
+    <tr style="background:${i % 2 ? '#f8fafc' : '#ffffff'};">
+      <td style="width:32%;padding:8px 12px;border:1px solid #cbd5e1;font-weight:bold;color:#334155;vertical-align:top;">${k}</td>
+      <td style="padding:8px 12px;border:1px solid #cbd5e1;color:#0f172a;vertical-align:top;">${v}</td>
+    </tr>`).join('');
+
+  return `
+  <div id="buktiReceiptDoc" style="width:794px;min-height:1000px;box-sizing:border-box;padding:40px 48px;background:#ffffff;color:#0f172a;font-family:'Times New Roman',Georgia,serif;position:relative;">
+    <table style="width:100%;border-collapse:collapse;">
+      <tr>
+        <td style="width:210px;vertical-align:middle;">
+          <img src="assets/images/logo-jabar.png" style="height:70px;margin-right:6px;" alt="Jabar">
+          <img src="assets/images/logo-dsda.png" style="height:60px;margin-right:6px;" alt="DSDA">
+        </td>
+        <td style="text-align:center;vertical-align:middle;line-height:1.3;">
+          <div style="font-size:14px;font-weight:bold;">PEMERINTAH PROVINSI JAWA BARAT</div>
+          <div style="font-size:15px;font-weight:bold;">DINAS SUMBER DAYA AIR</div>
+          <div style="font-size:13px;font-weight:bold;">UPTD PENGELOLAAN SUMBER DAYA AIR</div>
+          <div style="font-size:13px;font-weight:bold;">WILAYAH SUNGAI CILIWUNG - CISADANE</div>
+          <div style="font-size:10.5px;margin-top:4px;">${alamat}</div>
+          <div style="font-size:10.5px;">Telp. ${telp} &nbsp;|&nbsp; Email: ${mail}</div>
+        </td>
+        <td style="width:90px;text-align:right;vertical-align:middle;">
+          <img src="assets/images/logo-psda.png" style="height:70px;" alt="PSDA CILCIS">
+        </td>
+      </tr>
+    </table>
+    <div style="border-top:3px solid #0f2b5c;border-bottom:1px solid #0f2b5c;height:3px;margin:8px 0 18px;"></div>
+
+    <div style="text-align:center;margin-bottom:16px;">
+      <div style="font-size:16px;font-weight:bold;text-decoration:underline;letter-spacing:1px;">BUKTI PENGIRIMAN LAYANAN PUBLIK</div>
+      <div style="font-size:11px;color:#475569;margin-top:3px;">Nomor Tiket: ${r.tiket || '-'}</div>
+    </div>
+
+    <p style="font-size:12px;line-height:1.6;margin:0 0 12px;text-align:justify;">
+      Dengan ini menerangkan bahwa permohonan/laporan berikut telah <strong>diterima</strong> melalui Portal Layanan Publik Online UPTD PSDA Wilayah Sungai Ciliwung - Cisadane dan akan diverifikasi oleh petugas.
+    </p>
+
+    <table style="width:100%;border-collapse:collapse;font-size:12px;font-family:Arial,Helvetica,sans-serif;">${tr}</table>
+
+    <p style="font-size:11px;line-height:1.6;margin:16px 0 0;color:#334155;">
+      Simpan dokumen ini sebagai bukti. Notifikasi persetujuan akan dikirim otomatis ke email dan nomor WhatsApp yang tercantum di atas.
+    </p>
+
+    <table style="width:100%;margin-top:26px;border-collapse:collapse;">
+      <tr>
+        <td style="width:55%;"></td>
+        <td style="text-align:center;font-size:12px;">
+          Bogor, ${receiptFmtDate(r.tanggal).replace(/, \d{2}\.\d{2} WIB$/, '')}<br>
+          <strong>Admin Pelayanan</strong><br>
+          <strong>UPTD PSDA WS Ciliwung - Cisadane</strong>
+          <div style="height:46px;"></div>
+          <span style="font-size:10px;color:#64748b;">(Dokumen dihasilkan otomatis oleh sistem)</span>
+        </td>
+      </tr>
+    </table>
+
+    <div style="position:absolute;left:48px;right:48px;bottom:18px;border-top:1px solid #cbd5e1;padding-top:6px;font-size:9.5px;color:#64748b;text-align:center;font-family:Arial,sans-serif;">
+      Dicetak pada ${receiptFmtDate()} &bull; Portal UPTD PSDA WS Ciliwung - Cisadane
+    </div>
+  </div>`;
+}
+
+function showBuktiLaporanModal(recordData) {
+  const modal = document.getElementById('modalBuktiLaporan');
+  const preview = document.getElementById('buktiReceiptPreview');
+  if (!modal || !preview || !recordData) return;
+  lastReceiptRecord = recordData;
+  preview.innerHTML = buildReceiptHtml(recordData);
+  modal.classList.remove('hidden');
+  document.body.classList.add('overflow-hidden');
+}
+
+async function downloadBuktiPdf() {
+  const el = document.getElementById('buktiReceiptDoc');
+  if (!el || !lastReceiptRecord) return;
+  const btn = document.getElementById('btnDownloadBukti');
+  const filename = `Bukti-Pengiriman-${lastReceiptRecord.tiket || 'PSDA'}.pdf`;
+
+  if (typeof html2pdf === 'undefined') {
+    // Fallback: cetak -> Simpan sebagai PDF
+    const w = window.open('', '_blank');
+    if (w) {
+      w.document.write(`<html><head><title>${filename}</title></head><body style="margin:0">${el.outerHTML}</body></html>`);
+      w.document.close();
+      w.onload = () => w.print();
+    }
+    return;
+  }
+
+  if (btn) btn.disabled = true;
+  try {
+    await html2pdf().set({
+      margin: 0,
+      filename,
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true, scrollY: 0, windowWidth: 794 },
+      jsPDF: { unit: 'px', format: [794, 1123], orientation: 'portrait', hotfixes: ['px_scaling'] }
+    }).from(el).save();
+    showToast('Bukti pengiriman berhasil diunduh (PDF).', 'success');
+  } catch (err) {
+    showToast('Gagal membuat PDF, coba lagi.', 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function normalizePhoneInput(rawPhone) {
+  let clean = (rawPhone || '').replace(/[^0-9]/g, '');
+  if (clean.startsWith('62')) {
+    clean = clean.slice(2);
+  } else if (clean.startsWith('0')) {
+    clean = clean.slice(1);
+  }
+  return '+62' + clean;
 }
 
 function setupDragAndDrop() {
@@ -1133,55 +1335,123 @@ function clearUploadedFile() {
 async function handlePublicServiceSubmit(e) {
   e.preventDefault();
   const type = document.getElementById('serviceTypeInput').value;
+  const submitBtn = document.getElementById('btnSubmitService');
 
   let nama = '';
   let kontak = '';
+  let email = '';
   let lokasi = '';
   let detail = '';
 
+  const formData = new FormData();
+  formData.append('tipe', type);
+
   if (type === 'pengaduan') {
+    const kat = document.getElementById('pengaduanKategori').value;
     nama = document.getElementById('pengaduanNama').value.trim();
-    kontak = '+62' + document.getElementById('pengaduanKontak').value.trim();
+    kontak = normalizePhoneInput(document.getElementById('pengaduanKontak').value);
+    email = document.getElementById('pengaduanEmail').value.trim();
     lokasi = document.getElementById('pengaduanLokasi').value.trim();
-    detail = `[Kategori: ${document.getElementById('pengaduanKategori').value}] ${document.getElementById('pengaduanDetail').value.trim()}`;
+    detail = `[Kategori: ${kat}] ${document.getElementById('pengaduanDetail').value.trim()}`;
+    formData.append('kategori', kat);
   } else if (type === 'narasumber') {
-    nama = `${document.getElementById('narasumberNama').value.trim()} (${document.getElementById('narasumberInstansi').value.trim()})`;
-    kontak = '+62' + document.getElementById('narasumberKontak').value.trim();
-    lokasi = `Acara Tgl: ${document.getElementById('narasumberTanggal').value}`;
+    const instansi = document.getElementById('narasumberInstansi').value.trim();
+    const tglAcara = document.getElementById('narasumberTanggal').value;
+    nama = `${document.getElementById('narasumberNama').value.trim()} (${instansi})`;
+    kontak = normalizePhoneInput(document.getElementById('narasumberKontak').value);
+    email = document.getElementById('narasumberEmail').value.trim();
+    lokasi = `${instansi} • Acara Tgl: ${tglAcara}`;
     detail = document.getElementById('narasumberDetail').value.trim();
+    formData.append('instansi', instansi);
+    formData.append('tanggalAcara', tglAcara);
   } else if (type === 'pkl') {
-    nama = `${document.getElementById('pklNama').value.trim()} (NIM: ${document.getElementById('pklNIM').value.trim()})`;
-    kontak = '+62' + document.getElementById('pklKontak').value.trim();
-    lokasi = `${document.getElementById('pklKampus').value.trim()} - ${document.getElementById('pklJurusan').value.trim()}`;
-    detail = `[Periode: ${document.getElementById('pklPeriode').value.trim()}] ${document.getElementById('pklDetail').value.trim()}`;
+    const nim = document.getElementById('pklNIM').value.trim();
+    const kampus = document.getElementById('pklKampus').value.trim();
+    const jurusan = document.getElementById('pklJurusan').value.trim();
+    const periode = document.getElementById('pklPeriode').value.trim();
+    nama = `${document.getElementById('pklNama').value.trim()} (NIM/NISN: ${nim})`;
+    kontak = normalizePhoneInput(document.getElementById('pklKontak').value);
+    email = document.getElementById('pklEmail').value.trim();
+    lokasi = `${kampus} - ${jurusan}`;
+    detail = `[Periode Magang: ${periode}] ${document.getElementById('pklDetail').value.trim()}`;
+    formData.append('nim', nim);
+    formData.append('kampus', kampus);
+    formData.append('jurusan', jurusan);
+    formData.append('periode', periode);
+  }
+
+  formData.append('nama', nama);
+  formData.append('kontak', kontak);
+  formData.append('email', email);
+  formData.append('lokasi', lokasi);
+  formData.append('detail', detail);
+
+  if (uploadedFileObject) {
+    formData.append('lampiran', uploadedFileObject);
+  }
+
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `<i class="ph-bold ph-spinner animate-spin text-base text-jabar-gold"></i><span>Mengirim Laporan & Notifikasi...</span>`;
   }
 
   try {
-    const formData = new FormData();
-    formData.append('tipe', type);
-    formData.append('nama', nama);
-    formData.append('kontak', kontak);
-    formData.append('lokasi', lokasi);
-    formData.append('detail', detail);
-    if (uploadedFileObject) {
-      formData.append('lampiran', uploadedFileObject);
+    let recordData = null;
+    try {
+      const res = await fetch('api/pengaduan.php', { method: 'POST', body: formData });
+      const contentType = res.headers.get('content-type') || '';
+      if (contentType.includes('application/json')) {
+        const json = await res.json();
+        if (!res.ok || json.status !== 'success') {
+          showToast(json.message || 'Gagal mengirim permohonan, silakan coba lagi.', 'error');
+          return;
+        }
+        recordData = json.data || {};
+      }
+    } catch (_) {
+      // Fallback untuk mode GitHub Pages Live Demo
     }
 
-    const res = await fetch('api/pengaduan.php', { method: 'POST', body: formData });
-    const json = await res.json();
-
-    if (!res.ok || json.status !== 'success') {
-      showToast(json.message || 'Gagal mengirim permohonan, silakan coba lagi.', 'error');
-      return;
+    if (!recordData) {
+      const labelMap = {
+        pengaduan: 'Pengaduan Masyarakat',
+        narasumber: 'Permohonan Narasumber',
+        pkl: 'Permohonan Magang / PKL'
+      };
+      recordData = {
+        tiket: 'REQ-' + Math.random().toString(36).substring(2, 8).toUpperCase(),
+        tipe: type,
+        labelTipe: labelMap[type] || 'Layanan Publik',
+        nama: nama,
+        kontak: kontak,
+        email: email,
+        lokasi: lokasi,
+        detail: detail,
+        tanggal: new Date().toISOString(),
+        status: 'Menunggu Verifikasi'
+      };
+      try {
+        const list = JSON.parse(localStorage.getItem(PSDA_DEMO_PENGADUAN_KEY) || '[]');
+        list.unshift(recordData);
+        localStorage.setItem(PSDA_DEMO_PENGADUAN_KEY, JSON.stringify(list));
+      } catch (_) {}
     }
 
-    const tiket = (json.data && json.data.tiket) || 'REQ-OK';
+    const tiket = recordData.tiket || 'REQ-OK';
+
     closeServiceModal();
     e.target.reset();
     clearUploadedFile();
-    showToast(`Permohonan berhasil dikirim! Nomor Tiket Anda: ${tiket}`, 'success');
+
+    showToast(`Laporan berhasil dikirim. Nomor Tiket: ${tiket}`, 'success');
+    showBuktiLaporanModal(recordData);
   } catch (err) {
     showToast('Gagal menghubungi server layanan publik.', 'error');
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = `<i class="ph-bold ph-paper-plane-right text-base text-jabar-gold"></i><span>Kirim Permohonan Resmi</span>`;
+    }
   }
 }
 

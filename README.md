@@ -13,7 +13,8 @@ D:\PSDA-CILCIS.go.id\
 ├── admin.php               # Panel Kendali Admin CMS (Terproteksi Session PHP)
 ├── api/                    # REST API Endpoints Backend PHP
 │   ├── auth.php            # Autentikasi login/logout admin (Bcrypt Password Hash & Session)
-│   ├── data.php            # Endpoint GET (Publik) & POST (Khusus Admin) data master JSON
+│   ├── data.php            # Endpoint GET (Publik + Auto-Sync TMA) & POST (Khusus Admin)
+│   ├── tma_resmi.php       # Konektor & Agregator API Telemetri Resmi (BBWS Cilicis, DSDA, PetaBencana)
 │   ├── pengaduan.php       # Endpoint pengiriman tiket layanan publik & kotak masuk admin
 │   └── upload.php          # Endpoint unggah foto slider & pegawai khusus admin
 ├── includes/               # Komponen Modular PHP
