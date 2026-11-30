@@ -63,7 +63,7 @@ $hero = $siteData['hero'] ?? [
 
   <!-- Custom CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261130-3d">
 </head>
 
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
@@ -615,16 +615,27 @@ $hero = $siteData['hero'] ?? [
                 <div id="officeMap3DCanvas" class="w-full h-full"></div>
                 <iframe id="officeMapGmapsIframe" class="hidden w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Google Maps Lokasi Kantor UPTD PSDA"></iframe>
 
-                <div class="absolute top-3 left-3 z-10 flex gap-1.5 bg-white/95 p-1 rounded-xl shadow-md border border-slate-200">
+                <div id="gmapsPlaceCard" class="gmaps-place-card">
+                  <div class="gmaps-place-info">
+                    <p id="gmapsCardCoord" class="gmaps-place-title">6°35'51.4"S 106°47'29.4"E</p>
+                    <p id="gmapsCardAddr" class="gmaps-place-sub">UPTD PSDA WS Ciliwung - Cisadane • Jl. Paledang No. 35, Bogor</p>
+                    <a id="gmapsCardExternalLink" href="https://www.google.com/maps/place/6%C2%B035'51.4%22S+106%C2%B047'29.4%22E/@-6.597611,106.791500,165a,35y,352h,55t/data=!3m1!1e3" target="_blank" rel="noopener noreferrer" class="gmaps-place-link">Lihat di Google Maps 3D</a>
+                  </div>
+                  <a id="gmapsCardDirLink" href="https://www.google.com/maps/dir/?api=1&destination=-6.597611,106.791500" target="_blank" rel="noopener noreferrer" class="gmaps-place-dir" aria-label="Rute">
+                    <i class="ph-bold ph-navigation-arrow"></i><span>Rute</span>
+                  </a>
+                </div>
+
+                <div class="absolute bottom-3 left-3 z-10 flex gap-1 bg-white p-1 rounded-lg shadow-md border border-slate-200">
                   <button type="button" id="mapModeBtn-3d-satelit" onclick="setOfficeMapMode('3d-satelit')" class="map-mode-btn active">3D Satelit</button>
                   <button type="button" id="mapModeBtn-3d-peta" onclick="setOfficeMapMode('3d-peta')" class="map-mode-btn">3D Peta</button>
                   <button type="button" id="mapModeBtn-gmaps" onclick="setOfficeMapMode('gmaps')" class="map-mode-btn">Google Maps</button>
                 </div>
 
-                <div id="officeMapCamControls" class="absolute bottom-3 left-3 z-10 flex gap-1.5">
-                  <button type="button" id="btnToggle3DTilt" onclick="toggleOfficeMapTilt()" class="map-cam-btn">2D</button>
-                  <button type="button" id="btnOrbit3DMap" onclick="toggleOfficeMapOrbit()" class="map-cam-btn">Putar 360°</button>
-                  <button type="button" onclick="resetOfficeMapCamera()" class="map-cam-btn">Titik Kantor</button>
+                <div id="officeMapCamControls" class="gmaps-ctrl-stack">
+                  <button type="button" id="btnToggle3DTilt" onclick="toggleOfficeMapTilt()" class="gmaps-ctrl-btn" title="Ganti 2D / 3D">2D</button>
+                  <button type="button" id="btnOrbit3DMap" onclick="toggleOfficeMapOrbit()" class="gmaps-ctrl-btn" title="Putar 360°">360°</button>
+                  <button type="button" onclick="resetOfficeMapCamera()" class="gmaps-ctrl-btn" title="Pusatkan ke kantor"><i class="ph-bold ph-crosshair"></i></button>
                 </div>
               </div>
 
@@ -930,7 +941,7 @@ $hero = $siteData['hero'] ?? [
   <!-- SCRIPTS LOGIKA DATA & APLIKASI -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/data.js?v=20261130-3d"></script>
+  <script src="js/app.js?v=20261130-3d"></script>
 </body>
 </html>

@@ -1577,8 +1577,35 @@ function syncOfficeMapLinks() {
 
   if (officeMapInstance && officeMapMarker) {
     officeMapMarker.setLngLat([lng, lat]);
+    const src = officeMapInstance.getSource && officeMapInstance.getSource('office-building-highlight');
+    if (src && src.setData) src.setData(buildOfficeFootprintGeoJSON(lat, lng));
   }
+
+  const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setText('gmapsCardCoord', dms);
+  if (k.alamat) setText('gmapsCardAddr', `${k.instansi || 'UPTD PSDA WS Ciliwung - Cisadane'} • ${k.alamat}`);
+  setHref('gmapsCardExternalLink', url3d);
+  setHref('gmapsCardDirLink', buildGoogleMapsDirectionsUrl(lat, lng));
   if (officeMapMode === 'gmaps') loadOfficeGmapsIframe();
+}
+
+function buildOfficeFootprintGeoJSON(lat, lng) {
+  // Denah bangunan kantor perkiraan (~16 m x 12 m, diputar -12°) sebagai penanda 3D
+  const halfW = 8;
+  const halfH = 6;
+  const rot = (-12 * Math.PI) / 180;
+  const mPerDegLat = 111320;
+  const mPerDegLng = 111320 * Math.cos((lat * Math.PI) / 180);
+  const corners = [[-halfW, -halfH], [halfW, -halfH], [halfW, halfH], [-halfW, halfH], [-halfW, -halfH]];
+  const ring = corners.map(([x, y]) => {
+    const rx = x * Math.cos(rot) - y * Math.sin(rot);
+    const ry = x * Math.sin(rot) + y * Math.cos(rot);
+    return [lng + rx / mPerDegLng, lat + ry / mPerDegLat];
+  });
+  return {
+    type: 'FeatureCollection',
+    features: [{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring] } }]
+  };
 }
 
 function copyOfficeCoordinates() {
@@ -1622,10 +1649,10 @@ function ensureOffice3DMapReady() {
       container,
       style: 'https://tiles.openfreemap.org/styles/liberty',
       center: [lng, lat],
-      zoom: 18.2,
-      pitch: 60,
-      bearing: -20,
-      maxPitch: 75,
+      zoom: 18.4,
+      pitch: 62,
+      bearing: -24,
+      maxPitch: 78,
       antialias: true
     });
   } catch (err) {
@@ -1665,6 +1692,17 @@ function ensureOffice3DMapReady() {
       maxzoom: 19,
       attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics'
     });
+    try {
+      officeMapInstance.setSky({
+        'sky-color': '#88c6fc',
+        'sky-horizon-blend': 0.5,
+        'horizon-color': '#f0f6ff',
+        'horizon-fog-blend': 0.5,
+        'fog-color': '#e6eef8',
+        'fog-ground-blend': 0.2
+      });
+    } catch (_) {}
+
     officeMapInstance.addLayer({ id: 'office-satellite-layer', type: 'raster', source: 'esri-world-imagery' }, beforeId);
 
     if (existingBuilding) {
@@ -1674,6 +1712,19 @@ function ensureOffice3DMapReady() {
       });
     }
 
+    try {
+      officeMapInstance.addLayer({
+        id: 'office-hybrid-roads',
+        type: 'line',
+        source: buildingSource,
+        'source-layer': 'transportation',
+        paint: {
+          'line-color': 'rgba(255,255,255,0.42)',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 14, 1.2, 18, 3.2]
+        }
+      }, beforeId);
+    } catch (_) {}
+
     officeMapInstance.addLayer({
       id: 'office-3d-buildings',
       type: 'fill-extrusion',
@@ -1681,10 +1732,31 @@ function ensureOffice3DMapReady() {
       'source-layer': 'building',
       minzoom: 14,
       paint: {
-        'fill-extrusion-color': '#d6d3cd',
-        'fill-extrusion-height': ['coalesce', ['get', 'render_height'], ['get', 'height'], 8],
+        'fill-extrusion-color': [
+          'interpolate', ['linear'], ['coalesce', ['get', 'render_height'], ['get', 'height'], 9],
+          0, '#ebe7e0', 20, '#ded9cf', 60, '#c8c1b6'
+        ],
+        'fill-extrusion-height': ['max', ['coalesce', ['get', 'render_height'], ['get', 'height'], 9], 6.5],
         'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], ['get', 'min_height'], 0],
-        'fill-extrusion-opacity': 0.68
+        'fill-extrusion-vertical-gradient': true,
+        'fill-extrusion-opacity': 0.78
+      }
+    }, beforeId);
+
+    officeMapInstance.addSource('office-building-highlight', {
+      type: 'geojson',
+      data: buildOfficeFootprintGeoJSON(lat, lng)
+    });
+    officeMapInstance.addLayer({
+      id: 'office-target-3d',
+      type: 'fill-extrusion',
+      source: 'office-building-highlight',
+      paint: {
+        'fill-extrusion-color': '#fde68a',
+        'fill-extrusion-height': 12.5,
+        'fill-extrusion-base': 0,
+        'fill-extrusion-vertical-gradient': true,
+        'fill-extrusion-opacity': 0.85
       }
     }, beforeId);
 
@@ -1719,8 +1791,11 @@ function applyOfficeMapMode() {
   if (!map || !map.getLayer('office-satellite-layer')) return;
   const sat = officeMapMode === '3d-satelit';
   map.setLayoutProperty('office-satellite-layer', 'visibility', sat ? 'visible' : 'none');
+  if (map.getLayer('office-hybrid-roads')) {
+    map.setLayoutProperty('office-hybrid-roads', 'visibility', sat ? 'visible' : 'none');
+  }
   if (map.getLayer('office-3d-buildings')) {
-    map.setPaintProperty('office-3d-buildings', 'fill-extrusion-opacity', sat ? 0.68 : 0.92);
+    map.setPaintProperty('office-3d-buildings', 'fill-extrusion-opacity', sat ? 0.78 : 0.94);
   }
 }
 
@@ -1741,6 +1816,8 @@ function setOfficeMapMode(mode) {
   if (isGmaps) stopOfficeMapOrbit();
   if (canvas) canvas.classList.toggle('hidden', isGmaps);
   if (cam) cam.classList.toggle('hidden', isGmaps);
+  const placeCard = document.getElementById('gmapsPlaceCard');
+  if (placeCard) placeCard.classList.toggle('hidden', isGmaps);
   if (iframe) iframe.classList.toggle('hidden', !isGmaps);
 
   if (isGmaps) {
@@ -1800,7 +1877,7 @@ function resetOfficeMapCamera() {
   if (!officeMapInstance) return;
   stopOfficeMapOrbit();
   const { lat, lng } = getOfficeCoords();
-  officeMapInstance.flyTo({ center: [lng, lat], zoom: 18.2, pitch: 60, bearing: -20, duration: 1200 });
+  officeMapInstance.flyTo({ center: [lng, lat], zoom: 18.4, pitch: 62, bearing: -24, duration: 1200 });
   const btn = document.getElementById('btnToggle3DTilt');
   if (btn) btn.textContent = '2D';
 }
