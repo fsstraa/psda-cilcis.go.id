@@ -371,3 +371,97 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #64748b;
 }
+
+
+/* --------------------------------------------------------------------------
+ * PETA 3D KANTOR (MapLibre GL)
+ * -------------------------------------------------------------------------- */
+.map-mode-btn {
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #334155;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.map-mode-btn:hover { background: #f1f5f9; }
+.map-mode-btn.active { background: #0f2b5c; color: #ffffff; }
+
+.map-cam-btn {
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #0f2b5c;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+  cursor: pointer;
+}
+.map-cam-btn:hover { background: #f0f9ff; }
+.map-cam-btn.active { background: #0f2b5c; color: #ffffff; }
+
+.office-3d-pin-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+.office-3d-label {
+  background: #071938;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(7, 25, 56, 0.35);
+  margin-bottom: 4px;
+}
+.office-3d-pin {
+  width: 34px;
+  height: 34px;
+  background: #dc2626;
+  border: 3px solid #ffffff;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.office-3d-pin::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  border-radius: 50%;
+}
+.office-3d-pin-ring {
+  width: 22px;
+  height: 8px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: rgba(220, 38, 38, 0.35);
+  animation: officePinPulse 1.8s ease-out infinite;
+}
+@keyframes officePinPulse {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .office-3d-pin-ring { animation: none; }
+}
+
+.maplibregl-popup-content {
+  border-radius: 0.9rem;
+  padding: 0.85rem 1rem;
+  font-size: 11px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+}
+.maplibregl-ctrl-group {
+  border-radius: 0.75rem;
+  overflow: hidden;
+}

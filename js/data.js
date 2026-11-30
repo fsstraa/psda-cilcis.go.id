@@ -35,7 +35,15 @@ async function fetchPSDAData() {
     const localRaw = localStorage.getItem(PSDA_DEMO_STORAGE_KEY);
     if (localRaw) {
       const parsed = JSON.parse(localRaw);
-      if (parsed && parsed.monitoringTMA) return parsed;
+      if (parsed && parsed.monitoringTMA) {
+        // Migrasi cache lama: perbarui koordinat kantor bila masih default lama
+        if (parsed.kontak && (!parsed.kontak.koordinat || parsed.kontak.koordinat.trim() === '-6.5976, 106.7915')) {
+          parsed.kontak.koordinat = '-6.597611, 106.791500';
+          parsed.kontak.koordinatDMS = '6°35\'51.4"S 106°47\'29.4"E';
+          try { localStorage.setItem(PSDA_DEMO_STORAGE_KEY, JSON.stringify(parsed)); } catch (_) {}
+        }
+        return parsed;
+      }
     }
   } catch (_) {}
 

@@ -62,6 +62,7 @@ $hero = $siteData['hero'] ?? [
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <!-- Custom CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -526,7 +527,7 @@ $hero = $siteData['hero'] ?? [
               <h3 class="text-base font-black text-jabar-navy border-b border-slate-100 pb-3">Informasi Kantor Resmi</h3>
 
               <div class="space-y-4 text-xs">
-                <a id="kontakAlamatLink" href="https://maps.google.com/?q=-6.5976,106.7915" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3.5 p-2.5 -mx-2.5 rounded-2xl hover:bg-sky-50/70 transition-all group">
+                <a id="kontakAlamatLink" href="https://www.google.com/maps/place/6%C2%B035'51.4%22S+106%C2%B047'29.4%22E/@-6.597611,106.791500,165a,35y,352h,55t/data=!3m1!1e3" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3.5 p-2.5 -mx-2.5 rounded-2xl hover:bg-sky-50/70 transition-all group">
                   <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 group-hover:bg-sky-600 group-hover:text-white flex items-center justify-center text-lg flex-shrink-0 mt-0.5 transition-colors">
                     <i class="ph-bold ph-map-pin"></i>
                   </div>
@@ -593,39 +594,45 @@ $hero = $siteData['hero'] ?? [
 
           <div class="lg:col-span-7">
             <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-200/80 space-y-4 shadow-sm">
-              <div class="flex items-center justify-between">
+              <div class="flex items-start justify-between gap-3 flex-wrap">
                 <div>
-                  <h3 class="text-base font-black text-jabar-navy">Peta Lokasi Gedung Kantor</h3>
-                  <p class="text-[11px] text-slate-500">Koordinat: -6.5976, 106.7915 (Paledang, Kota Bogor)</p>
+                  <h3 class="text-base font-black text-jabar-navy">Peta 3D Lokasi Gedung Kantor</h3>
+                  <p id="kontakKoordinatText" class="text-[11px] text-slate-500">Koordinat: 6°35'51.4"S 106°47'29.4"E (-6.597611, 106.791500)</p>
                 </div>
-                <a href="https://maps.google.com/?q=-6.5976,106.7915" target="_blank" class="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1">
-                  <span>Buka Google Maps</span>
-                  <i class="ph-bold ph-arrow-square-out"></i>
-                </a>
+                <div class="flex items-center gap-3">
+                  <a id="kontakDirectionsLink" href="https://www.google.com/maps/dir/?api=1&destination=-6.597611,106.791500" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1">
+                    <span>Rute</span>
+                    <i class="ph-bold ph-navigation-arrow"></i>
+                  </a>
+                  <a id="kontakMaps3DLink" href="https://www.google.com/maps/place/6%C2%B035'51.4%22S+106%C2%B047'29.4%22E/@-6.597611,106.791500,165a,35y,352h,55t/data=!3m1!1e3" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1">
+                    <span>Buka Google Maps 3D</span>
+                    <i class="ph-bold ph-arrow-square-out"></i>
+                  </a>
+                </div>
               </div>
 
-              <div class="relative h-72 sm:h-80 w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-200 flex flex-col justify-between p-4">
-                <svg class="absolute inset-0 w-full h-full opacity-70" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="100%" height="100%" fill="#e2e8f0"/>
-                  <path d="M-10,120 C100,100 200,220 350,180 C480,140 600,260 900,200" fill="none" stroke="#7dd3fc" stroke-width="24"/>
-                  <path d="M-10,120 C100,100 200,220 350,180 C480,140 600,260 900,200" fill="none" stroke="#38bdf8" stroke-width="12"/>
-                  <path d="M0,180 L800,140" stroke="#ffffff" stroke-width="12"/>
-                  <path d="M300,0 L320,500" stroke="#ffffff" stroke-width="14"/>
-                  <path d="M120,300 L600,30" stroke="#fde047" stroke-width="6"/>
-                </svg>
+              <div class="relative h-[380px] sm:h-[430px] w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-inner">
+                <div id="officeMap3DCanvas" class="w-full h-full"></div>
+                <iframe id="officeMapGmapsIframe" class="hidden w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Google Maps Lokasi Kantor UPTD PSDA"></iframe>
 
-                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center">
-                  <div class="w-12 h-12 rounded-full bg-jabar-navy text-jabar-gold flex items-center justify-center text-2xl shadow-2xl ring-4 ring-white animate-bounce">
-                    <i class="ph-fill ph-buildings"></i>
-                  </div>
-                  <div class="mt-2 bg-jabar-dark text-white text-[10px] font-bold px-3 py-1 rounded-md shadow-lg whitespace-nowrap">
-                    Kantor UPTD PSDA Paledang Bogor
-                  </div>
+                <div class="absolute top-3 left-3 z-10 flex gap-1.5 bg-white/95 p-1 rounded-xl shadow-md border border-slate-200">
+                  <button type="button" id="mapModeBtn-3d-satelit" onclick="setOfficeMapMode('3d-satelit')" class="map-mode-btn active">3D Satelit</button>
+                  <button type="button" id="mapModeBtn-3d-peta" onclick="setOfficeMapMode('3d-peta')" class="map-mode-btn">3D Peta</button>
+                  <button type="button" id="mapModeBtn-gmaps" onclick="setOfficeMapMode('gmaps')" class="map-mode-btn">Google Maps</button>
                 </div>
 
-                <div class="relative z-10 self-start bg-white/90 backdrop-blur-md px-3 py-1 rounded-lg text-[10px] font-bold text-slate-700 shadow-sm">
-              
+                <div id="officeMapCamControls" class="absolute bottom-3 left-3 z-10 flex gap-1.5">
+                  <button type="button" id="btnToggle3DTilt" onclick="toggleOfficeMapTilt()" class="map-cam-btn">2D</button>
+                  <button type="button" id="btnOrbit3DMap" onclick="toggleOfficeMapOrbit()" class="map-cam-btn">Putar 360°</button>
+                  <button type="button" onclick="resetOfficeMapCamera()" class="map-cam-btn">Titik Kantor</button>
                 </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 flex-wrap text-[11px] text-slate-500">
+                <span>Geser untuk navigasi • Klik kanan / 2 jari untuk memutar sudut 3D</span>
+                <button type="button" onclick="copyOfficeCoordinates()" class="font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1">
+                  <i class="ph-bold ph-copy"></i><span>Salin koordinat</span>
+                </button>
               </div>
             </div>
           </div>
@@ -922,6 +929,7 @@ $hero = $siteData['hero'] ?? [
 
   <!-- SCRIPTS LOGIKA DATA & APLIKASI -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
 </body>

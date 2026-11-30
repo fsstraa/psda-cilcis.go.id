@@ -664,6 +664,11 @@ $isPhpLoggedIn = isAdminLoggedIn();
               <input type="text" id="cmsAlamat" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
             </div>
 
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Titik Koordinat Peta Kantor (format DMS atau desimal)</label>
+              <input type="text" id="cmsKoordinat" placeholder="6°35'51.4&quot;S 106°47'29.4&quot;E atau -6.597611, 106.791500" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Nomor Telepon</label>

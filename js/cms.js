@@ -883,10 +883,52 @@ function fillKontakForm() {
   if (cmsEmail) cmsEmail.value = k.email || '';
   if (cmsJamKerja) cmsJamKerja.value = k.jamKerja || '';
   if (cmsInstagram) cmsInstagram.value = k.instagram || '';
+  const cmsKoordinat = document.getElementById('cmsKoordinat');
+  if (cmsKoordinat) cmsKoordinat.value = k.koordinatDMS || k.koordinat || '';
+}
+
+function cmsParseCoord(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return null;
+  const dms = s.match(/(\d+(?:\.\d+)?)\s*°\s*(\d+(?:\.\d+)?)\s*['′]\s*(\d+(?:\.\d+)?)\s*(?:"|″|'')?\s*([NSns])[\s,;]+(\d+(?:\.\d+)?)\s*°\s*(\d+(?:\.\d+)?)\s*['′]\s*(\d+(?:\.\d+)?)\s*(?:"|″|'')?\s*([EWew])/);
+  if (dms) {
+    let lat = +dms[1] + +dms[2] / 60 + +dms[3] / 3600;
+    let lng = +dms[5] + +dms[6] / 60 + +dms[7] / 3600;
+    if (/s/i.test(dms[4])) lat = -lat;
+    if (/w/i.test(dms[8])) lng = -lng;
+    return { lat, lng };
+  }
+  const dec = s.match(/(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)/);
+  if (dec) return { lat: +dec[1], lng: +dec[2] };
+  return null;
+}
+
+function cmsToDMS(lat, lng) {
+  const part = (v, pos, neg) => {
+    const hemi = v >= 0 ? pos : neg;
+    let a = Math.abs(v);
+    let d = Math.floor(a);
+    let m = Math.floor((a - d) * 60);
+    let s = Math.round(((a - d) * 60 - m) * 60 * 10) / 10;
+    if (s >= 60) { s = 0; m += 1; }
+    if (m >= 60) { m = 0; d += 1; }
+    return `${d}°${m}'${s.toFixed(1)}"${hemi}`;
+  };
+  return `${part(lat, 'N', 'S')} ${part(lng, 'E', 'W')}`;
 }
 
 async function handleSaveKontakCMS(e) {
   e.preventDefault();
+  const koordEl = document.getElementById('cmsKoordinat');
+  if (koordEl && koordEl.value.trim()) {
+    const c = cmsParseCoord(koordEl.value);
+    if (!c || Math.abs(c.lat) > 90 || Math.abs(c.lng) > 180) {
+      alert('Format koordinat tidak valid. Gunakan DMS (6°35\'51.4"S 106°47\'29.4"E) atau desimal (-6.597611, 106.791500).');
+      return;
+    }
+    cmsData.kontak.koordinat = `${c.lat.toFixed(6)}, ${c.lng.toFixed(6)}`;
+    cmsData.kontak.koordinatDMS = cmsToDMS(c.lat, c.lng);
+  }
   cmsData.kontak.alamat = document.getElementById('cmsAlamat').value;
   cmsData.kontak.telepon = document.getElementById('cmsTelepon').value;
   cmsData.kontak.email = document.getElementById('cmsEmail').value;
