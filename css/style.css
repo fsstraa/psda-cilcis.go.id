@@ -536,3 +536,38 @@ body {
   border-color: #ffffff;
 }
 .office-3d-pin::after { background: #b31412; }
+
+/* --------------------------------------------------------------------------
+ * PENYEMPURNAAN: NAV HP AKTIF, CHIP BERITA, AKSESIBILITAS GERAK
+ * -------------------------------------------------------------------------- */
+.mobile-nav-link.active-nav {
+  color: #0284c7;
+  background: #f0f9ff;
+  font-weight: 800;
+  padding-left: 0.75rem;
+  border-radius: 0.75rem;
+}
+
+.berita-chip {
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #334155;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.berita-chip:hover { background: #f1f5f9; }
+.berita-chip.active { background: #0f2b5c; color: #ffffff; border-color: #0f2b5c; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .wave-animation > use { animation: none !important; }
+}

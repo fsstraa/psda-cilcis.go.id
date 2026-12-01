@@ -23,6 +23,12 @@ $hero = $siteData['hero'] ?? [
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UPTD PSDA Wilayah Sungai Ciliwung - Cisadane | Dinas Sumber Daya Air Jawa Barat</title>
+  <link rel="icon" type="image/png" href="assets/images/logo-psda.png">
+  <meta property="og:title" content="UPTD PSDA Wilayah Sungai Ciliwung - Cisadane | Dinas Sumber Daya Air Jawa Barat">
+  <meta property="og:description" content="Portal resmi UPTD PSDA WS Ciliwung - Cisadane: pemantauan tinggi muka air, layanan publik, profil wilayah, dan berita.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:image" content="assets/images/logo-psda.png">
   
   <meta name="description" content="Portal Resmi UPTD Pengelolaan Sumber Daya Air Wilayah Sungai Ciliwung - Cisadane, Dinas Sumber Daya Air Pemerintah Provinsi Jawa Barat. Monitoring TMA Katulampa & Empang real-time, layanan publik, dan profil wilayah.">
   <meta name="keywords" content="PSDA, Ciliwung, Cisadane, Katulampa, TMA, Jawa Barat, Dinas SDA, Sungai, Irigasi">
@@ -63,18 +69,20 @@ $hero = $siteData['hero'] ?? [
 
   <!-- Custom CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/style.css?v=20261130-3d">
+  <link rel="stylesheet" href="css/style.css?v=20261201-pro">
 </head>
 
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
 
   <!-- HEADER MODULAR PHP DENGAN TRIPLE LOGO RESMI & NAV MULTI-VIEW -->
+  <a href="#mainWorkspace" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-jabar-navy focus:text-white focus:px-4 focus:py-2 focus:rounded-xl focus:text-xs focus:font-bold">Lewati ke Konten Utama</a>
+
   <?php include __DIR__ . '/includes/header.php'; ?>
 
   <!-- ========================================================================= -->
   <!-- MAIN WORKSPACE: SEPARATE VIEW PANELS (SPA NAVIGATION)                     -->
   <!-- ========================================================================= -->
-  <main class="flex-grow">
+  <main id="mainWorkspace" class="flex-grow">
 
     <!-- ======================================================================= -->
     <!-- VIEW 1: BERANDA UTAMA (Hero Slider 2s + Particle + Quick Highlights)    -->
@@ -118,6 +126,8 @@ $hero = $siteData['hero'] ?? [
           </div>
         </div>
 
+        <div id="heroSlideIndicators" class="absolute bottom-20 left-4 sm:left-8 z-20 flex items-center gap-1.5"></div>
+
         <!-- Wave Effect SVG -->
         <div class="wave-container z-20">
           <svg class="wave-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
@@ -158,6 +168,7 @@ $hero = $siteData['hero'] ?? [
               </button>
             </div>
           </div>
+          <div id="berandaTMAMiniGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 -mt-6 w-full"></div>
 
           <!-- 3 Layanan Cepat -->
           <div>
@@ -378,6 +389,16 @@ $hero = $siteData['hero'] ?? [
                 <ul id="profilMisiList" class="space-y-2 text-xs text-slate-600"></ul>
               </div>
             </div>
+
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-200/80 space-y-4 shadow-sm">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl">
+                  <i class="ph-bold ph-list-checks"></i>
+                </div>
+                <h3 class="text-lg font-black text-jabar-navy">Fungsi Operasional UPTD</h3>
+              </div>
+              <ul id="profilFungsiList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-600"></ul>
+            </div>
           </div>
         </div>
 
@@ -490,6 +511,28 @@ $hero = $siteData['hero'] ?? [
           </div>
         </div>
 
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 border border-slate-200/80 space-y-4 shadow-sm">
+            <h3 class="text-base font-black text-jabar-navy flex items-center gap-2"><i class="ph-bold ph-magnifying-glass text-sky-600 text-xl"></i><span>Lacak Status Tiket Layanan</span></h3>
+            <p class="text-xs text-slate-500">Masukkan nomor tiket pada bukti pengiriman untuk melihat status permohonan Anda.</p>
+            <form onsubmit="handleCekStatusTiket(event)" class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="cekTiketInput" required placeholder="Contoh: ADU-1A2B3C" class="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none uppercase">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-jabar-navy hover:bg-jabar-blue text-white text-xs font-bold">Cek Status</button>
+            </form>
+            <div id="cekTiketResult" aria-live="polite"></div>
+          </div>
+
+          <div class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 border border-slate-200/80 space-y-4 shadow-sm">
+            <h3 class="text-base font-black text-jabar-navy flex items-center gap-2"><i class="ph-bold ph-scroll text-jabar-gold text-xl"></i><span>Maklumat &amp; Standar Pelayanan Publik</span></h3>
+            <dl class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><dt class="text-slate-500 font-semibold">Biaya / Tarif</dt><dd class="font-black text-jabar-navy mt-0.5">Gratis (Rp 0)</dd></div>
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><dt class="text-slate-500 font-semibold">Waktu Pelayanan</dt><dd class="font-black text-jabar-navy mt-0.5">Senin - Jumat, 07:30 - 16:00 WIB</dd></div>
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><dt class="text-slate-500 font-semibold">Estimasi Respons</dt><dd class="font-black text-jabar-navy mt-0.5">1 - 3 hari kerja</dd></div>
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><dt class="text-slate-500 font-semibold">Bukti Layanan</dt><dd class="font-black text-jabar-navy mt-0.5">Tiket &amp; PDF resmi</dd></div>
+            </dl>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -504,7 +547,12 @@ $hero = $siteData['hero'] ?? [
             <h2 class="text-2xl sm:text-4xl font-black text-jabar-navy mt-1">Publikasi Informasi Sumber Daya Air</h2>
             <p class="text-slate-500 text-xs sm:text-sm">Dokumentasi kegiatan operasional lapangan, pemeliharaan sungai, dan siaran pers resmi.</p>
           </div>
+          <div class="w-full sm:w-72">
+            <label for="beritaSearchInput" class="sr-only">Cari berita</label>
+            <input type="search" id="beritaSearchInput" oninput="filterBeritaPublik()" placeholder="Cari judul atau topik berita..." class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+          </div>
         </div>
+        <div id="beritaCategoryChips" class="flex flex-wrap gap-2"></div>
 
         <div id="beritaGridContainer" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
       </div>
@@ -681,7 +729,13 @@ $hero = $siteData['hero'] ?? [
           <p id="satpelDetailCakupan" class="text-slate-800 font-semibold mt-0.5 leading-relaxed">-</p>
         </div>
 
+        <p id="satpelDetailDeskripsi" class="text-slate-600 leading-relaxed"></p>
+
         <div class="grid grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <div>
+            <span class="font-bold text-slate-500 uppercase text-[9px]">Pos Pantau:</span>
+            <p id="satpelDetailPos" class="font-black text-jabar-navy text-sm mt-0.5">-</p>
+          </div>
           <div>
             <span class="font-bold text-slate-500 uppercase text-[9px]">Luas Wilayah:</span>
             <p id="satpelDetailLuas" class="font-black text-jabar-navy text-sm mt-0.5">-</p>
@@ -690,6 +744,16 @@ $hero = $siteData['hero'] ?? [
             <span class="font-bold text-slate-500 uppercase text-[9px]">Panjang Sungai:</span>
             <p id="satpelDetailSungai" class="font-black text-jabar-navy text-sm mt-0.5">-</p>
           </div>
+        </div>
+
+        <div>
+          <span class="font-bold text-slate-700 uppercase tracking-wider text-[10px]">Sungai Utama:</span>
+          <div id="satpelDetailSungaiUtama" class="flex flex-wrap gap-1.5 mt-1"></div>
+        </div>
+
+        <div>
+          <span class="font-bold text-slate-700 uppercase tracking-wider text-[10px]">Infrastruktur:</span>
+          <ul id="satpelDetailInfrastruktur" class="list-disc pl-4 mt-1 text-slate-600 space-y-0.5"></ul>
         </div>
 
         <div>
@@ -703,10 +767,28 @@ $hero = $siteData['hero'] ?? [
         </div>
       </div>
 
-      <div class="pt-4 border-t border-slate-100 flex justify-end">
+      <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+        <a id="satpelDetailMapLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-sky-600 hover:text-sky-700">Lihat Wilayah di Google Maps</a>
         <button onclick="closeSatpelDetailModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all">
           Tutup Detail
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL BACA BERITA -->
+  <div id="modalDetailBerita" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="detailBeritaJudul">
+    <div class="glass-panel rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl bg-white">
+      <img id="detailBeritaFoto" src="" alt="" class="w-full h-56 object-cover" onerror="handleImgError(this)">
+      <div class="p-6 sm:p-8 space-y-3">
+        <span id="detailBeritaKategori" class="inline-block text-[10px] font-extrabold px-3 py-1 rounded-full bg-jabar-navy text-jabar-gold uppercase tracking-wider"></span>
+        <p id="detailBeritaMeta" class="text-[11px] text-slate-400"></p>
+        <h3 id="detailBeritaJudul" class="text-xl font-black text-jabar-navy leading-snug"></h3>
+        <p id="detailBeritaIsi" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
+          <button type="button" onclick="shareCurrentBerita()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Salin Tautan Berita</button>
+          <button type="button" onclick="closeBeritaModal()" class="px-4 py-2.5 rounded-xl bg-jabar-navy hover:bg-jabar-blue text-white text-xs font-bold">Tutup</button>
+        </div>
       </div>
     </div>
   </div>
@@ -941,7 +1023,7 @@ $hero = $siteData['hero'] ?? [
   <!-- SCRIPTS LOGIKA DATA & APLIKASI -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="js/data.js?v=20261130-3d"></script>
-  <script src="js/app.js?v=20261130-3d"></script>
+  <script src="js/data.js?v=20261201-pro"></script>
+  <script src="js/app.js?v=20261201-pro"></script>
 </body>
 </html>

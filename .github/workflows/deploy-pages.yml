@@ -37,6 +37,8 @@ jobs:
           sed -i 's/href="admin\.php"/href="admin.html"/g' _site/index.html _site/admin.html
           sed -i 's/href="index\.php"/href="index.html"/g' _site/index.html _site/admin.html
           cp -r assets css js _site/
+          mkdir -p _site/uploads
+          cp -r uploads/images _site/uploads/
           mkdir -p _site/data
           cp data/psda_data.json data/pengaduan.json _site/data/
           touch _site/.nojekyll

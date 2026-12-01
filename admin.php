@@ -48,7 +48,8 @@ $isPhpLoggedIn = isAdminLoggedIn();
   </script>
 
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
-  <link rel="stylesheet" href="css/style.css?v=20261130-3d">
+  <link rel="icon" type="image/png" href="assets/images/logo-psda.png">
+  <link rel="stylesheet" href="css/style.css?v=20261201-pro">
 
   <style>
     .tab-content { display: none; }
@@ -876,7 +877,7 @@ $isPhpLoggedIn = isAdminLoggedIn();
 
   <div id="adminToastContainer" class="fixed bottom-6 right-6 z-50 space-y-2 pointer-events-none flex flex-col items-end"></div>
 
-  <script src="js/data.js?v=20261130-3d"></script>
-  <script src="js/cms.js?v=20261130-3d"></script>
+  <script src="js/data.js?v=20261201-pro"></script>
+  <script src="js/cms.js?v=20261201-pro"></script>
 </body>
 </html>

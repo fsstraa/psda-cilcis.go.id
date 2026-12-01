@@ -66,25 +66,25 @@
             </a>
           </li>
           <li>
-            <a href="tel:+622518355254" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+            <a id="footerTelpLink" href="tel:+622518355254" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
               <i class="ph-fill ph-phone-call text-emerald-400"></i>
-              <span>Telp: (0251) 8355254</span>
+              <span id="footerTelpText">Telp: (0251) 8355254</span>
             </a>
           </li>
           <li>
-            <a href="mailto:dissda@jabarprov.go.id" class="hover:text-sky-400 transition-colors flex items-center gap-1.5">
+            <a id="footerEmailLink" href="mailto:dissda@jabarprov.go.id" class="hover:text-sky-400 transition-colors flex items-center gap-1.5">
               <i class="ph-fill ph-envelope-simple text-sky-400"></i>
-              <span>Email: dissda@jabarprov.go.id</span>
+              <span id="footerEmailText">Email: dissda@jabarprov.go.id</span>
             </a>
           </li>
           <li class="flex items-center gap-1.5">
             <i class="ph-fill ph-clock text-amber-400"></i>
-            <span>Senin - Jumat 07:30 - 16:00 WIB</span>
+            <span id="footerJamKerjaText">Senin - Jumat 07:30 - 16:00 WIB</span>
           </li>
           <li>
-            <a href="https://instagram.com/uptdpsdacilcis" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition-colors flex items-center gap-1.5">
+            <a id="footerIgLink" href="https://instagram.com/uptdpsdacilcis" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition-colors flex items-center gap-1.5">
               <i class="ph-bold ph-instagram-logo text-pink-400"></i>
-              <span>@uptdpsdacilcis</span>
+              <span id="footerIgText">@uptdpsdacilcis</span>
             </a>
           </li>
         </ul>
@@ -97,7 +97,7 @@
       <p>&copy; 2026 UPTD PSDA Wilayah Sungai Ciliwung - Cisadane. Dinas Sumber Daya Air Provinsi Jawa Barat.</p>
       
       <div class="flex items-center gap-3">
-        <span>Jl. Paledang No. 35, Bogor | Telp: (0251) 8355254</span>
+        <span id="footerBottomKontak">Jl. Paledang No. 35, Bogor | Telp: (0251) 8355254</span>
         
         <!-- Logo Gembok Admin CMS Diskret di Bawah Sesuai Permintaan -->
         <a href="admin.php" class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-jabar-gold hover:bg-slate-800 transition-all opacity-40 hover:opacity-100" title="Akses Admin CMS" aria-label="Akses Admin CMS">

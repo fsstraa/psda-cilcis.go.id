@@ -2,8 +2,6 @@
 uploads/*
 !uploads/.htaccess
 !uploads/images/
-uploads/images/*
-!uploads/images/.gitkeep
 
 # File sistem OS / editor
 Thumbs.db

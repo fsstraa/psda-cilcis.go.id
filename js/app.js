@@ -99,6 +99,10 @@ function switchPublicView(viewName) {
     }
   });
 
+  document.querySelectorAll('.mobile-nav-link').forEach((btn) => {
+    btn.classList.toggle('active-nav', btn.getAttribute('data-view-target') === target);
+  });
+
   // Gulir halaman ke posisi atas secara mulus
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -204,6 +208,22 @@ function renderKontakTopbar() {
     kontakAlamatLink.href = buildGoogleMaps3DUrl(c.lat, c.lng);
   }
   syncOfficeMapLinks();
+
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
+  setTxt('footerTelpText', k.telepon ? `Telp: ${k.telepon}` : '');
+  setTxt('footerEmailText', k.email ? `Email: ${k.email}` : '');
+  setTxt('footerJamKerjaText', k.jamKerja);
+  setTxt('footerIgText', k.instagram);
+  setTxt('footerBottomKontak', k.alamat && k.telepon ? `${k.alamat} | Telp: ${k.telepon}` : '');
+  const fTel = document.getElementById('footerTelpLink');
+  if (fTel && k.telepon) {
+    const d = k.telepon.replace(/[^0-9+]/g, '');
+    fTel.href = `tel:${d.startsWith('0') ? '+62' + d.slice(1) : d}`;
+  }
+  const fMail = document.getElementById('footerEmailLink');
+  if (fMail && k.email) fMail.href = `mailto:${k.email.trim()}`;
+  const fIg = document.getElementById('footerIgLink');
+  if (fIg && k.instagram) fIg.href = `https://instagram.com/${k.instagram.replace('@', '').trim()}`;
   if (kontakTeleponLink && k.telepon) {
     const digits = k.telepon.replace(/[^0-9+]/g, '');
     const telHref = digits.startsWith('0') ? '+62' + digits.slice(1) : digits;
@@ -249,7 +269,7 @@ function initHeroSlider() {
     const slide = document.createElement('div');
     slide.className = `hero-slide ${index === 0 ? 'active' : ''}`;
     slide.innerHTML = `
-      <img src="${item.url}" alt="${item.judul}" class="w-full h-full object-cover">
+      <img src="${item.url}" alt="${item.judul}" class="w-full h-full object-cover" onerror="handleImgError(this)">
       <div class="absolute bottom-8 right-8 hidden md:block bg-black/60 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/10 text-white max-w-sm">
         <p class="text-xs font-bold text-jabar-gold">${item.judul}</p>
         <p class="text-[11px] text-slate-300 mt-0.5">${item.keterangan || ''}</p>
@@ -260,15 +280,57 @@ function initHeroSlider() {
 
   currentHeroSlideIndex = 0;
 
-  // Siklus ganti foto otomatis setiap 2 DETIK (2000ms) sesuai spesifikasi
+  const dots = document.getElementById('heroSlideIndicators');
+  if (dots) {
+    dots.innerHTML = '';
+    images.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', `Foto ${i + 1}`);
+      b.className = `h-2.5 rounded-full transition-all ${i === 0 ? 'w-6 bg-jabar-gold' : 'w-2.5 bg-white/60'}`;
+      b.onclick = () => { setHeroSlide(i); startHeroAutoSlide(); };
+      dots.appendChild(b);
+    });
+  }
+
+  container.onmouseenter = () => { if (heroSlideTimer) clearInterval(heroSlideTimer); };
+  container.onmouseleave = () => startHeroAutoSlide();
+  startHeroAutoSlide();
+}
+
+function setHeroSlide(index) {
+  const container = document.getElementById('heroSliderContainer');
+  if (!container) return;
+  const slides = container.querySelectorAll('.hero-slide');
+  if (!slides.length || index >= slides.length) return;
+  slides[currentHeroSlideIndex].classList.remove('active');
+  currentHeroSlideIndex = index;
+  slides[currentHeroSlideIndex].classList.add('active');
+  const dots = document.querySelectorAll('#heroSlideIndicators button');
+  dots.forEach((d, i) => {
+    d.className = `h-2.5 rounded-full transition-all ${i === index ? 'w-6 bg-jabar-gold' : 'w-2.5 bg-white/60'}`;
+  });
+}
+
+function startHeroAutoSlide() {
   if (heroSlideTimer) clearInterval(heroSlideTimer);
   heroSlideTimer = setInterval(() => {
-    const slides = container.querySelectorAll('.hero-slide');
-    if (!slides.length) return;
-    slides[currentHeroSlideIndex].classList.remove('active');
-    currentHeroSlideIndex = (currentHeroSlideIndex + 1) % slides.length;
-    slides[currentHeroSlideIndex].classList.add('active');
-  }, 2000);
+    const container = document.getElementById('heroSliderContainer');
+    const slides = container ? container.querySelectorAll('.hero-slide') : [];
+    if (slides.length < 2) return;
+    setHeroSlide((currentHeroSlideIndex + 1) % slides.length);
+  }, 4500);
+}
+
+// Gambar pengganti agar tidak pernah tampil ikon gambar rusak
+const FALLBACK_IMG_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><rect width="800" height="450" fill="#e2e8f0"/><text x="400" y="230" font-family="Arial" font-size="28" fill="#64748b" text-anchor="middle">UPTD PSDA CILCIS</text></svg>'
+);
+
+function handleImgError(img) {
+  if (!img || img.dataset.fallbackApplied) return;
+  img.dataset.fallbackApplied = '1';
+  img.src = FALLBACK_IMG_SVG;
 }
 
 /**
@@ -413,6 +475,26 @@ function renderTMACards() {
     `;
 
     container.appendChild(card);
+  });
+
+  renderBerandaTMAMini();
+}
+
+function renderBerandaTMAMini() {
+  const grid = document.getElementById('berandaTMAMiniGrid');
+  if (!grid || !currentPSDAData.monitoringTMA) return;
+  grid.innerHTML = '';
+  currentPSDAData.monitoringTMA.forEach((pos) => {
+    const st = hitungStatusTMA(pos.tinggi, pos.ambang);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.onclick = () => switchPublicView('tma');
+    btn.className = `text-left p-4 rounded-2xl bg-white border ${st.border} shadow-sm hover:shadow-md transition-all`;
+    btn.innerHTML = `
+      <p class="text-[11px] font-bold text-slate-500 truncate">${pos.namaPos}</p>
+      <p class="mt-1 text-2xl font-black ${st.textColor}">${pos.tinggi} <span class="text-xs font-bold text-slate-400">cm</span></p>
+      <span class="mt-1 inline-block text-[10px] font-black px-2 py-0.5 rounded-full ${st.bg} ${st.badgeColor}">${pos.status}</span>`;
+    grid.appendChild(btn);
   });
 }
 
@@ -720,7 +802,7 @@ function initProfilSlider() {
     // Slide Item
     const slide = document.createElement('div');
     slide.className = `profil-slide ${index === 0 ? 'active' : ''}`;
-    slide.innerHTML = `<img src="${item.url}" alt="${item.judul}" class="w-full h-full object-cover">`;
+    slide.innerHTML = `<img src="${item.url}" alt="${item.judul}" class="w-full h-full object-cover" onerror="handleImgError(this)">`;
     container.appendChild(slide);
 
     // Indicator Dot
@@ -742,7 +824,7 @@ function initProfilSlider() {
     const slides = container.querySelectorAll('.profil-slide');
     if (!slides.length) return;
     setProfilSlide((currentProfilSlideIndex + 1) % slides.length);
-  }, 2000);
+  }, 4500);
 }
 
 function setProfilSlide(index) {
@@ -807,6 +889,17 @@ function renderProfilOrganisasi() {
   if (totalBadge && p.pegawai) {
     totalBadge.textContent = p.pegawai.length;
   }
+
+  const fungsiList = document.getElementById('profilFungsiList');
+  if (fungsiList) {
+    fungsiList.innerHTML = '';
+    (p.fungsi || []).forEach((f, i) => {
+      const li = document.createElement('li');
+      li.className = 'flex items-start gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-200';
+      li.innerHTML = `<span class="w-5 h-5 rounded-full bg-jabar-navy text-jabar-gold text-[10px] font-black flex items-center justify-center flex-shrink-0">${i + 1}</span><span>${f}</span>`;
+      fungsiList.appendChild(li);
+    });
+  }
 }
 
 function initPegawaiSlider() {
@@ -824,7 +917,7 @@ function initPegawaiSlider() {
     cardWrapper.className = 'pegawai-slide-card';
     cardWrapper.innerHTML = `
       <div class="glass-panel rounded-3xl p-5 border border-slate-200/80 hover:shadow-xl transition-all flex items-center gap-4 group bg-white h-full">
-        <img src="${peg.foto}" alt="${peg.nama}" class="w-16 h-16 rounded-2xl object-cover ring-2 ring-slate-100 group-hover:ring-sky-500 transition-all flex-shrink-0">
+        <img src="${peg.foto}" alt="${peg.nama}" class="w-16 h-16 rounded-2xl object-cover ring-2 ring-slate-100 group-hover:ring-sky-500 transition-all flex-shrink-0" onerror="handleImgError(this)">
         <div class="overflow-hidden">
           <span class="text-[9px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md uppercase tracking-wider">${peg.bidang || 'Aparatur'}</span>
           <h4 class="text-xs font-black text-slate-800 truncate mt-1">${peg.nama}</h4>
@@ -972,6 +1065,38 @@ function openSatpelDetailModal(spId) {
   document.getElementById('satpelDetailKoordinator').textContent = sp.koordinator || 'Koordinator Satpel Wilayah';
   document.getElementById('satpelDetailAlamat').textContent = sp.alamatKantor || 'Kantor Satpel WS Ciliwung Cisadane';
 
+  const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setT('satpelDetailDeskripsi', sp.deskripsi || '');
+  setT('satpelDetailPos', `${sp.jumlahPos || 0} Pos AWLR`);
+  const sungaiEl = document.getElementById('satpelDetailSungaiUtama');
+  if (sungaiEl) {
+    sungaiEl.innerHTML = '';
+    (sp.sungaiUtama || []).forEach((n) => {
+      const c = document.createElement('span');
+      c.className = 'px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-[11px] font-bold';
+      c.textContent = n;
+      sungaiEl.appendChild(c);
+    });
+  }
+  const infraEl = document.getElementById('satpelDetailInfrastruktur');
+  if (infraEl) {
+    infraEl.innerHTML = '';
+    (sp.infrastruktur || []).forEach((n) => {
+      const li = document.createElement('li');
+      li.textContent = n;
+      infraEl.appendChild(li);
+    });
+  }
+  const mapLink = document.getElementById('satpelDetailMapLink');
+  if (mapLink) {
+    if (sp.koordinat) {
+      mapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sp.koordinat)}`;
+      mapLink.classList.remove('hidden');
+    } else {
+      mapLink.classList.add('hidden');
+    }
+  }
+
   modal.classList.remove('hidden');
   document.body.classList.add('overflow-hidden');
 }
@@ -989,6 +1114,75 @@ function closeSatpelDetailModal() {
  * 9. RENDER BERITA PUBLIKASI
  * ------------------------------------------------------------------------------
  */
+let beritaActiveCategory = 'Semua';
+let currentBeritaDetail = null;
+
+function renderBeritaCategoryChips() {
+  const box = document.getElementById('beritaCategoryChips');
+  if (!box) return;
+  const cats = ['Semua', ...new Set((currentPSDAData.berita || []).map((b) => b.kategori || 'Publikasi'))];
+  box.innerHTML = '';
+  cats.forEach((c) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `berita-chip ${c === beritaActiveCategory ? 'active' : ''}`;
+    b.textContent = c;
+    b.onclick = () => { beritaActiveCategory = c; renderBeritaCategoryChips(); filterBeritaPublik(); };
+    box.appendChild(b);
+  });
+}
+
+function filterBeritaPublik() {
+  const mainGrid = document.getElementById('beritaGridContainer');
+  if (!mainGrid || !currentPSDAData.berita) return;
+  const q = ((document.getElementById('beritaSearchInput') || {}).value || '').trim().toLowerCase();
+  const list = currentPSDAData.berita.filter((b) => {
+    const catOk = beritaActiveCategory === 'Semua' || (b.kategori || 'Publikasi') === beritaActiveCategory;
+    const text = `${b.judul || ''} ${b.ringkasan || ''}`.toLowerCase();
+    return catOk && (!q || text.includes(q));
+  });
+  mainGrid.innerHTML = '';
+  if (!list.length) {
+    mainGrid.innerHTML = '<p class="col-span-full text-center text-sm text-slate-500 py-10">Tidak ada berita yang sesuai pencarian.</p>';
+    return;
+  }
+  list.forEach((item) => mainGrid.appendChild(createBeritaCard(item)));
+}
+
+function openBeritaModal(id) {
+  const item = (currentPSDAData.berita || []).find((b) => String(b.id) === String(id));
+  if (!item) return;
+  currentBeritaDetail = item;
+  const modal = document.getElementById('modalDetailBerita');
+  if (!modal) return;
+  const img = document.getElementById('detailBeritaFoto');
+  img.dataset.fallbackApplied = '';
+  img.src = item.foto || FALLBACK_IMG_SVG;
+  img.alt = item.judul || '';
+  document.getElementById('detailBeritaKategori').textContent = item.kategori || 'Publikasi';
+  document.getElementById('detailBeritaMeta').textContent = `${formatTanggalIndo(item.tanggal)} • ${item.penulis || 'Humas PSDA'}`;
+  document.getElementById('detailBeritaJudul').textContent = item.judul || '';
+  document.getElementById('detailBeritaIsi').textContent = item.isi || item.ringkasan || '';
+  modal.classList.remove('hidden');
+  document.body.classList.add('overflow-hidden');
+}
+
+function closeBeritaModal() {
+  const modal = document.getElementById('modalDetailBerita');
+  if (modal) modal.classList.add('hidden');
+  document.body.classList.remove('overflow-hidden');
+}
+
+function shareCurrentBerita() {
+  if (!currentBeritaDetail) return;
+  const url = `${location.origin}${location.pathname}#berita`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => showToast('Tautan berita disalin.', 'success'));
+  } else {
+    showToast(url, 'info');
+  }
+}
+
 function renderBeritaPublik() {
   const berandaGrid = document.getElementById('berandaBeritaGrid');
   const mainGrid = document.getElementById('beritaGridContainer');
@@ -1004,12 +1198,10 @@ function renderBeritaPublik() {
     });
   }
 
-  // Render seluruh berita di View Berita
+  // Render seluruh berita di View Berita (dengan pencarian & kategori)
   if (mainGrid) {
-    mainGrid.innerHTML = '';
-    beritaList.forEach((item) => {
-      mainGrid.appendChild(createBeritaCard(item));
-    });
+    renderBeritaCategoryChips();
+    filterBeritaPublik();
   }
 }
 
@@ -1019,7 +1211,7 @@ function createBeritaCard(item) {
   card.innerHTML = `
     <div>
       <div class="relative h-48 overflow-hidden bg-slate-100">
-        <img src="${item.foto}" alt="${item.judul}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        <img src="${item.foto}" alt="${item.judul}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="handleImgError(this)">
         <span class="absolute top-4 left-4 bg-jabar-navy/90 backdrop-blur-md text-jabar-gold text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
           ${item.kategori || 'Publikasi'}
         </span>
@@ -1036,7 +1228,7 @@ function createBeritaCard(item) {
     </div>
 
     <div class="px-6 pb-6 pt-2 border-t border-slate-50">
-      <button onclick="bacaBeritaPopup('${encodeURIComponent(item.judul)}', '${encodeURIComponent(item.ringkasan)}')" class="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1.5 transition-colors">
+      <button onclick="openBeritaModal('${item.id}')" class="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1.5 transition-colors">
         <span>Baca Selengkapnya</span>
         <i class="ph-bold ph-arrow-right"></i>
       </button>
@@ -1881,3 +2073,65 @@ function resetOfficeMapCamera() {
   const btn = document.getElementById('btnToggle3DTilt');
   if (btn) btn.textContent = '2D';
 }
+
+
+/**
+ * ------------------------------------------------------------------------------
+ * 13. LACAK STATUS TIKET & UX MODAL (ESC / KLIK LATAR)
+ * ------------------------------------------------------------------------------
+ */
+async function handleCekStatusTiket(e) {
+  e.preventDefault();
+  const input = document.getElementById('cekTiketInput');
+  const out = document.getElementById('cekTiketResult');
+  if (!input || !out) return;
+  const kode = input.value.trim().toUpperCase();
+  if (!kode) return;
+
+  const render = (rec) => {
+    out.innerHTML = `
+      <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs space-y-1">
+        <p class="font-black text-emerald-800">Tiket ${rec.tiket}</p>
+        <p class="text-slate-700">${rec.labelTipe || 'Layanan Publik'} • ${rec.lokasi || '-'}</p>
+        <p class="text-slate-700">Status: <strong class="text-jabar-navy">${rec.status || 'Menunggu Verifikasi'}</strong></p>
+        <p class="text-slate-500">Diajukan: ${formatTanggalIndo(rec.tanggal)}${rec.updatedAt ? ' • Diperbarui: ' + formatTanggalIndo(rec.updatedAt) : ''}</p>
+      </div>`;
+  };
+  const renderNotFound = (msg) => {
+    out.innerHTML = `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-semibold">${msg}</div>`;
+  };
+
+  try {
+    const res = await fetch(`api/pengaduan.php?action=cek_tiket&tiket=${encodeURIComponent(kode)}`, { cache: 'no-store' });
+    const ct = res.headers.get('content-type') || '';
+    if (ct.includes('application/json')) {
+      const json = await res.json();
+      if (json.status === 'success' && json.data) { render(json.data); return; }
+      renderNotFound(json.message || 'Nomor tiket tidak ditemukan.');
+      return;
+    }
+  } catch (_) {
+    // Mode statis (GitHub Pages): lanjut ke penyimpanan lokal
+  }
+
+  try {
+    const list = JSON.parse(localStorage.getItem(PSDA_DEMO_PENGADUAN_KEY) || '[]');
+    const rec = list.find((r) => String(r.tiket || '').toUpperCase() === kode);
+    if (rec) { render(rec); return; }
+  } catch (_) {}
+  renderNotFound('Nomor tiket tidak ditemukan. Pastikan kode tiket sesuai bukti pengiriman.');
+}
+
+document.addEventListener('keydown', (ev) => {
+  if (ev.key !== 'Escape') return;
+  document.querySelectorAll('.modal-overlay:not(.hidden)').forEach((m) => m.classList.add('hidden'));
+  document.body.classList.remove('overflow-hidden');
+});
+
+document.addEventListener('click', (ev) => {
+  const t = ev.target;
+  if (t && t.classList && t.classList.contains('modal-overlay')) {
+    t.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+  }
+});

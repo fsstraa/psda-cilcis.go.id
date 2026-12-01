@@ -24,6 +24,27 @@ if ($method === 'OPTIONS') {
 // 1. GET: Ambil Daftar Pengaduan / Layanan Masuk & Konfigurasi (Wajib Login Admin)
 // ------------------------------------------------------------------------------
 if ($method === 'GET') {
+    // Aksi publik: cek status tiket (hanya metadata aman, tanpa data pribadi)
+    if (($_GET['action'] ?? '') === 'cek_tiket') {
+        $kode = strtoupper(trim($_GET['tiket'] ?? ''));
+        if ($kode === '') {
+            jsonResponse('error', 'Nomor tiket wajib diisi', null, 400);
+        }
+        foreach (readJsonFile(PENGADUAN_FILE, []) as $item) {
+            if (strtoupper($item['tiket'] ?? '') === $kode) {
+                jsonResponse('success', 'Data tiket ditemukan', [
+                    'tiket' => $item['tiket'],
+                    'labelTipe' => $item['labelTipe'] ?? getServiceTypeLabel($item['tipe'] ?? 'pengaduan'),
+                    'lokasi' => $item['lokasi'] ?? '-',
+                    'tanggal' => $item['tanggal'] ?? null,
+                    'updatedAt' => $item['updatedAt'] ?? null,
+                    'status' => $item['status'] ?? 'Menunggu Verifikasi'
+                ]);
+            }
+        }
+        jsonResponse('error', 'Nomor tiket tidak ditemukan. Pastikan kode tiket sesuai bukti pengiriman.', null, 404);
+    }
+
     requireAdmin();
     $action = $_GET['action'] ?? 'list';
 

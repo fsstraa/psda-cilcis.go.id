@@ -74,15 +74,15 @@ require_once __DIR__ . '/config.php';
 
   <!-- Mobile Dropdown Navigation Menu -->
   <div id="mobileNavMenu" class="hidden lg:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-2 shadow-xl">
-    <button onclick="switchPublicView('beranda'); toggleMobileNav();" class="block w-full text-left py-2 text-sm font-semibold text-slate-700 hover:text-sky-600 border-b border-slate-100">Beranda</button>
-    <button onclick="switchPublicView('tma'); toggleMobileNav();" class="block w-full text-left py-2 text-sm font-semibold text-slate-700 hover:text-sky-600 border-b border-slate-100 flex items-center justify-between">
+    <button onclick="switchPublicView('beranda'); toggleMobileNav();" data-view-target="beranda" class="mobile-nav-link block w-full text-left py-2 text-sm font-semibold text-slate-700 hover:text-sky-600 border-b border-slate-100">Beranda</button>
+    <button onclick="switchPublicView('tma'); toggleMobileNav();" data-view-target="tma" class="mobile-nav-link block w-full text-left py-2 text-sm font-semibold text-slate-700 hover:text-sky-600 border-b border-slate-100 flex items-center justify-between">
       <span>Monitoring TMA Real-Time</span>
       <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
     </button>
-    <button onclick="switchPublicView('profil'); toggleMobileNav();" class="block w-full text-left py-2 text-sm font-semibold text-slate-700 hover:text-sky-600 border-b border-slate-100">Profil & Struktur Pegawai</button>
-    <button onclick="switchPublicView('wilayah'); toggleMobileNav();" class="block w-full text-left py-2 text-sm font-semibold text-slate-700 hover:text-sky-600 border-b border-slate-100">Wilayah Satuan Pelayanan</button>
-    <button onclick="switchPublicView('layanan'); toggleMobileNav();" class="block w-full text-left py-2 text-sm font-semibold text-slate-700 hover:text-sky-600 border-b border-slate-100">Layanan Publik Online</button>
-    <button onclick="switchPublicView('berita'); toggleMobileNav();" class="block w-full text-left py-2 text-sm font-semibold text-slate-700 hover:text-sky-600 border-b border-slate-100">Berita & Informasi</button>
-    <button onclick="switchPublicView('kontak'); toggleMobileNav();" class="block w-full text-left py-2 text-sm font-semibold text-slate-700 hover:text-sky-600">Kontak Kantor</button>
+    <button onclick="switchPublicView('profil'); toggleMobileNav();" data-view-target="profil" class="mobile-nav-link block w-full text-left py-2 text-sm font-semibold text-slate-700 hover:text-sky-600 border-b border-slate-100">Profil & Struktur Pegawai</button>
+    <button onclick="switchPublicView('wilayah'); toggleMobileNav();" data-view-target="wilayah" class="mobile-nav-link block w-full text-left py-2 text-sm font-semibold text-slate-700 hover:text-sky-600 border-b border-slate-100">Wilayah Satuan Pelayanan</button>
+    <button onclick="switchPublicView('layanan'); toggleMobileNav();" data-view-target="layanan" class="mobile-nav-link block w-full text-left py-2 text-sm font-semibold text-slate-700 hover:text-sky-600 border-b border-slate-100">Layanan Publik Online</button>
+    <button onclick="switchPublicView('berita'); toggleMobileNav();" data-view-target="berita" class="mobile-nav-link block w-full text-left py-2 text-sm font-semibold text-slate-700 hover:text-sky-600 border-b border-slate-100">Berita & Informasi</button>
+    <button onclick="switchPublicView('kontak'); toggleMobileNav();" data-view-target="kontak" class="mobile-nav-link block w-full text-left py-2 text-sm font-semibold text-slate-700 hover:text-sky-600">Kontak Kantor</button>
   </div>
 </header>
