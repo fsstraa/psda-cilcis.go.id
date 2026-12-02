@@ -908,8 +908,38 @@ function initPegawaiSlider() {
   if (!track || !currentPSDAData.profil || !currentPSDAData.profil.pegawai) return;
 
   const pegawaiList = currentPSDAData.profil.pegawai;
-  if (pegawaiList.length === 0) return;
+  const navControls = document.getElementById('pegawaiNavControls');
+  const totalBadgeEl = document.getElementById('totalPegawaiBadge');
 
+  if (pegawaiList.length === 0) {
+    // Belum ada data pejabat definitif: tampilkan struktur jabatan resmi tanpa nama fiktif
+    if (pegawaiSlideTimer) clearInterval(pegawaiSlideTimer);
+    if (navControls) navControls.classList.add('hidden');
+    track.style.transform = 'none';
+    track.className = 'pegawai-slider-track grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4';
+    const units = [
+      ['ph-user-circle', 'Kepala UPTD PSDA WS Ciliwung - Cisadane', 'Pimpinan unit pelaksana teknis'],
+      ['ph-folder-open', 'Subbagian Tata Usaha', 'Administrasi, kepegawaian, dan keuangan'],
+      ['ph-flask', 'Kelompok Jabatan Fungsional', 'Hidrologi, operasi, dan pemeliharaan'],
+      ['ph-map-pin', 'Satpel Cimanceuri - Cisadane', 'Satuan Pelayanan wilayah barat'],
+      ['ph-map-pin', 'Satpel Kaliangke - Pasanggrahan', 'Satuan Pelayanan wilayah tengah'],
+      ['ph-map-pin', 'Satpel Ciliwung dan Cikarang - Bekasi', 'Satuan Pelayanan wilayah timur']
+    ];
+    track.innerHTML = units.map(([icon, nama, ket]) => `
+      <div class="glass-panel rounded-3xl p-5 border border-slate-200/80 bg-white flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-jabar-navy text-jabar-gold flex items-center justify-center text-2xl flex-shrink-0"><i class="ph-bold ${icon}"></i></div>
+        <div class="min-w-0">
+          <h4 class="text-xs font-black text-jabar-navy">${nama}</h4>
+          <p class="text-[11px] text-slate-500 mt-0.5">${ket}</p>
+        </div>
+      </div>`).join('') +
+      '<p class="col-span-full text-[11px] text-slate-400 text-center pt-2">Data pejabat definitif diperbarui melalui administrasi kepegawaian resmi.</p>';
+    if (totalBadgeEl) totalBadgeEl.textContent = 'Struktur UPTD';
+    return;
+  }
+
+  if (navControls) navControls.classList.remove('hidden');
+  track.className = 'pegawai-slider-track flex transition-transform duration-700 ease-in-out';
   track.innerHTML = '';
 
   pegawaiList.forEach((peg) => {

@@ -27,7 +27,7 @@ function getNotificationConfig() {
         'smtpAppPassword' => '',
         'fonnteToken' => '',
         'telegramBotName' => 'ADMIN PSDA CILCIS',
-        'telegramAdminPhone' => '+6281514252430',
+        'telegramAdminPhone' => '',
         'telegramBotToken' => '',
         'telegramChatId' => '',
         'autoRedirectWa' => false
@@ -120,7 +120,7 @@ function buildAdminWhatsAppMessage(array $record) {
 }
 
 /**
- * Membuat template HTML Email Laporan ke Admin (fachrysatriaputra27@gmail.com)
+ * Membuat template HTML Email Laporan ke Admin (email resmi instansi)
  */
 function buildAdminEmailHtml(array $record) {
     $label = htmlspecialchars(getServiceTypeLabel($record['tipe'] ?? 'pengaduan'), ENT_QUOTES, 'UTF-8');
@@ -170,7 +170,7 @@ function buildAdminEmailHtml(array $record) {
 }
 
 /**
- * Membuat template HTML Email Notifikasi Otomatis ke User dari fachrysatriaputra27@gmail.com
+ * Membuat template HTML Email Notifikasi Otomatis ke User dari email resmi instansi
  */
 function buildUserAutoReplyEmailHtml(array $record) {
     $label = htmlspecialchars(getServiceTypeLabel($record['tipe'] ?? 'pengaduan'), ENT_QUOTES, 'UTF-8');
@@ -309,7 +309,7 @@ function dispatchSystemEmail($to, $subject, $htmlBody, $contextLabel = 'notifica
         return ['ok' => true, 'method' => 'gmail_smtp', 'from' => $fromEmail, 'to' => $to, 'detail' => $smtpResult['reason']];
     }
 
-    // 2. Fallback ke fungsi mail() bawaan PHP dengan header resmi fachrysatriaputra27@gmail.com
+    // 2. Fallback ke fungsi mail() bawaan PHP dengan header resmi email resmi instansi
     $headers = "MIME-Version: 1.0\r\n";
     $headers .= "Content-type: text/html; charset=UTF-8\r\n";
     $headers .= "From: {$fromName} <{$fromEmail}>\r\n";
@@ -440,7 +440,7 @@ function buildAdminTelegramMessage(array $record) {
 }
 
 /**
- * Kirim notifikasi ke Telegram Bot "ADMIN PSDA CILCIS" (admin +6281514252430)
+ * Kirim notifikasi ke Telegram Bot "ADMIN PSDA CILCIS"
  */
 function dispatchAdminTelegram(array $record) {
     $config = getNotificationConfig();

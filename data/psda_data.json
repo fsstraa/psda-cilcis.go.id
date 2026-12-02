@@ -16,23 +16,23 @@
         "deskripsi": "UPTD PSDA Wilayah Sungai Ciliwung-Cisadane bertugas menyelenggarakan pemantauan tinggi muka air, operasi & pemeliharaan prasarana jaringan irigasi, serta perlindungan kawasan sungai.",
         "sliderImages": [
             {
-                "url": "uploads\/images\/img_20261123_083648_344182fb.jpg",
-                "judul": "Foto Beranda",
+                "url": "uploads/images/img_20261123_083648_344182fb.jpg",
+                "judul": "Kegiatan Operasional Lapangan UPTD PSDA",
                 "keterangan": ""
             },
             {
-                "url": "uploads\/images\/img_20261123_083932_9c69111a.jpg",
+                "url": "uploads/images/img_20261123_083932_9c69111a.jpg",
                 "judul": "Penyoliran Air Bersih",
                 "keterangan": "BERBAGI AIR BERSIH"
             },
             {
-                "url": "uploads\/images\/img_20261123_083941_776c4bc0.jpg",
-                "judul": "Foto Beranda",
+                "url": "uploads/images/img_20261123_083941_776c4bc0.jpg",
+                "judul": "Pemeliharaan Prasarana Sumber Daya Air",
                 "keterangan": ""
             },
             {
-                "url": "uploads\/images\/img_20261123_083947_e5d9b9cc.jpg",
-                "judul": "Foto Beranda",
+                "url": "uploads/images/img_20261123_083947_e5d9b9cc.jpg",
+                "judul": "Pemantauan Jaringan Irigasi dan Sungai",
                 "keterangan": ""
             }
         ]
@@ -50,91 +50,42 @@
         "fungsi": [
             "Penyusunan rencana teknis dan program operasional pengelolaan sumber daya air.",
             "Pelaksanaan operasi dan pemeliharaan jaringan irigasi dan prasarana sumber daya air.",
-            "Pemantauan dan evaluasi kondisi sungai, situ\/waduk, dan sumber air lainnya.",
+            "Pemantauan dan evaluasi kondisi sungai, situ/waduk, dan sumber air lainnya.",
             "Pengelolaan data hidrologi, telemetri pos duga air, dan kualitas air sungai.",
             "Koordinasi teknis dengan instansi terkait dan pemerintah daerah perbatasan.",
             "Pemberian bimbingan teknis dan pelayanan partisipasi masyarakat."
         ],
         "sliderImages": [
             {
-                "url": "uploads\/images\/img_20261123_083332_8ac4b7ba.jpg",
-                "judul": "HALAMAN GEDUNG UPTD PSDA CILCIS",
+                "url": "uploads/images/img_20261123_083332_8ac4b7ba.jpg",
+                "judul": "Halaman Gedung Kantor UPTD PSDA WS Ciliwung - Cisadane",
                 "keterangan": ""
             }
         ],
-        "pegawai": [
-            {
-                "id": 1,
-                "nama": "Dr. Ir. Budi Santoso, M.T.",
-                "nip": "19700315 199803 1 001",
-                "jabatan": "Kepala UPTD PSDA WS Ciliwung-Cisadane",
-                "foto": "https:\/\/images.unsplash.com\/photo-1534528741775-53994a69daeb?w=400",
-                "bidang": "Pimpinan"
-            },
-            {
-                "id": 2,
-                "nama": "Dra. Siti Rahayu, M.Si.",
-                "nip": "19750820 200012 2 002",
-                "jabatan": "Kepala Sub Bagian Tata Usaha",
-                "foto": "https:\/\/images.unsplash.com\/photo-1573496359142-b8d87734a5a2?w=400",
-                "bidang": "Tata Usaha"
-            },
-            {
-                "id": 3,
-                "nama": "Ir. Ahmad Fauzi, M.T.",
-                "nip": "19801010 200501 1 003",
-                "jabatan": "Koordinator Satuan Pelayanan Ciliwung",
-                "foto": "https:\/\/images.unsplash.com\/photo-1507003211169-0a1dd7228f2d?w=400",
-                "bidang": "Satpel Ciliwung"
-            },
-            {
-                "id": 4,
-                "nama": "Dewi Kusumawati, S.T.",
-                "nip": "19850225 201001 2 004",
-                "jabatan": "Koordinator Satuan Pelayanan Cisadane",
-                "foto": "https:\/\/images.unsplash.com\/photo-1580489944761-15a19d654956?w=400",
-                "bidang": "Satpel Cisadane"
-            },
-            {
-                "id": 5,
-                "nama": "Hendra Wijaya, S.T., M.T.",
-                "nip": "19820614 200701 1 005",
-                "jabatan": "Analis Hidrologi & Telemetri Senior",
-                "foto": "https:\/\/images.unsplash.com\/photo-1500648767791-00dcc994a43e?w=400",
-                "bidang": "Hidrologi"
-            },
-            {
-                "id": 6,
-                "nama": "Nurul Hidayah, S.Si.",
-                "nip": "19900903 201501 2 006",
-                "jabatan": "Analis Kualitas Air Sungai",
-                "foto": "https:\/\/images.unsplash.com\/photo-1544005313-94ddf0286df2?w=400",
-                "bidang": "Laboratorium"
-            }
-        ]
+        "pegawai": []
     },
     "tmaMeta": {
-        "providerUtama": "BBWS Ciliwung Cisadane (SIH3 \/ FMSCC) & Dinas SDA",
+        "providerUtama": "BBWS Ciliwung Cisadane (SIH3 / FMSCC) & Dinas SDA",
         "daftarSumberResmi": [
             {
                 "nama": "BBWS Ciliwung Cisadane - Flood Monitoring System (FMSCC)",
-                "url": "https:\/\/fmscc.sdatelemetry.com\/live-report"
+                "url": "https://fmscc.sdatelemetry.com/live-report"
             },
             {
                 "nama": "BBWS Ciliwung Cisadane - SIH3 Pos Duga Air (AWLR)",
-                "url": "https:\/\/sih3.sdatelemetry.com\/pos-duga-air"
+                "url": "https://sih3.sdatelemetry.com/pos-duga-air"
             },
             {
                 "nama": "BBWS Ciliwung Cisadane - Higertech Telemetry AWLR",
-                "url": "https:\/\/hkabbwscc.higertech.com\/"
+                "url": "https://hkabbwscc.higertech.com/"
             },
             {
                 "nama": "Posko Banjir Dinas SDA DKI Jakarta (EWS Katulampa & Depok)",
-                "url": "https:\/\/poskobanjir.dsdadki.web.id\/"
+                "url": "https://poskobanjir.dsdadki.web.id/"
             },
             {
-                "nama": "PetaBencana.id Open API (\/floodgauges GeoJSON)",
-                "url": "https:\/\/data.petabencana.id\/floodgauges?admin=ID-JK&geoformat=geojson"
+                "nama": "PetaBencana.id Open API (/floodgauges GeoJSON)",
+                "url": "https://data.petabencana.id/floodgauges?admin=ID-JK&geoformat=geojson"
             }
         ],
         "liveStasiunTerhubung": [
@@ -165,8 +116,8 @@
             "kondisiCuaca": "Hujan Ringan",
             "lastUpdate": "2026-11-19T03:41:39+01:00",
             "petugasPiket": "Telemetri AWLR Resmi",
-            "sumberData": "BBWS Ciliwung Cisadane (SIH3\/FMSCC) & DSDA",
-            "urlSumber": "https:\/\/fmscc.sdatelemetry.com\/live-report",
+            "sumberData": "BBWS Ciliwung Cisadane (SIH3/FMSCC) & DSDA",
+            "urlSumber": "https://fmscc.sdatelemetry.com/live-report",
             "modeData": "LIVE_API_RESMI",
             "histori": [
                 50,
@@ -206,7 +157,7 @@
             "lastUpdate": "2026-11-18T14:00:00+07:00",
             "petugasPiket": "Telemetri AWLR BBWS Cilicis",
             "sumberData": "BBWS Ciliwung Cisadane (SIH3 Telemetri AWLR)",
-            "urlSumber": "https:\/\/sih3.sdatelemetry.com\/pos-duga-air",
+            "urlSumber": "https://sih3.sdatelemetry.com/pos-duga-air",
             "modeData": "TELEMETRI_TERINTEGRASI",
             "histori": [
                 35,
@@ -246,7 +197,7 @@
             "lastUpdate": "2026-11-23T08:47:57+01:00",
             "petugasPiket": "Telemetri AWLR Resmi",
             "sumberData": "Posko Banjir Dinas SDA & BBWS Ciliwung Cisadane",
-            "urlSumber": "https:\/\/poskobanjir.dsdadki.web.id\/",
+            "urlSumber": "https://poskobanjir.dsdadki.web.id/",
             "modeData": "LIVE_API_RESMI",
             "histori": [
                 87,
@@ -286,7 +237,7 @@
             "lastUpdate": "2026-11-18T14:00:00+07:00",
             "petugasPiket": "Telemetri AWLR BBWS Cilicis",
             "sumberData": "BBWS Ciliwung Cisadane (FMSCC & Higertech AWLR)",
-            "urlSumber": "https:\/\/hkabbwscc.higertech.com\/",
+            "urlSumber": "https://hkabbwscc.higertech.com/",
             "modeData": "TELEMETRI_TERINTEGRASI",
             "histori": [
                 290,
@@ -401,7 +352,7 @@
             "tanggal": "2026-11-05",
             "penulis": "Humas UPTD PSDA",
             "ringkasan": "UPTD PSDA Ciliwung-Cisadane menyiagakan posko 24 jam di Bendung Katulampa untuk memantau fluktuasi debit air secara telemetri.",
-            "foto": "https:\/\/images.unsplash.com\/photo-1504328345606-18bbc8c9d7d1?w=800"
+            "foto": "uploads/images/img_20261123_083648_344182fb.jpg"
         },
         {
             "id": 2,
@@ -410,7 +361,7 @@
             "tanggal": "2026-10-30",
             "penulis": "Tim Operasi & Pemeliharaan",
             "ringkasan": "Pengerukan lumpur sepanjang 2,8 km berhasil memulihkan debit distribusi air ke 450 hektar lahan persawahan petani.",
-            "foto": "https:\/\/images.unsplash.com\/photo-1468436139062-f60851436e2a?w=800"
+            "foto": "uploads/images/img_20261123_083941_776c4bc0.jpg"
         },
         {
             "id": 3,
@@ -419,7 +370,7 @@
             "tanggal": "2026-10-22",
             "penulis": "Satpel Cisadane",
             "ringkasan": "Bersama komunitas peduli sungai, aksi tanam 1.000 bibit pohon penyerap air dilakukan guna memperkuat tebing alami dari abrasi.",
-            "foto": "https:\/\/images.unsplash.com\/photo-1433086966358-54859d0ed716?w=800"
+            "foto": "uploads/images/img_20261123_083947_e5d9b9cc.jpg"
         }
     ]
 }

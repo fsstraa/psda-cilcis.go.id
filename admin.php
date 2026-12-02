@@ -20,6 +20,7 @@ $isPhpLoggedIn = isAdminLoggedIn();
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Panel Admin CMS | UPTD PSDA WS Ciliwung - Cisadane</title>
+  <meta name="csrf-token" content="<?php echo htmlspecialchars(getCsrfToken(), ENT_QUOTES, 'UTF-8'); ?>">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +50,7 @@ $isPhpLoggedIn = isAdminLoggedIn();
 
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <link rel="icon" type="image/png" href="assets/images/logo-psda.png">
-  <link rel="stylesheet" href="css/style.css?v=20261201-pro">
+  <link rel="stylesheet" href="css/style.css?v=20261202-sec">
 
   <style>
     .tab-content { display: none; }
@@ -91,7 +92,7 @@ $isPhpLoggedIn = isAdminLoggedIn();
             <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
               <i class="ph-bold ph-user text-base"></i>
             </span>
-            <input type="text" id="loginUsername" required value="admin" class="w-full text-xs pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-jabar-gold focus:outline-none">
+            <input type="text" id="loginUsername" required autocomplete="username" placeholder="Masukkan username admin" class="w-full text-xs pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-jabar-gold focus:outline-none">
           </div>
         </div>
 
@@ -101,9 +102,18 @@ $isPhpLoggedIn = isAdminLoggedIn();
             <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
               <i class="ph-bold ph-key text-base"></i>
             </span>
-            <input type="password" id="loginPassword" required value="admin123" class="w-full text-xs pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-jabar-gold focus:outline-none">
+            <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Masukkan kata sandi" class="w-full text-xs pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-jabar-gold focus:outline-none">
+            <button type="button" onclick="toggleLoginPassVisibility()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700" aria-label="Tampilkan kata sandi">
+              <i id="loginPassEyeIcon" class="ph-bold ph-eye text-base"></i>
+            </button>
           </div>
-          <p class="text-[10px] text-slate-400 mt-1">Kredensial: <span class="font-mono font-bold text-slate-600">admin / admin123</span></p>
+        </div>
+
+        <div id="demoModeNotice" class="hidden p-3 rounded-2xl bg-amber-50 border border-amber-200 text-[11px] text-amber-800 space-y-2">
+          <p class="font-semibold">Mode Pratinjau Statis (GitHub Pages): server autentikasi PHP tidak aktif pada hosting statis.</p>
+          <button type="button" onclick="enterStaticDemoPreview()" class="w-full py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition-colors">
+            Buka Pratinjau Dashboard (Hanya Browser Lokal)
+          </button>
         </div>
 
         <div class="pt-2 space-y-2">
@@ -192,8 +202,8 @@ $isPhpLoggedIn = isAdminLoggedIn();
             ADM
           </div>
           <div class="text-[11px]">
-            <p class="font-bold text-white">Administrator</p>
-            <p class="text-[9px] text-emerald-400">Online • PHP & LocalStorage</p>
+            <p id="sidebarAdminUsername" class="font-bold text-white">Administrator</p>
+            <p id="sidebarAdminModeLabel" class="text-[9px] text-emerald-400">Sesi Terenkripsi Aktif</p>
           </div>
         </div>
         <button onclick="handleAdminLogout()" title="Keluar dari CMS" class="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-900 transition-colors">
@@ -204,6 +214,18 @@ $isPhpLoggedIn = isAdminLoggedIn();
 
     <!-- CONTENT WORKSPACE AREA -->
     <main class="flex-1 overflow-y-auto p-6 sm:p-10">
+      <div id="defaultPasswordBanner" class="hidden mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-amber-900 shadow-sm">
+        <div class="flex items-start gap-3">
+          <i class="ph-fill ph-warning-octagon text-xl text-amber-600 mt-0.5 flex-shrink-0"></i>
+          <div>
+            <p class="font-extrabold">Peringatan Keamanan: Kata Sandi Awal Masih Digunakan</p>
+            <p class="text-amber-800 mt-0.5">Sebelum portal ditayangkan pada domain resmi <strong>.go.id</strong>, segera ganti username dan kata sandi administrator.</p>
+          </div>
+        </div>
+        <button type="button" onclick="openSecurityPasswordSection()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold flex-shrink-0">
+          Ganti Kata Sandi Sekarang
+        </button>
+      </div>
       
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200 mb-8">
         <div>
@@ -275,7 +297,7 @@ $isPhpLoggedIn = isAdminLoggedIn();
                 <i class="ph-bold ph-bell-ringing text-rose-600"></i>
                 <span>Laporan Pelayanan Masuk Terbaru (Pengaduan, Magang/PKL & Narasumber)</span>
               </h3>
-              <p class="text-xs text-slate-500">Notifikasi dikirim ke Telegram bot admin & Email Admin (<strong>fachrysatriaputra27@gmail.com</strong>).</p>
+              <p class="text-xs text-slate-500">Notifikasi dikirim ke Telegram bot admin & Email Admin (<strong>dissda@jabarprov.go.id</strong>).</p>
             </div>
             <button onclick="switchTab('tab-pengaduan')" class="px-3.5 py-2 rounded-xl bg-jabar-navy hover:bg-jabar-blue text-white text-xs font-bold flex items-center gap-1.5 self-start sm:self-auto">
               <span>Kelola Semua Laporan</span>
@@ -427,7 +449,7 @@ $isPhpLoggedIn = isAdminLoggedIn();
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Lengkap & Gelar</label>
-                <input type="text" id="newPegawaiNama" required placeholder="Contoh: Ir. Budi Santoso, M.T." class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                <input type="text" id="newPegawaiNama" required placeholder="Nama lengkap beserta gelar resmi" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">NIP</label>
@@ -454,7 +476,7 @@ $isPhpLoggedIn = isAdminLoggedIn();
                   </div>
                   <div class="flex-shrink-0">
                     <label class="text-[10px] text-slate-500 font-bold mb-1 block">Preview</label>
-                    <img id="prevPegawaiFoto" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Preview" class="w-16 h-16 rounded-xl object-cover border border-slate-200">
+                    <img id="prevPegawaiFoto" src="assets/images/logo-psda.png" alt="Preview" class="w-16 h-16 rounded-xl object-cover border border-slate-200">
                   </div>
                 </div>
               </div>
@@ -514,7 +536,7 @@ $isPhpLoggedIn = isAdminLoggedIn();
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">URL Foto Dokumentasi</label>
-                <input type="url" id="beritaFoto" value="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                <input type="text" id="beritaFoto" value="uploads/images/img_20261123_083648_344182fb.jpg" placeholder="uploads/images/... atau URL gambar" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
               </div>
             </div>
 
@@ -568,7 +590,7 @@ $isPhpLoggedIn = isAdminLoggedIn();
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">ATAU URL Gambar Online</label>
-                <input type="url" id="berandaSlideURL" placeholder="https://images.unsplash.com/..." class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                <input type="url" id="berandaSlideURL" placeholder="uploads/images/... atau https://..." class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
               </div>
             </div>
 
@@ -623,7 +645,7 @@ $isPhpLoggedIn = isAdminLoggedIn();
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">ATAU URL Gambar Online</label>
-                <input type="url" id="profilSlideURL" placeholder="https://images.unsplash.com/..." class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                <input type="url" id="profilSlideURL" placeholder="uploads/images/... atau https://..." class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
               </div>
             </div>
 
@@ -720,6 +742,45 @@ $isPhpLoggedIn = isAdminLoggedIn();
             </div>
           </form>
         </div>
+
+        <div id="securityAccountCard" class="glass-panel rounded-3xl p-6 sm:p-8 border border-white space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-jabar-navy text-jabar-gold flex items-center justify-center text-xl">
+              <i class="ph-bold ph-shield-check"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-jabar-navy">Keamanan Akun Administrator (Ganti Username &amp; Kata Sandi)</h3>
+              <p class="text-xs text-slate-500">Kata sandi disimpan dalam bentuk hash Bcrypt di server (minimal 8 karakter).</p>
+            </div>
+          </div>
+          <form id="formChangeAdminPass" onsubmit="handleChangeAdminPassword(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Username Administrator</label>
+                <input type="text" id="secNewUsername" required minlength="3" maxlength="32" placeholder="admin" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi Saat Ini *</label>
+                <input type="password" id="secCurrentPassword" required autocomplete="current-password" placeholder="Masukkan kata sandi saat ini" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi Baru (Min. 8 Karakter) *</label>
+                <input type="password" id="secNewPassword" required minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter kombinasi kuat" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Konfirmasi Kata Sandi Baru *</label>
+                <input type="password" id="secConfirmPassword" required minlength="8" autocomplete="new-password" placeholder="Ulangi kata sandi baru" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex justify-end">
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all">
+                Perbarui Kredensial Admin
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
 
       <!-- TAB 6: DAFTAR ASPIRASI / PENGADUAN / MAGANG / NARASUMBER MASUK -->
@@ -790,7 +851,7 @@ $isPhpLoggedIn = isAdminLoggedIn();
             <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
               <i class="ph-fill ph-telegram-logo text-sky-600 text-2xl"></i>
               <div>
-                <p class="text-[10px] font-bold text-slate-400 uppercase">Bot Telegram ADMIN PSDA CILCIS (+6281514252430)</p>
+                <p class="text-[10px] font-bold text-slate-400 uppercase">Bot Telegram ADMIN PSDA CILCIS</p>
                 <p id="labelTelegramActive" class="font-black text-slate-800">Belum aktif - isi Bot Token</p>
               </div>
             </div>
@@ -798,14 +859,14 @@ $isPhpLoggedIn = isAdminLoggedIn();
               <i class="ph-fill ph-envelope-simple text-sky-600 text-2xl"></i>
               <div>
                 <p class="text-[10px] font-bold text-slate-400 uppercase">Email Admin Penerima Laporan</p>
-                <p id="labelAdminEmailActive" class="font-black text-slate-800">fachrysatriaputra27@gmail.com</p>
+                <p id="labelAdminEmailActive" class="font-black text-slate-800">dissda@jabarprov.go.id</p>
               </div>
             </div>
             <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
               <i class="ph-fill ph-paper-plane-tilt text-amber-600 text-2xl"></i>
               <div>
                 <p class="text-[10px] font-bold text-slate-400 uppercase">Email Pengirim Otomatis ke User</p>
-                <p id="labelSenderEmailActive" class="font-black text-slate-800">fachrysatriaputra27@gmail.com</p>
+                <p id="labelSenderEmailActive" class="font-black text-slate-800">dissda@jabarprov.go.id</p>
               </div>
             </div>
           </div>
@@ -814,7 +875,7 @@ $isPhpLoggedIn = isAdminLoggedIn();
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Email Admin & Pengirim Otomatis</label>
-                <input type="email" id="cfgAdminEmail" value="fachrysatriaputra27@gmail.com" required class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white">
+                <input type="email" id="cfgAdminEmail" value="dissda@jabarprov.go.id" required class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white">
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Gmail App Password (agar email terkirim via SMTP Gmail)</label>
@@ -833,7 +894,7 @@ $isPhpLoggedIn = isAdminLoggedIn();
                 <input type="password" id="cfgFonnteToken" placeholder="Token API Fonnte" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white">
               </div>
             </div>
-            <p class="text-[11px] text-slate-500 leading-relaxed">Langkah Telegram: buat bot bernama <strong>ADMIN PSDA CILCIS</strong> lewat @BotFather, tempel token di atas, lalu dari akun Telegram admin (+6281514252430) buka bot dan tekan <strong>Start</strong>. Klik <strong>Simpan & Tes Telegram</strong>.</p>
+            <p class="text-[11px] text-slate-500 leading-relaxed">Langkah Telegram: buat bot bernama <strong>ADMIN PSDA CILCIS</strong> lewat @BotFather, tempel token di atas, lalu dari akun Telegram admin buka bot dan tekan <strong>Start</strong>. Klik <strong>Simpan & Tes Telegram</strong>.</p>
             <div class="flex flex-wrap justify-end gap-2">
               <button type="button" onclick="handleTelegramTest()" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow">Simpan & Tes Telegram</button>
               <button type="submit" class="px-5 py-2 rounded-xl bg-jabar-navy text-white text-xs font-bold shadow">Simpan Konfigurasi</button>
@@ -877,7 +938,7 @@ $isPhpLoggedIn = isAdminLoggedIn();
 
   <div id="adminToastContainer" class="fixed bottom-6 right-6 z-50 space-y-2 pointer-events-none flex flex-col items-end"></div>
 
-  <script src="js/data.js?v=20261201-pro"></script>
-  <script src="js/cms.js?v=20261201-pro"></script>
+  <script src="js/data.js?v=20261202-sec"></script>
+  <script src="js/cms.js?v=20261202-sec"></script>
 </body>
 </html>

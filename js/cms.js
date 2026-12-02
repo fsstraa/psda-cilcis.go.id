@@ -128,6 +128,22 @@ function showLoginScreen(show) {
   }
 }
 
+function isStaticDemoEnvironment() {
+  const host = (window.location.hostname || '').toLowerCase();
+  return host.endsWith('github.io') || window.location.protocol === 'file:';
+}
+
+function applyAdminSessionMeta(authData) {
+  if (!authData) return;
+  if (authData.csrfToken) setAdminCsrfToken(authData.csrfToken);
+  const userLbl = document.getElementById('sidebarAdminUsername');
+  if (userLbl && authData.user) userLbl.textContent = authData.user;
+  const userInp = document.getElementById('secNewUsername');
+  if (userInp && authData.user) userInp.value = authData.user;
+  const banner = document.getElementById('defaultPasswordBanner');
+  if (banner) banner.classList.toggle('hidden', !authData.isDefaultPassword);
+}
+
 async function checkAuthSession() {
   try {
     const res = await fetch('api/auth.php', { cache: 'no-store' });
@@ -135,6 +151,7 @@ async function checkAuthSession() {
     if (res.ok && contentType.includes('application/json')) {
       const json = await res.json();
       if (json.data && json.data.isLoggedIn) {
+        applyAdminSessionMeta(json.data);
         showLoginScreen(false);
         renderAllCMSComponents();
         return;
@@ -144,10 +161,16 @@ async function checkAuthSession() {
     }
   } catch (_) {}
 
-  if (sessionStorage.getItem('PSDA_DEMO_AUTH') === 'true') {
-    showLoginScreen(false);
-    renderAllCMSComponents();
-    return;
+  if (isStaticDemoEnvironment()) {
+    const demoBox = document.getElementById('demoModeNotice');
+    if (demoBox) demoBox.classList.remove('hidden');
+    if (sessionStorage.getItem('PSDA_DEMO_AUTH') === 'true') {
+      const modeLbl = document.getElementById('sidebarAdminModeLabel');
+      if (modeLbl) modeLbl.textContent = 'Pratinjau Lokal (Demo)';
+      showLoginScreen(false);
+      renderAllCMSComponents();
+      return;
+    }
   }
   showLoginScreen(true);
 }
@@ -167,26 +190,104 @@ async function handleAdminLogin(e) {
     if (contentType.includes('application/json')) {
       const authResult = await res.json();
       if (res.ok && authResult.status === 'success') {
+        applyAdminSessionMeta(authResult.data || {});
+        document.getElementById('loginPassword').value = '';
         showLoginScreen(false);
         cmsData = await fetchPSDAData();
         renderAllCMSComponents();
         showAdminToast('Login berhasil! Selamat datang di Panel CMS PSDA.', 'success');
       } else {
-        showAdminToast(authResult.message || 'Username atau password salah!', 'error');
+        showAdminToast(authResult.message || 'Username atau kata sandi salah!', 'error');
       }
       return;
     }
   } catch (_) {}
 
-  // Fallback login untuk Mode Live Demo (GitHub Pages)
-  if (user === 'admin' && pass === 'admin123') {
-    sessionStorage.setItem('PSDA_DEMO_AUTH', 'true');
-    showLoginScreen(false);
-    cmsData = await fetchPSDAData();
-    renderAllCMSComponents();
-    showAdminToast('Login berhasil (Mode Live Demo GitHub Pages)!', 'success');
+  if (isStaticDemoEnvironment()) {
+    const demoBox = document.getElementById('demoModeNotice');
+    if (demoBox) demoBox.classList.remove('hidden');
+    showAdminToast('Hosting statis terdeteksi. Gunakan tombol Pratinjau Dashboard di bawah formulir.', 'info');
   } else {
-    showAdminToast('Username atau password salah!', 'error');
+    showAdminToast('Gagal menghubungi server autentikasi PHP.', 'error');
+  }
+}
+
+function enterStaticDemoPreview() {
+  if (!isStaticDemoEnvironment()) return;
+  sessionStorage.setItem('PSDA_DEMO_AUTH', 'true');
+  const modeLbl = document.getElementById('sidebarAdminModeLabel');
+  if (modeLbl) modeLbl.textContent = 'Pratinjau Lokal (Demo)';
+  showLoginScreen(false);
+  renderAllCMSComponents();
+  showAdminToast('Mode Pratinjau Statis aktif: perubahan hanya tersimpan di browser perangkat Anda.', 'info');
+}
+
+function toggleLoginPassVisibility() {
+  const inp = document.getElementById('loginPassword');
+  const icon = document.getElementById('loginPassEyeIcon');
+  if (!inp) return;
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  if (icon) icon.className = show ? 'ph-bold ph-eye-slash text-base' : 'ph-bold ph-eye text-base';
+}
+
+function openSecurityPasswordSection() {
+  switchTab('tab-kontak');
+  setTimeout(() => {
+    const card = document.getElementById('securityAccountCard');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const cur = document.getElementById('secCurrentPassword');
+    if (cur) cur.focus();
+  }, 100);
+}
+
+async function handleChangeAdminPassword(e) {
+  e.preventDefault();
+  const newUsername = (document.getElementById('secNewUsername')?.value || '').trim();
+  const currentPassword = document.getElementById('secCurrentPassword')?.value || '';
+  const newPassword = document.getElementById('secNewPassword')?.value || '';
+  const confirmPassword = document.getElementById('secConfirmPassword')?.value || '';
+
+  if (newPassword.length < 8) {
+    showAdminToast('Kata sandi baru minimal 8 karakter.', 'error');
+    return;
+  }
+  if (newPassword !== confirmPassword) {
+    showAdminToast('Konfirmasi kata sandi baru tidak cocok.', 'error');
+    return;
+  }
+
+  try {
+    const res = await fetch('api/auth.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': getAdminCsrfToken()
+      },
+      body: JSON.stringify({
+        action: 'change_password',
+        newUsername,
+        currentPassword,
+        newPassword
+      })
+    });
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      showAdminToast('Ganti kata sandi hanya tersedia pada server PHP aktif.', 'info');
+      return;
+    }
+    const json = await res.json();
+    if (res.ok && json.status === 'success') {
+      applyAdminSessionMeta(json.data || { isDefaultPassword: false, user: newUsername });
+      document.getElementById('secCurrentPassword').value = '';
+      document.getElementById('secNewPassword').value = '';
+      document.getElementById('secConfirmPassword').value = '';
+      showAdminToast(json.message || 'Kredensial administrator berhasil diperbarui.', 'success');
+    } else {
+      showAdminToast(json.message || 'Gagal memperbarui kata sandi.', 'error');
+    }
+  } catch (_) {
+    showAdminToast('Gagal menghubungi server.', 'error');
   }
 }
 
@@ -475,7 +576,7 @@ async function handleTambahPegawaiCMS(e) {
   const jabatan = document.getElementById('newPegawaiJabatan').value.trim();
   const bidang = document.getElementById('newPegawaiBidang').value.trim();
 
-  let foto = document.getElementById('newPegawaiFotoURL').value.trim() || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400';
+  let foto = document.getElementById('newPegawaiFotoURL').value.trim() || 'assets/images/logo-psda.png';
 
   if (pendingPegawaiFotoFile) {
     const up = await uploadImageToServer(pendingPegawaiFotoFile);
@@ -504,7 +605,7 @@ async function handleTambahPegawaiCMS(e) {
   e.target.reset();
   pendingPegawaiFotoFile = null;
   const prevImg = document.getElementById('prevPegawaiFoto');
-  if (prevImg) prevImg.src = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100';
+  if (prevImg) prevImg.src = 'assets/images/logo-psda.png';
 }
 
 async function handleHapusPegawaiCMS(id) {
@@ -652,7 +753,7 @@ function getBerandaAddFormHTML() {
       </div>
       <div>
         <label class="block text-[11px] font-bold text-slate-700 mb-1">ATAU URL Gambar Online</label>
-        <input type="url" id="berandaSlideURL" placeholder="https://images.unsplash.com/..." class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+        <input type="url" id="berandaSlideURL" placeholder="uploads/images/... atau https://..." class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
       </div>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1122,7 +1223,7 @@ function renderCMSPengaduan() {
     );
     const mailReplySubject = encodeURIComponent(`[Tindak Lanjut #${item.tiket}] ${item.labelTipe || badge.label} - UPTD PSDA CILCIS`);
     const mailReplyBody = encodeURIComponent(
-      `Yth. ${item.nama},\n\nMenindaklanjuti laporan/permohonan Anda dengan Nomor Tiket ${item.tiket} (${item.labelTipe || badge.label}), berikut informasi dari Admin Pelayanan UPTD PSDA WS Ciliwung-Cisadane:\n\nStatus: ${item.status || 'Menunggu Verifikasi'}\n\nSalam,\nAdmin Pelayanan UPTD PSDA CILCIS\nfachrysatriaputra27@gmail.com`
+      `Yth. ${item.nama},\n\nMenindaklanjuti laporan/permohonan Anda dengan Nomor Tiket ${item.tiket} (${item.labelTipe || badge.label}), berikut informasi dari Admin Pelayanan UPTD PSDA WS Ciliwung-Cisadane:\n\nStatus: ${item.status || 'Menunggu Verifikasi'}\n\nSalam,\nAdmin Pelayanan UPTD PSDA CILCIS\ndissda@jabarprov.go.id`
     );
 
     const card = document.createElement('div');
@@ -1177,7 +1278,7 @@ function renderCMSPengaduan() {
         <div class="flex flex-wrap items-center gap-2 text-slate-500">
           <span class="inline-flex items-center gap-1 bg-sky-50 text-sky-800 px-2.5 py-1 rounded-lg border border-sky-200 font-semibold">
             <i class="ph-fill ph-envelope-simple text-sky-600"></i>
-            <span>Email Admin & Auto-Reply: fachrysatriaputra27@gmail.com</span>
+            <span>Notifikasi Email & Bukti Tiket Otomatis Aktif</span>
           </span>
         </div>
 
@@ -1218,7 +1319,10 @@ async function updateStatusPengaduan(tiket, statusBaru) {
   try {
     const res = await fetch('api/pengaduan.php', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': getAdminCsrfToken()
+      },
       body: JSON.stringify({ action: 'update_status', tiket, status: statusBaru })
     });
     const json = await res.json();
@@ -1242,7 +1346,10 @@ async function hapusSatuPengaduan(tiket) {
   try {
     const res = await fetch('api/pengaduan.php', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': getAdminCsrfToken()
+      },
       body: JSON.stringify({ action: 'delete_one', tiket })
     });
     const json = await res.json();
@@ -1270,7 +1377,7 @@ async function loadNotifConfigCMS() {
     if (json.status === 'success' && json.data && json.data.config) {
       const cfg = json.data.config;
       const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
-      set('cfgAdminEmail', cfg.adminEmail || 'fachrysatriaputra27@gmail.com');
+      set('cfgAdminEmail', cfg.adminEmail || 'dissda@jabarprov.go.id');
       set('cfgSmtpPassword', cfg.smtpAppPassword);
       set('cfgFonnteToken', cfg.fonnteToken);
       set('cfgTelegramToken', cfg.telegramBotToken);
@@ -1279,8 +1386,8 @@ async function loadNotifConfigCMS() {
       const lblEmail = document.getElementById('labelAdminEmailActive');
       const lblSender = document.getElementById('labelSenderEmailActive');
       const lblTg = document.getElementById('labelTelegramActive');
-      if (lblEmail) lblEmail.textContent = cfg.adminEmail || 'fachrysatriaputra27@gmail.com';
-      if (lblSender) lblSender.textContent = cfg.senderEmail || 'fachrysatriaputra27@gmail.com';
+      if (lblEmail) lblEmail.textContent = cfg.adminEmail || 'dissda@jabarprov.go.id';
+      if (lblSender) lblSender.textContent = cfg.senderEmail || 'dissda@jabarprov.go.id';
       if (lblTg) {
         lblTg.textContent = cfg.telegramBotToken
           ? (cfg.telegramChatId ? 'Aktif - Terhubung' : 'Token terisi - menunggu /start admin')
@@ -1294,10 +1401,13 @@ async function postNotifConfig() {
   const val = (id) => document.getElementById(id)?.value.trim() || '';
   const res = await fetch('api/pengaduan.php', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRF-Token': getAdminCsrfToken()
+    },
     body: JSON.stringify({
       action: 'save_notif_config',
-      adminEmail: val('cfgAdminEmail') || 'fachrysatriaputra27@gmail.com',
+      adminEmail: val('cfgAdminEmail') || 'dissda@jabarprov.go.id',
       smtpAppPassword: val('cfgSmtpPassword'),
       fonnteToken: val('cfgFonnteToken'),
       telegramBotToken: val('cfgTelegramToken'),
@@ -1331,7 +1441,10 @@ async function handleTelegramTest() {
     }
     const res = await fetch('api/pengaduan.php', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': getAdminCsrfToken()
+      },
       body: JSON.stringify({ action: 'telegram_test' })
     });
     const json = await res.json();
@@ -1345,7 +1458,10 @@ async function handleTelegramTest() {
 async function hapusSemuaPengaduan() {
   if (!confirm('Kosongkan semua daftar laporan pelayanan & pengaduan masuk?')) return;
   try {
-    const res = await fetch('api/pengaduan.php', { method: 'DELETE' });
+    const res = await fetch('api/pengaduan.php', {
+      method: 'DELETE',
+      headers: { 'X-CSRF-Token': getAdminCsrfToken() }
+    });
     if (res.ok) {
       cmsPengaduanList = [];
       renderCMSPengaduan();

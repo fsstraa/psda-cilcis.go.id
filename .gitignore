@@ -6,3 +6,10 @@ uploads/*
 # File sistem OS / editor
 Thumbs.db
 .DS_Store
+
+# Konfigurasi rahasia, sesi login, & log notifikasi runtime
+data/notifikasi_config.json
+data/notifikasi_log.json
+data/admin_auth.json
+data/login_attempts.json
+data/sessions/

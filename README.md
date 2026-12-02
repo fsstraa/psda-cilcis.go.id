@@ -62,7 +62,8 @@ D:\PSDA-CILCIS.go.id\
 
 ---
 
-## 🔐 Kredensial Administrator CMS
-- **Akses**: Ikon gembok kecil di bagian bawah footer (`admin.php`)
-- **Username**: `admin`
-- **Password**: `admin123`
+## 🔐 Keamanan & Manajemen Akun Administrator CMS
+- **Akses**: Ikon gembok kecil di bagian bawah footer (`admin.php`).
+- Kredensial disimpan terenkripsi (Bcrypt) di `data/admin_auth.json` (tidak masuk Git), atau dapat diatur lewat variabel lingkungan `PSDA_ADMIN_USER` dan `PSDA_ADMIN_PASS_HASH`.
+- Setelah instalasi di server, **segera ganti username dan kata sandi awal** melalui menu **Kontak & Hero Banner → Keamanan Akun Administrator**. Kata sandi awal bawaan hanya untuk instalasi pertama dan tidak dipublikasikan di repositori ini.
+- Berkas rahasia runtime (`data/notifikasi_config.json`, `data/notifikasi_log.json`, `data/admin_auth.json`, `data/login_attempts.json`, `data/sessions/`) diabaikan Git. Jangan pernah menaruh token atau kata sandi di repositori.

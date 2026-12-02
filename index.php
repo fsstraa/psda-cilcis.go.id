@@ -69,7 +69,7 @@ $hero = $siteData['hero'] ?? [
 
   <!-- Custom CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/style.css?v=20261201-pro">
+  <link rel="stylesheet" href="css/style.css?v=20261202-sec">
 </head>
 
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
@@ -411,7 +411,7 @@ $hero = $siteData['hero'] ?? [
               <p class="text-slate-500 text-xs">Aparatur sipil negara dan pejabat teknis UPTD PSDA WS Ciliwung-Cisadane (Bergulir halus otomatis setiap 2 detik).</p>
             </div>
             
-            <div class="flex items-center gap-2">
+            <div id="pegawaiNavControls" class="flex items-center gap-2">
               <div class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 mr-2">
                 Total: <span id="totalPegawaiBadge" class="text-sky-600 font-black">6</span>
               </div>
@@ -1023,7 +1023,7 @@ $hero = $siteData['hero'] ?? [
   <!-- SCRIPTS LOGIKA DATA & APLIKASI -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="js/data.js?v=20261201-pro"></script>
-  <script src="js/app.js?v=20261201-pro"></script>
+  <script src="js/data.js?v=20261202-sec"></script>
+  <script src="js/app.js?v=20261202-sec"></script>
 </body>
 </html>

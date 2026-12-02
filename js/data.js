@@ -8,8 +8,25 @@
  * ==============================================================================
  */
 
-const PSDA_DEMO_STORAGE_KEY = 'PSDA_CILCIS_LIVE_DEMO_V1';
+const PSDA_DEMO_STORAGE_KEY = 'PSDA_CILCIS_LIVE_DEMO_V2';
+try { localStorage.removeItem('PSDA_CILCIS_LIVE_DEMO_V1'); } catch (_) {}
 const PSDA_DEMO_PENGADUAN_KEY = 'PSDA_CILCIS_LIVE_PENGADUAN_V1';
+
+function getAdminCsrfToken() {
+  const meta = document.querySelector('meta[name="csrf-token"]');
+  return meta ? meta.getAttribute('content') || '' : '';
+}
+
+function setAdminCsrfToken(token) {
+  if (!token) return;
+  let meta = document.querySelector('meta[name="csrf-token"]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.setAttribute('name', 'csrf-token');
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', token);
+}
 
 /**
  * Mengambil data utama portal dari server PHP (api/data.php)
@@ -115,7 +132,10 @@ async function savePSDAData(data) {
   try {
     const res = await fetch('api/data.php', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': getAdminCsrfToken()
+      },
       body: JSON.stringify(data)
     });
     const contentType = res.headers.get('content-type') || '';
@@ -150,6 +170,7 @@ async function uploadImageToServer(fileObj) {
     formData.append('image', fileObj);
     const res = await fetch('api/upload.php', {
       method: 'POST',
+      headers: { 'X-CSRF-Token': getAdminCsrfToken() },
       body: formData
     });
     const contentType = res.headers.get('content-type') || '';
