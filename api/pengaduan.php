@@ -227,7 +227,17 @@ if ($method === 'POST') {
         if ($fileSize <= 5 * 1024 * 1024) {
             $ext = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
             $allowed = ['jpg', 'jpeg', 'png', 'pdf', 'doc', 'docx'];
-            if (in_array($ext, $allowed, true)) {
+            $mimeOk = true;
+            if (in_array($ext, ['jpg', 'jpeg', 'png'], true)) {
+                $imgInfo = @getimagesize($fileTmp);
+                $mimeOk = $imgInfo && in_array($imgInfo['mime'] ?? '', ['image/jpeg', 'image/png'], true);
+            } elseif ($ext === 'pdf' && function_exists('finfo_open')) {
+                $finfo = @finfo_open(FILEINFO_MIME_TYPE);
+                $mime = $finfo ? @finfo_file($finfo, $fileTmp) : '';
+                if ($finfo) @finfo_close($finfo);
+                $mimeOk = ($mime === 'application/pdf');
+            }
+            if (in_array($ext, $allowed, true) && $mimeOk) {
                 $cleanName = time() . '_' . preg_replace('/[^a-zA-Z0-9_\.-]/', '_', basename($fileName));
                 $destPath = UPLOADS_PATH . DIRECTORY_SEPARATOR . $cleanName;
                 if (move_uploaded_file($fileTmp, $destPath)) {

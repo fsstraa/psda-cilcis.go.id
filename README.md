@@ -17,10 +17,13 @@ D:\PSDA-CILCIS.go.id\
 │   ├── tma_resmi.php       # Konektor & Agregator API Telemetri Resmi (BBWS Cilicis, DSDA, PetaBencana)
 │   ├── pengaduan.php       # Endpoint pengiriman tiket layanan publik & kotak masuk admin
 │   └── upload.php          # Endpoint unggah foto slider & pegawai khusus admin
-├── includes/               # Komponen Modular PHP
-│   ├── config.php          # Konfigurasi path, autentikasi admin, dan helper JSON
+├── includes/               # Komponen & Tampilan Modular PHP
+│   ├── config.php          # Konfigurasi path, keamanan sesi, CSRF, dan helper JSON
 │   ├── header.php          # Header & Navbar dengan 3 Logo Resmi Transparan
-│   └── footer.php          # Footer dengan Ikon Gembok Diskret Akses Admin CMS
+│   ├── footer.php          # Footer dengan Ikon Gembok Diskret Akses Admin CMS
+│   ├── notifier.php        # Pengiriman notifikasi Email/Telegram/WhatsApp
+│   ├── views/              # Potongan halaman publik (beranda, tma, profil, wilayah, layanan, berita, kontak, modals)
+│   └── admin_views/        # Potongan halaman Admin CMS (login, sidebar, tab_*)
 ├── data/                   # Penyimpanan Data Permanen Server (Dilindungi .htaccess)
 │   ├── .htaccess           # Proteksi akses unduh langsung ke file JSON
 │   ├── psda_data.json      # Database utama (TMA 4 Pos, Berita, Profil, Slider, Kontak)
@@ -29,11 +32,11 @@ D:\PSDA-CILCIS.go.id\
 │   ├── .htaccess           # Mencegah eksekusi script di folder upload
 │   └── images/             # Penyimpanan foto slider & pegawai yang diunggah admin
 ├── css/
-│   └── style.css           # Custom Styling, Animasi Gelombang Air, Slider & Chip Grafik
+│   └── style.css           # Custom Styling, Animasi Gelombang Air, Slider & Peta 3D
 ├── js/
-│   ├── data.js             # Modul Fetch API Server & Helper Status TMA
-│   ├── app.js              # Logika Portal Publik (Multi-View SPA, Grafik TMA Modern, Slider 2s)
-│   └── cms.js              # Logika Admin CMS (Update TMA, Slider Maks 5, Pegawai, Berita)
+│   ├── data.js             # Modul Fetch API Server, CSRF, escapeHtml & Helper Status TMA
+│   ├── public/             # Modul JS Portal Publik (core, beranda, tma, profil-wilayah, berita, layanan, peta-kantor)
+│   └── admin/              # Modul JS Admin CMS (auth, tma-kontak, konten, pengaduan)
 └── assets/
     └── images/             # Logo Resmi Instansi (PNG Transparan Tanpa Latar Belakang)
         ├── logo-jabar.png  # Logo Pemerintah Provinsi Jawa Barat (Transparan)

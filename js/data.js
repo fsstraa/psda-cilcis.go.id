@@ -12,6 +12,20 @@ const PSDA_DEMO_STORAGE_KEY = 'PSDA_CILCIS_LIVE_DEMO_V2';
 try { localStorage.removeItem('PSDA_CILCIS_LIVE_DEMO_V1'); } catch (_) {}
 const PSDA_DEMO_PENGADUAN_KEY = 'PSDA_CILCIS_LIVE_PENGADUAN_V1';
 
+/**
+ * Escape karakter HTML berbahaya untuk mencegah XSS saat merender teks ke innerHTML
+ * @param {*} str
+ * @returns {string}
+ */
+function escapeHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function getAdminCsrfToken() {
   const meta = document.querySelector('meta[name="csrf-token"]');
   return meta ? meta.getAttribute('content') || '' : '';
