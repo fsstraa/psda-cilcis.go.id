@@ -276,19 +276,22 @@ body {
   will-change: transform;
 }
 
-.pegawai-slide-card {
+.pegawai-slide-col {
   flex: 0 0 100%;
   padding: 0 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 @media (min-width: 640px) {
-  .pegawai-slide-card {
+  .pegawai-slide-col {
     flex: 0 0 50%;
   }
 }
 
 @media (min-width: 1024px) {
-  .pegawai-slide-card {
+  .pegawai-slide-col {
     flex: 0 0 33.333333%;
   }
 }

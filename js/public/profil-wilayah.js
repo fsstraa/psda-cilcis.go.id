@@ -121,67 +121,69 @@ function renderProfilOrganisasi() {
   }
 }
 
+let activePegawaiSlideItems = [];
+
+function getOfficialStructuralUnits() {
+  return [
+    { bidang: 'Pimpinan', nama: 'Pejabat Definitif (Belum Diisi)', jabatan: 'Kepala UPTD PSDA WS Ciliwung - Cisadane', foto: 'assets/images/logo-psda.png', nip: '' },
+    { bidang: 'Tata Usaha', nama: 'Pejabat Definitif (Belum Diisi)', jabatan: 'Kepala Subbagian Tata Usaha', foto: 'assets/images/logo-psda.png', nip: '' },
+    { bidang: 'Satpel SP-01', nama: 'Koordinator Satpel', jabatan: 'Satpel Cimanceuri - Cisadane', foto: 'assets/images/logo-psda.png', nip: '' },
+    { bidang: 'Satpel SP-02', nama: 'Koordinator Satpel', jabatan: 'Satpel Kaliangke - Pasanggrahan', foto: 'assets/images/logo-psda.png', nip: '' },
+    { bidang: 'Satpel SP-03', nama: 'Koordinator Satpel', jabatan: 'Satpel Ciliwung (Hulu - Hilir)', foto: 'assets/images/logo-psda.png', nip: '' },
+    { bidang: 'Satpel SP-04', nama: 'Koordinator Satpel', jabatan: 'Satpel Cikarang - Bekasi', foto: 'assets/images/logo-psda.png', nip: '' },
+    { bidang: 'Fungsional', nama: 'Tim Teknis Hidrologi', jabatan: 'Analis Hidrologi & Telemetri AWLR', foto: 'assets/images/logo-psda.png', nip: '' },
+    { bidang: 'Fungsional', nama: 'Tim Operasi & Pemeliharaan', jabatan: 'Pengawas Prasarana Sungai & Irigasi', foto: 'assets/images/logo-psda.png', nip: '' }
+  ];
+}
+
+function createPegawaiCardHTML(peg) {
+  const foto = peg.foto || 'assets/images/logo-psda.png';
+  return `
+    <div class="glass-panel rounded-3xl p-4 sm:p-5 border border-slate-200/80 hover:shadow-xl transition-all flex items-center gap-4 group bg-white h-full">
+      <img src="${escapeHtml(foto)}" alt="${escapeHtml(peg.nama)}" class="w-16 h-16 rounded-2xl object-cover ring-2 ring-slate-100 group-hover:ring-sky-500 transition-all flex-shrink-0 bg-slate-50" onerror="handleImgError(this)">
+      <div class="overflow-hidden min-w-0">
+        <span class="text-[9px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md uppercase tracking-wider">${escapeHtml(peg.bidang || 'Aparatur')}</span>
+        <h4 class="text-xs font-black text-slate-800 truncate mt-1">${escapeHtml(peg.nama)}</h4>
+        <p class="text-[11px] font-bold text-sky-600 truncate">${escapeHtml(peg.jabatan)}</p>
+        ${peg.nip ? `<p class="text-[10px] text-slate-400 font-mono mt-0.5">NIP: ${escapeHtml(peg.nip)}</p>` : ''}
+      </div>
+    </div>
+  `;
+}
+
 function initPegawaiSlider() {
   const track = document.getElementById('pegawaiSliderTrack');
   const viewport = document.getElementById('pegawaiSliderViewport');
-  if (!track || !currentPSDAData.profil || !currentPSDAData.profil.pegawai) return;
+  if (!track || !currentPSDAData.profil) return;
 
-  const pegawaiList = currentPSDAData.profil.pegawai;
+  const pegawaiList = Array.isArray(currentPSDAData.profil.pegawai) ? currentPSDAData.profil.pegawai : [];
   const navControls = document.getElementById('pegawaiNavControls');
   const totalBadgeEl = document.getElementById('totalPegawaiBadge');
 
-  if (pegawaiList.length === 0) {
-    // Belum ada data pejabat definitif: tampilkan struktur jabatan resmi tanpa nama fiktif
-    if (pegawaiSlideTimer) clearInterval(pegawaiSlideTimer);
-    if (navControls) navControls.classList.add('hidden');
-    track.style.transform = 'none';
-    track.className = 'pegawai-slider-track grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4';
-    const units = [
-      ['ph-user-circle', 'Kepala UPTD PSDA WS Ciliwung - Cisadane', 'Pimpinan unit pelaksana teknis'],
-      ['ph-folder-open', 'Subbagian Tata Usaha', 'Administrasi, kepegawaian, dan keuangan'],
-      ['ph-flask', 'Kelompok Jabatan Fungsional', 'Hidrologi, operasi, dan pemeliharaan'],
-      ['ph-map-pin', 'Satpel Cimanceuri - Cisadane', 'Satuan Pelayanan wilayah barat'],
-      ['ph-map-pin', 'Satpel Kaliangke - Pasanggrahan', 'Satuan Pelayanan wilayah tengah'],
-      ['ph-map-pin', 'Satpel Ciliwung dan Cikarang - Bekasi', 'Satuan Pelayanan wilayah timur']
-    ];
-    track.innerHTML = units.map(([icon, nama, ket]) => `
-      <div class="glass-panel rounded-3xl p-5 border border-slate-200/80 bg-white flex items-center gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-jabar-navy text-jabar-gold flex items-center justify-center text-2xl flex-shrink-0"><i class="ph-bold ${icon}"></i></div>
-        <div class="min-w-0">
-          <h4 class="text-xs font-black text-jabar-navy">${nama}</h4>
-          <p class="text-[11px] text-slate-500 mt-0.5">${ket}</p>
-        </div>
-      </div>`).join('') +
-      '<p class="col-span-full text-[11px] text-slate-400 text-center pt-2">Data pejabat definitif diperbarui melalui administrasi kepegawaian resmi.</p>';
-    if (totalBadgeEl) totalBadgeEl.textContent = 'Struktur UPTD';
-    return;
-  }
+  const isOfficialList = pegawaiList.length > 0;
+  activePegawaiSlideItems = isOfficialList ? pegawaiList : getOfficialStructuralUnits();
 
+  if (totalBadgeEl) {
+    totalBadgeEl.textContent = isOfficialList ? pegawaiList.length : 'Struktur UPTD';
+  }
   if (navControls) navControls.classList.remove('hidden');
+
   track.className = 'pegawai-slider-track flex transition-transform duration-700 ease-in-out';
   track.innerHTML = '';
 
-  pegawaiList.forEach((peg) => {
-    const cardWrapper = document.createElement('div');
-    cardWrapper.className = 'pegawai-slide-card';
-    cardWrapper.innerHTML = `
-      <div class="glass-panel rounded-3xl p-5 border border-slate-200/80 hover:shadow-xl transition-all flex items-center gap-4 group bg-white h-full">
-        <img src="${escapeHtml(peg.foto)}" alt="${escapeHtml(peg.nama)}" class="w-16 h-16 rounded-2xl object-cover ring-2 ring-slate-100 group-hover:ring-sky-500 transition-all flex-shrink-0" onerror="handleImgError(this)">
-        <div class="overflow-hidden">
-          <span class="text-[9px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md uppercase tracking-wider">${escapeHtml(peg.bidang || 'Aparatur')}</span>
-          <h4 class="text-xs font-black text-slate-800 truncate mt-1">${escapeHtml(peg.nama)}</h4>
-          <p class="text-[11px] font-bold text-sky-600 truncate">${escapeHtml(peg.jabatan)}</p>
-          <p class="text-[10px] text-slate-400 font-mono mt-0.5">NIP: ${escapeHtml(peg.nip)}</p>
-        </div>
-      </div>
-    `;
-    track.appendChild(cardWrapper);
-  });
+  // Susun menjadi 2 baris per kolom agar bergulir horizontal 2 baris
+  for (let i = 0; i < activePegawaiSlideItems.length; i += 2) {
+    const colWrapper = document.createElement('div');
+    colWrapper.className = 'pegawai-slide-col';
+    colWrapper.innerHTML = createPegawaiCardHTML(activePegawaiSlideItems[i])
+      + (activePegawaiSlideItems[i + 1] ? createPegawaiCardHTML(activePegawaiSlideItems[i + 1]) : '');
+    track.appendChild(colWrapper);
+  }
 
   currentPegawaiSlideIndex = 0;
   updatePegawaiTrackPosition();
 
-  // Rotasi bergulir halus otomatis setiap 2 DETIK (2000ms)
+  // Rotasi bergulir halus otomatis
   startPegawaiAutoSlide();
 
   // Pause on hover
@@ -199,18 +201,18 @@ function startPegawaiAutoSlide() {
   if (pegawaiSlideTimer) clearInterval(pegawaiSlideTimer);
   pegawaiSlideTimer = setInterval(() => {
     nextPegawaiSlide();
-  }, 2000);
+  }, 2500);
 }
 
 function getMaxPegawaiSlideIndex() {
-  const pegawaiList = currentPSDAData.profil ? currentPSDAData.profil.pegawai || [] : [];
+  const totalCols = Math.ceil(activePegawaiSlideItems.length / 2);
   let visibleCount = 1;
   if (window.innerWidth >= 1024) {
     visibleCount = 3;
   } else if (window.innerWidth >= 640) {
     visibleCount = 2;
   }
-  return Math.max(0, pegawaiList.length - visibleCount);
+  return Math.max(0, totalCols - visibleCount);
 }
 
 function nextPegawaiSlide() {

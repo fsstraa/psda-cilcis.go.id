@@ -84,7 +84,7 @@
             <div>
               <span class="text-xs font-bold text-sky-600 uppercase tracking-widest">Sumber Daya Manusia</span>
               <h3 class="text-xl sm:text-2xl font-black text-jabar-navy mt-1">Aparatur Pegawai & Pejabat Struktural</h3>
-              <p class="text-slate-500 text-xs">Aparatur sipil negara dan pejabat teknis UPTD PSDA WS Ciliwung-Cisadane (Bergulir halus otomatis setiap 2 detik).</p>
+              <p class="text-slate-500 text-xs">Aparatur sipil negara dan pejabat struktural UPTD PSDA WS Ciliwung-Cisadane (Tampilan 2 baris bergulir otomatis).</p>
             </div>
             
             <div id="pegawaiNavControls" class="flex items-center gap-2">

@@ -69,7 +69,7 @@ $hero = $siteData['hero'] ?? [
 
   <!-- Custom CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/style.css?v=20261207-clean">
+  <link rel="stylesheet" href="css/style.css?v=20261209-peg2row">
 </head>
 
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
@@ -108,7 +108,7 @@ $hero = $siteData['hero'] ?? [
   <script src="js/public/core.js?v=20261207-clean"></script>
   <script src="js/public/beranda.js?v=20261207-clean"></script>
   <script src="js/public/tma.js?v=20261207-clean"></script>
-  <script src="js/public/profil-wilayah.js?v=20261207-clean"></script>
+  <script src="js/public/profil-wilayah.js?v=20261209-peg2row"></script>
   <script src="js/public/berita.js?v=20261207-clean"></script>
   <script src="js/public/layanan.js?v=20261207-clean"></script>
   <script src="js/public/peta-kantor.js?v=20261207-clean"></script>
