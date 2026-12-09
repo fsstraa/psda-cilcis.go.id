@@ -61,26 +61,14 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 border border-slate-200/80 space-y-4 shadow-sm">
-            <h3 class="text-base font-black text-jabar-navy flex items-center gap-2"><i class="ph-bold ph-magnifying-glass text-sky-600 text-xl"></i><span>Lacak Status Tiket Layanan</span></h3>
-            <p class="text-xs text-slate-500">Masukkan nomor tiket pada bukti pengiriman untuk melihat status permohonan Anda.</p>
-            <form onsubmit="handleCekStatusTiket(event)" class="flex flex-col sm:flex-row gap-2">
-              <input type="text" id="cekTiketInput" required placeholder="Contoh: ADU-1A2B3C" class="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none uppercase">
-              <button type="submit" class="px-5 py-2.5 rounded-xl bg-jabar-navy hover:bg-jabar-blue text-white text-xs font-bold">Cek Status</button>
-            </form>
-            <div id="cekTiketResult" aria-live="polite"></div>
-          </div>
-
-          <div class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 border border-slate-200/80 space-y-4 shadow-sm">
-            <h3 class="text-base font-black text-jabar-navy flex items-center gap-2"><i class="ph-bold ph-scroll text-jabar-gold text-xl"></i><span>Maklumat &amp; Standar Pelayanan Publik</span></h3>
-            <dl class="grid grid-cols-2 gap-3 text-xs">
-              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><dt class="text-slate-500 font-semibold">Biaya / Tarif</dt><dd class="font-black text-jabar-navy mt-0.5">Gratis (Rp 0)</dd></div>
-              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><dt class="text-slate-500 font-semibold">Waktu Pelayanan</dt><dd class="font-black text-jabar-navy mt-0.5">Senin - Jumat, 07:30 - 16:00 WIB</dd></div>
-              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><dt class="text-slate-500 font-semibold">Estimasi Respons</dt><dd class="font-black text-jabar-navy mt-0.5">1 - 3 hari kerja</dd></div>
-              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><dt class="text-slate-500 font-semibold">Bukti Layanan</dt><dd class="font-black text-jabar-navy mt-0.5">Tiket &amp; PDF resmi</dd></div>
-            </dl>
-          </div>
+        <div class="max-w-2xl mx-auto glass-panel rounded-3xl p-6 sm:p-8 border border-slate-200/80 space-y-4 shadow-sm">
+          <h3 class="text-base font-black text-jabar-navy flex items-center gap-2"><i class="ph-bold ph-magnifying-glass text-sky-600 text-xl"></i><span>Lacak Status Tiket Layanan</span></h3>
+          <p class="text-xs text-slate-500">Masukkan nomor tiket pada bukti pengiriman untuk melihat status permohonan Anda.</p>
+          <form onsubmit="handleCekStatusTiket(event)" class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="cekTiketInput" required placeholder="Contoh: ADU-1A2B3C" class="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none uppercase">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-jabar-navy hover:bg-jabar-blue text-white text-xs font-bold">Cek Status</button>
+          </form>
+          <div id="cekTiketResult" aria-live="polite"></div>
         </div>
 
       </div>
