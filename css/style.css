@@ -265,19 +265,31 @@ body {
  * PEGAWAI CAROUSEL (BERGULIR HALUS SETIAP 2 DETIK)
  * -------------------------------------------------------------------------- */
 .pegawai-slider-viewport {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   position: relative;
   width: 100%;
+  cursor: grab;
+  user-select: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.pegawai-slider-viewport::-webkit-scrollbar {
+  display: none;
+}
+.pegawai-slider-viewport.is-dragging {
+  cursor: grabbing;
 }
 
 .pegawai-slider-track {
   display: flex;
-  transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
-  will-change: transform;
+  width: max-content;
 }
 
 .pegawai-slide-col {
-  flex: 0 0 100%;
+  width: 85vw;
+  max-width: 340px;
+  flex-shrink: 0;
   padding: 0 0.5rem;
   display: flex;
   flex-direction: column;
@@ -286,14 +298,19 @@ body {
 
 @media (min-width: 640px) {
   .pegawai-slide-col {
-    flex: 0 0 50%;
+    width: 340px;
+    max-width: none;
   }
 }
 
 @media (min-width: 1024px) {
   .pegawai-slide-col {
-    flex: 0 0 33.333333%;
+    width: 390px;
   }
+}
+
+.pegawai-card-box {
+  height: 108px;
 }
 
 /* --------------------------------------------------------------------------

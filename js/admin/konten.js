@@ -49,6 +49,10 @@ function renderCMSPegawaiTable() {
   if (!tbody || !cmsData.profil || !cmsData.profil.pegawai) return;
 
   tbody.innerHTML = '';
+  if (cmsData.profil.pegawai.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-xs text-slate-400">Belum ada data pegawai definitif. Tambahkan melalui formulir di atas agar tampil di halaman Profil.</td></tr>`;
+    return;
+  }
   cmsData.profil.pegawai.forEach((peg) => {
     const tr = document.createElement('tr');
     tr.className = 'hover:bg-slate-50 transition-colors';

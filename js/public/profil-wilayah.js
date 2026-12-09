@@ -89,7 +89,6 @@ function renderProfilOrganisasi() {
   const profilDeskripsi = document.getElementById('profilDeskripsi');
   const profilTugasPokok = document.getElementById('profilTugasPokok');
   const profilMisiList = document.getElementById('profilMisiList');
-  const totalBadge = document.getElementById('totalPegawaiBadge');
 
   if (profilVisi) profilVisi.textContent = `"${p.visi}"`;
   if (profilDeskripsi) profilDeskripsi.textContent = p.deskripsi;
@@ -105,10 +104,6 @@ function renderProfilOrganisasi() {
     });
   }
 
-  if (totalBadge && p.pegawai) {
-    totalBadge.textContent = p.pegawai.length;
-  }
-
   const fungsiList = document.getElementById('profilFungsiList');
   if (fungsiList) {
     fungsiList.innerHTML = '';
@@ -122,11 +117,17 @@ function renderProfilOrganisasi() {
 }
 
 let activePegawaiSlideItems = [];
+let pegawaiMarqueeRaf = null;
+let pegawaiMarqueePaused = false;
+let pegawaiMarqueeDragging = false;
+let pegawaiDragStartX = 0;
+let pegawaiDragStartScroll = 0;
+let pegawaiPauseTimer = null;
 
 function getOfficialStructuralUnits() {
   return [
-    { bidang: 'Pimpinan', nama: 'Pejabat Definitif (Belum Diisi)', jabatan: 'Kepala UPTD PSDA WS Ciliwung - Cisadane', foto: 'assets/images/logo-psda.png', nip: '' },
-    { bidang: 'Tata Usaha', nama: 'Pejabat Definitif (Belum Diisi)', jabatan: 'Kepala Subbagian Tata Usaha', foto: 'assets/images/logo-psda.png', nip: '' },
+    { bidang: 'Pimpinan', nama: 'Kepala UPTD PSDA Ciliwung Cisadane', jabatan: 'Kepala UPTD PSDA WS Ciliwung - Cisadane', foto: 'assets/images/logo-psda.png', nip: '' },
+    { bidang: 'Tata Usaha', nama: 'Kepala Subbagian Tata Usaha', jabatan: 'Subbagian Tata Usaha', foto: 'assets/images/logo-psda.png', nip: '' },
     { bidang: 'Satpel SP-01', nama: 'Koordinator Satpel', jabatan: 'Satpel Cimanceuri - Cisadane', foto: 'assets/images/logo-psda.png', nip: '' },
     { bidang: 'Satpel SP-02', nama: 'Koordinator Satpel', jabatan: 'Satpel Kaliangke - Pasanggrahan', foto: 'assets/images/logo-psda.png', nip: '' },
     { bidang: 'Satpel SP-03', nama: 'Koordinator Satpel', jabatan: 'Satpel Ciliwung (Hulu - Hilir)', foto: 'assets/images/logo-psda.png', nip: '' },
@@ -139,120 +140,153 @@ function getOfficialStructuralUnits() {
 function createPegawaiCardHTML(peg) {
   const foto = peg.foto || 'assets/images/logo-psda.png';
   return `
-    <div class="glass-panel rounded-3xl p-4 sm:p-5 border border-slate-200/80 hover:shadow-xl transition-all flex items-center gap-4 group bg-white h-full">
-      <img src="${escapeHtml(foto)}" alt="${escapeHtml(peg.nama)}" class="w-16 h-16 rounded-2xl object-cover ring-2 ring-slate-100 group-hover:ring-sky-500 transition-all flex-shrink-0 bg-slate-50" onerror="handleImgError(this)">
+    <div class="pegawai-card-box glass-panel rounded-3xl p-4 border border-slate-200/80 hover:shadow-xl transition-shadow flex items-center gap-3.5 group bg-white">
+      <img src="${escapeHtml(foto)}" alt="${escapeHtml(peg.nama)}" draggable="false" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover ring-2 ring-slate-100 group-hover:ring-sky-500 transition-all flex-shrink-0 bg-slate-50" onerror="handleImgError(this)">
       <div class="overflow-hidden min-w-0">
         <span class="text-[9px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md uppercase tracking-wider">${escapeHtml(peg.bidang || 'Aparatur')}</span>
         <h4 class="text-xs font-black text-slate-800 truncate mt-1">${escapeHtml(peg.nama)}</h4>
         <p class="text-[11px] font-bold text-sky-600 truncate">${escapeHtml(peg.jabatan)}</p>
-        ${peg.nip ? `<p class="text-[10px] text-slate-400 font-mono mt-0.5">NIP: ${escapeHtml(peg.nip)}</p>` : ''}
+        ${peg.nip ? `<p class="text-[10px] text-slate-400 font-mono truncate mt-0.5">NIP: ${escapeHtml(peg.nip)}</p>` : ''}
       </div>
     </div>
   `;
 }
 
+function buildPegawaiColumnsHTML(items) {
+  let html = '';
+  for (let i = 0; i < items.length; i += 2) {
+    html += `<div class="pegawai-slide-col">${createPegawaiCardHTML(items[i])}${items[i + 1] ? createPegawaiCardHTML(items[i + 1]) : ''}</div>`;
+  }
+  return html;
+}
+
 function initPegawaiSlider() {
   const track = document.getElementById('pegawaiSliderTrack');
   const viewport = document.getElementById('pegawaiSliderViewport');
-  if (!track || !currentPSDAData.profil) return;
+  if (!track || !viewport || !currentPSDAData.profil) return;
 
   const pegawaiList = Array.isArray(currentPSDAData.profil.pegawai) ? currentPSDAData.profil.pegawai : [];
-  const navControls = document.getElementById('pegawaiNavControls');
-  const totalBadgeEl = document.getElementById('totalPegawaiBadge');
+  activePegawaiSlideItems = pegawaiList.length > 0 ? pegawaiList : getOfficialStructuralUnits();
 
-  const isOfficialList = pegawaiList.length > 0;
-  activePegawaiSlideItems = isOfficialList ? pegawaiList : getOfficialStructuralUnits();
+  // Gandakan kolom 1x untuk loop bergulir halus tanpa putus
+  const colsHTML = buildPegawaiColumnsHTML(activePegawaiSlideItems);
+  track.className = 'pegawai-slider-track';
+  track.style.transform = '';
+  track.innerHTML = colsHTML + colsHTML;
+  viewport.scrollLeft = 0;
 
-  if (totalBadgeEl) {
-    totalBadgeEl.textContent = isOfficialList ? pegawaiList.length : 'Struktur UPTD';
+  if (!viewport.dataset.marqueeBound) {
+    viewport.dataset.marqueeBound = '1';
+
+    // Tahan (hover / sentuh / tekan) untuk berhenti, lepas untuk jalan lagi
+    viewport.addEventListener('mouseenter', () => { pegawaiMarqueePaused = true; });
+    viewport.addEventListener('mouseleave', () => {
+      pegawaiMarqueePaused = false;
+      pegawaiMarqueeDragging = false;
+      viewport.classList.remove('is-dragging');
+    });
+
+    viewport.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') {
+        pegawaiMarqueePaused = true;
+        return;
+      }
+      pegawaiMarqueePaused = true;
+      pegawaiMarqueeDragging = true;
+      pegawaiDragStartX = e.clientX;
+      pegawaiDragStartScroll = viewport.scrollLeft;
+      viewport.classList.add('is-dragging');
+      if (viewport.setPointerCapture) {
+        try { viewport.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+    });
+
+    viewport.addEventListener('pointermove', (e) => {
+      if (!pegawaiMarqueeDragging) return;
+      const half = track.scrollWidth / 2;
+      let next = pegawaiDragStartScroll - (e.clientX - pegawaiDragStartX);
+      if (half > 0) {
+        if (next < 0) next += half;
+        if (next >= half) next -= half;
+      }
+      viewport.scrollLeft = next;
+    });
+
+    const releasePointer = () => {
+      pegawaiMarqueeDragging = false;
+      pegawaiMarqueePaused = false;
+      viewport.classList.remove('is-dragging');
+    };
+    viewport.addEventListener('pointerup', releasePointer);
+    viewport.addEventListener('pointercancel', releasePointer);
+    viewport.addEventListener('touchstart', () => { pegawaiMarqueePaused = true; }, { passive: true });
+    viewport.addEventListener('touchend', () => { pegawaiMarqueePaused = false; }, { passive: true });
+    viewport.addEventListener('touchcancel', () => { pegawaiMarqueePaused = false; }, { passive: true });
   }
-  if (navControls) navControls.classList.remove('hidden');
 
-  track.className = 'pegawai-slider-track flex transition-transform duration-700 ease-in-out';
-  track.innerHTML = '';
-
-  // Susun menjadi 2 baris per kolom agar bergulir horizontal 2 baris
-  for (let i = 0; i < activePegawaiSlideItems.length; i += 2) {
-    const colWrapper = document.createElement('div');
-    colWrapper.className = 'pegawai-slide-col';
-    colWrapper.innerHTML = createPegawaiCardHTML(activePegawaiSlideItems[i])
-      + (activePegawaiSlideItems[i + 1] ? createPegawaiCardHTML(activePegawaiSlideItems[i + 1]) : '');
-    track.appendChild(colWrapper);
-  }
-
-  currentPegawaiSlideIndex = 0;
-  updatePegawaiTrackPosition();
-
-  // Rotasi bergulir halus otomatis
   startPegawaiAutoSlide();
-
-  // Pause on hover
-  if (viewport) {
-    viewport.onmouseenter = () => {
-      if (pegawaiSlideTimer) clearInterval(pegawaiSlideTimer);
-    };
-    viewport.onmouseleave = () => {
-      startPegawaiAutoSlide();
-    };
-  }
 }
 
 function startPegawaiAutoSlide() {
-  if (pegawaiSlideTimer) clearInterval(pegawaiSlideTimer);
-  pegawaiSlideTimer = setInterval(() => {
-    nextPegawaiSlide();
-  }, 2500);
+  if (pegawaiMarqueeRaf) cancelAnimationFrame(pegawaiMarqueeRaf);
+  const step = () => {
+    const viewport = document.getElementById('pegawaiSliderViewport');
+    const track = document.getElementById('pegawaiSliderTrack');
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (viewport && track && !pegawaiMarqueePaused && !pegawaiMarqueeDragging && !reduced) {
+      const half = track.scrollWidth / 2;
+      if (half > 0) {
+        viewport.scrollLeft += 0.65;
+        if (viewport.scrollLeft >= half) {
+          viewport.scrollLeft -= half;
+        }
+      }
+    }
+    pegawaiMarqueeRaf = requestAnimationFrame(step);
+  };
+  pegawaiMarqueeRaf = requestAnimationFrame(step);
 }
 
-function getMaxPegawaiSlideIndex() {
-  const totalCols = Math.ceil(activePegawaiSlideItems.length / 2);
-  let visibleCount = 1;
-  if (window.innerWidth >= 1024) {
-    visibleCount = 3;
-  } else if (window.innerWidth >= 640) {
-    visibleCount = 2;
-  }
-  return Math.max(0, totalCols - visibleCount);
+function pausePegawaiTemporarily(ms = 1400) {
+  pegawaiMarqueePaused = true;
+  if (pegawaiPauseTimer) clearTimeout(pegawaiPauseTimer);
+  pegawaiPauseTimer = setTimeout(() => { pegawaiMarqueePaused = false; }, ms);
+}
+
+function resetPegawaiSlide() {
+  const viewport = document.getElementById('pegawaiSliderViewport');
+  if (!viewport) return;
+  pausePegawaiTemporarily(1800);
+  viewport.scrollTo({ left: 0, behavior: 'smooth' });
 }
 
 function nextPegawaiSlide() {
-  const maxIndex = getMaxPegawaiSlideIndex();
-  if (currentPegawaiSlideIndex >= maxIndex) {
-    currentPegawaiSlideIndex = 0;
-  } else {
-    currentPegawaiSlideIndex++;
+  const viewport = document.getElementById('pegawaiSliderViewport');
+  const track = document.getElementById('pegawaiSliderTrack');
+  if (!viewport || !track) return;
+  pausePegawaiTemporarily(1200);
+  const col = track.querySelector('.pegawai-slide-col');
+  const stepW = col ? col.offsetWidth : 340;
+  const half = track.scrollWidth / 2;
+  if (half > 0 && viewport.scrollLeft + stepW >= half) {
+    viewport.scrollLeft -= half;
   }
-  updatePegawaiTrackPosition();
+  viewport.scrollBy({ left: stepW, behavior: 'smooth' });
 }
 
 function prevPegawaiSlide() {
-  const maxIndex = getMaxPegawaiSlideIndex();
-  if (currentPegawaiSlideIndex <= 0) {
-    currentPegawaiSlideIndex = maxIndex;
-  } else {
-    currentPegawaiSlideIndex--;
-  }
-  updatePegawaiTrackPosition();
-}
-
-function updatePegawaiTrackPosition() {
+  const viewport = document.getElementById('pegawaiSliderViewport');
   const track = document.getElementById('pegawaiSliderTrack');
-  if (!track) return;
-
-  let slideWidthPercent = 100;
-  if (window.innerWidth >= 1024) {
-    slideWidthPercent = 33.333333;
-  } else if (window.innerWidth >= 640) {
-    slideWidthPercent = 50;
+  if (!viewport || !track) return;
+  pausePegawaiTemporarily(1200);
+  const col = track.querySelector('.pegawai-slide-col');
+  const stepW = col ? col.offsetWidth : 340;
+  const half = track.scrollWidth / 2;
+  if (half > 0 && viewport.scrollLeft - stepW < 0) {
+    viewport.scrollLeft += half;
   }
-
-  const offset = currentPegawaiSlideIndex * slideWidthPercent;
-  track.style.transform = `translateX(-${offset}%)`;
+  viewport.scrollBy({ left: -stepW, behavior: 'smooth' });
 }
-
-window.addEventListener('resize', () => {
-  updatePegawaiTrackPosition();
-});
 
 /**
  * ------------------------------------------------------------------------------

@@ -84,17 +84,18 @@
             <div>
               <span class="text-xs font-bold text-sky-600 uppercase tracking-widest">Sumber Daya Manusia</span>
               <h3 class="text-xl sm:text-2xl font-black text-jabar-navy mt-1">Aparatur Pegawai & Pejabat Struktural</h3>
-              <p class="text-slate-500 text-xs">Aparatur sipil negara dan pejabat struktural UPTD PSDA WS Ciliwung-Cisadane (Tampilan 2 baris bergulir otomatis).</p>
+              <p class="text-slate-500 text-xs">Tampilan 2 baris bergulir halus secara real-time. Tahan untuk berhenti atau geser untuk melihat jajaran pegawai.</p>
             </div>
             
             <div id="pegawaiNavControls" class="flex items-center gap-2">
-              <div class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 mr-2">
-                Total: <span id="totalPegawaiBadge" class="text-sky-600 font-black">6</span>
-              </div>
-              <button onclick="prevPegawaiSlide()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-sky-600 hover:text-white text-slate-700 flex items-center justify-center transition-all shadow-sm" title="Sebelumnya">
+              <button type="button" onclick="resetPegawaiSlide()" class="px-3 h-9 rounded-xl bg-slate-100 hover:bg-jabar-navy hover:text-white text-slate-700 text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm" title="Ulang dari Kepala UPTD">
+                <i class="ph-bold ph-arrow-counter-clockwise text-sm"></i>
+                <span>Awal</span>
+              </button>
+              <button type="button" onclick="prevPegawaiSlide()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-sky-600 hover:text-white text-slate-700 flex items-center justify-center transition-all shadow-sm" title="Geser Kiri">
                 <i class="ph-bold ph-caret-left text-base"></i>
               </button>
-              <button onclick="nextPegawaiSlide()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-sky-600 hover:text-white text-slate-700 flex items-center justify-center transition-all shadow-sm" title="Selanjutnya">
+              <button type="button" onclick="nextPegawaiSlide()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-sky-600 hover:text-white text-slate-700 flex items-center justify-center transition-all shadow-sm" title="Geser Kanan">
                 <i class="ph-bold ph-caret-right text-base"></i>
               </button>
             </div>

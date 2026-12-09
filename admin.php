@@ -114,7 +114,7 @@ $isPhpLoggedIn = isAdminLoggedIn();
   <script src="js/data.js?v=20261207-clean"></script>
   <script src="js/admin/auth.js?v=20261207-clean"></script>
   <script src="js/admin/tma-kontak.js?v=20261207-clean"></script>
-  <script src="js/admin/konten.js?v=20261207-clean"></script>
+  <script src="js/admin/konten.js?v=20261209-peg-smooth"></script>
   <script src="js/admin/pengaduan.js?v=20261207-clean"></script>
 </body>
 </html>

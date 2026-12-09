@@ -36,8 +36,8 @@
                 <input type="text" id="newPegawaiNama" required placeholder="Nama lengkap beserta gelar resmi" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">NIP</label>
-                <input type="text" id="newPegawaiNIP" required placeholder="19800101 200501 1 001" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">NIP (Opsional)</label>
+                <input type="text" id="newPegawaiNIP" placeholder="19800101 200501 1 001" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Jabatan</label>
@@ -55,8 +55,8 @@
                     <input type="file" id="newPegawaiFotoFile" accept="image/*" onchange="previewPegawaiFoto(this)" class="w-full text-xs rounded-xl border border-slate-200 bg-white px-2 py-1.5 cursor-pointer">
                   </div>
                   <div class="flex-1">
-                    <label class="text-[10px] text-slate-500 font-bold mb-1 block">ATAU URL Foto Online</label>
-                    <input type="url" id="newPegawaiFotoURL" placeholder="https://..." class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                    <label class="text-[10px] text-slate-500 font-bold mb-1 block">ATAU URL / Path Foto</label>
+                    <input type="text" id="newPegawaiFotoURL" placeholder="uploads/images/... atau https://..." class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
                   </div>
                   <div class="flex-shrink-0">
                     <label class="text-[10px] text-slate-500 font-bold mb-1 block">Preview</label>
