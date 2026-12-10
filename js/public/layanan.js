@@ -438,13 +438,18 @@ async function handlePublicServiceSubmit(e) {
       };
       const prefixMap = { pengaduan: 'ADU', narasumber: 'NRS', pkl: 'PKL', data: 'DAT' };
       const prefix = prefixMap[type] || 'REQ';
+      const todayWib = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
       let maxSeq = 0;
       let existingList = [];
       try {
         existingList = JSON.parse(localStorage.getItem(PSDA_DEMO_PENGADUAN_KEY) || '[]');
         existingList.forEach((it) => {
+          let itDate = '';
+          try {
+            if (it && it.tanggal) itDate = new Date(it.tanggal).toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
+          } catch (_) {}
           const m = String((it && it.tiket) || '').match(new RegExp(`^${prefix}-(\\d+)$`, 'i'));
-          if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10));
+          if (itDate === todayWib && m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10));
         });
       } catch (_) {}
       recordData = {

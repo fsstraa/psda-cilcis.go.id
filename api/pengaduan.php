@@ -259,7 +259,7 @@ if ($method === 'POST') {
         jsonResponse('error', 'Alamat email aktif wajib diisi dengan benar untuk menerima bukti laporan otomatis', null, 400);
     }
 
-    // Buat kode tiket berurutan mulai dari 001 sesuai jenis layanan
+    // Buat kode tiket berurutan mulai dari 001 per jenis layanan & reset tiap berganti hari (WIB)
     $prefixMap = [
         'pengaduan' => 'ADU',
         'narasumber' => 'NRS',
@@ -268,9 +268,19 @@ if ($method === 'POST') {
     ];
     $prefix = $prefixMap[$tipe] ?? 'REQ';
     $currentList = readJsonFile(PENGADUAN_FILE, []);
+    $wibTz = new DateTimeZone('Asia/Jakarta');
+    $todayWib = (new DateTimeImmutable('now', $wibTz))->format('Y-m-d');
     $maxSeq = 0;
     foreach ($currentList as $existingItem) {
-        if (preg_match('/^' . preg_quote($prefix, '/') . '-(\d+)$/i', (string)($existingItem['tiket'] ?? ''), $m)) {
+        $itemDate = '';
+        if (!empty($existingItem['tanggal'])) {
+            try {
+                $itemDate = (new DateTimeImmutable((string)$existingItem['tanggal']))->setTimezone($wibTz)->format('Y-m-d');
+            } catch (Exception $e) {
+                $itemDate = substr((string)$existingItem['tanggal'], 0, 10);
+            }
+        }
+        if ($itemDate === $todayWib && preg_match('/^' . preg_quote($prefix, '/') . '-(\d+)$/i', (string)($existingItem['tiket'] ?? ''), $m)) {
             $maxSeq = max($maxSeq, (int)$m[1]);
         }
     }
