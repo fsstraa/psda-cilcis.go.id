@@ -24,6 +24,7 @@ function openServiceModal(type = 'pengaduan') {
   const fPengaduan = document.getElementById('fieldsPengaduan');
   const fNarasumber = document.getElementById('fieldsNarasumber');
   const fPKL = document.getElementById('fieldsPKL');
+  const fData = document.getElementById('fieldsData');
 
   if (!modal) return;
 
@@ -34,9 +35,11 @@ function openServiceModal(type = 'pengaduan') {
   fPengaduan.classList.add('hidden');
   fNarasumber.classList.add('hidden');
   fPKL.classList.add('hidden');
+  if (fData) fData.classList.add('hidden');
   setSectionRequired(fPengaduan, false);
   setSectionRequired(fNarasumber, false);
   setSectionRequired(fPKL, false);
+  setSectionRequired(fData, false);
 
   if (type === 'pengaduan') {
     title.textContent = 'Formulir Pengaduan / Aspirasi Kerusakan Air';
@@ -59,6 +62,13 @@ function openServiceModal(type = 'pengaduan') {
     icon.innerHTML = '<i class="ph-bold ph-student"></i>';
     fPKL.classList.remove('hidden');
     setSectionRequired(fPKL, true);
+  } else if (type === 'data') {
+    title.textContent = 'Formulir Permohonan Pengajuan Data';
+    subtitle.textContent = 'Permohonan data hidrologi, hidrometri, dan informasi teknis SDA';
+    icon.className = 'w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl';
+    icon.innerHTML = '<i class="ph-bold ph-database"></i>';
+    if (fData) fData.classList.remove('hidden');
+    setSectionRequired(fData, true);
   }
 
   modal.classList.remove('hidden');
@@ -96,7 +106,8 @@ function buildReceiptHtml(r) {
   const mail = kontak.email || 'dissda@jabarprov.go.id';
   const metaLabels = {
     kategori: 'Kategori Laporan', instansi: 'Instansi / Lembaga', tanggalAcara: 'Tanggal Acara',
-    nim: 'NIM / NISN', kampus: 'Asal Kampus / Sekolah', jurusan: 'Jurusan / Program Studi', periode: 'Periode Magang'
+    nim: 'NIM / NISN', kampus: 'Asal Kampus / Sekolah', jurusan: 'Jurusan / Program Studi', periode: 'Periode Magang',
+    jenisData: 'Jenis Data Dimohonkan', periodeData: 'Periode Data'
   };
   const rows = [
     ['Nomor Tiket', `<strong style="font-size:15px;letter-spacing:1px;color:#0f2b5c;">${escapeHtml(r.tiket || '-')}</strong>`],
@@ -333,6 +344,18 @@ async function handlePublicServiceSubmit(e) {
     formData.append('kampus', kampus);
     formData.append('jurusan', jurusan);
     formData.append('periode', periode);
+  } else if (type === 'data') {
+    const instansi = document.getElementById('dataInstansi').value.trim();
+    const jenisData = document.getElementById('dataJenis').value;
+    const periodeData = document.getElementById('dataPeriode').value.trim();
+    nama = `${document.getElementById('dataNama').value.trim()} (${instansi})`;
+    kontak = normalizePhoneInput(document.getElementById('dataKontak').value);
+    email = document.getElementById('dataEmail').value.trim();
+    lokasi = `${instansi} • ${jenisData}`;
+    detail = `[Jenis Data: ${jenisData} | Periode: ${periodeData}] ${document.getElementById('dataDetail').value.trim()}`;
+    formData.append('instansi', instansi);
+    formData.append('jenisData', jenisData);
+    formData.append('periodeData', periodeData);
   }
 
   formData.append('nama', nama);
@@ -371,10 +394,12 @@ async function handlePublicServiceSubmit(e) {
       const labelMap = {
         pengaduan: 'Pengaduan Masyarakat',
         narasumber: 'Permohonan Narasumber',
-        pkl: 'Permohonan Magang / PKL'
+        pkl: 'Permohonan Magang / PKL',
+        data: 'Permohonan Pengajuan Data'
       };
+      const prefixMap = { pengaduan: 'ADU', narasumber: 'NRS', pkl: 'PKL', data: 'DAT' };
       recordData = {
-        tiket: 'REQ-' + Math.random().toString(36).substring(2, 8).toUpperCase(),
+        tiket: (prefixMap[type] || 'REQ') + '-' + Math.random().toString(36).substring(2, 8).toUpperCase(),
         tipe: type,
         labelTipe: labelMap[type] || 'Layanan Publik',
         nama: nama,

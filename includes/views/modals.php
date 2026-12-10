@@ -239,6 +239,56 @@
           </div>
         </div>
 
+        <!-- Form Permohonan Pengajuan Data Fields -->
+        <div id="fieldsData" class="space-y-4 hidden">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pemohon *</label>
+              <input type="text" id="dataNama" placeholder="Nama lengkap pemohon" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Instansi / Kampus / Lembaga *</label>
+              <input type="text" id="dataInstansi" placeholder="Nama instansi, kampus, atau perorangan" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp (+62) *</label>
+              <div class="flex items-center">
+                <span class="bg-slate-100 border border-r-0 border-slate-200 px-3 py-2.5 rounded-l-xl text-xs text-slate-600 font-bold">+62</span>
+                <input type="tel" id="dataKontak" placeholder="81234567890" class="w-full text-xs px-3.5 py-2.5 rounded-r-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Email Aktif *</label>
+              <input type="email" id="dataEmail" placeholder="email@domain.com" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Data yang Dimohonkan *</label>
+              <select id="dataJenis" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white font-medium">
+                <option value="Data Tinggi Muka Air (TMA) & Debit">Data Tinggi Muka Air (TMA) &amp; Debit</option>
+                <option value="Data Curah Hujan & Hidrologi">Data Curah Hujan &amp; Hidrologi</option>
+                <option value="Data Jaringan Irigasi & Sungai">Data Jaringan Irigasi &amp; Sungai</option>
+                <option value="Peta & Informasi Wilayah Sungai">Peta &amp; Informasi Wilayah Sungai</option>
+                <option value="Data & Informasi Publik Lainnya">Data &amp; Informasi Publik Lainnya</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Periode / Rentang Waktu Data *</label>
+              <input type="text" id="dataPeriode" placeholder="Contoh: Januari - Desember 2026" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Rincian Kebutuhan &amp; Tujuan Penggunaan Data *</label>
+            <textarea id="dataDetail" rows="3" placeholder="Jelaskan lokasi/pos sungai, format data yang dibutuhkan, serta tujuan kajian atau penelitian..." class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none"></textarea>
+          </div>
+        </div>
+
         <!-- Area Drag & Drop Berkas Lampiran -->
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1.5">

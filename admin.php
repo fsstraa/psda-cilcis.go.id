@@ -112,9 +112,9 @@ $isPhpLoggedIn = isAdminLoggedIn();
   <div id="adminToastContainer" class="fixed bottom-6 right-6 z-50 space-y-2 pointer-events-none flex flex-col items-end"></div>
 
   <script src="js/data.js?v=20261207-clean"></script>
-  <script src="js/admin/auth.js?v=20261207-clean"></script>
+  <script src="js/admin/auth.js?v=20261210-data"></script>
   <script src="js/admin/tma-kontak.js?v=20261207-clean"></script>
   <script src="js/admin/konten.js?v=20261209-peg-smooth"></script>
-  <script src="js/admin/pengaduan.js?v=20261207-clean"></script>
+  <script src="js/admin/pengaduan.js?v=20261210-data"></script>
 </body>
 </html>

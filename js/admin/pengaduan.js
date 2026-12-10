@@ -19,6 +19,13 @@ function getBadgeMetaForTipe(tipe) {
       icon: 'ph-chalkboard-teacher'
     };
   }
+  if (t === 'data') {
+    return {
+      label: 'Permohonan Pengajuan Data',
+      bg: 'bg-sky-100 text-sky-800 border-sky-200',
+      icon: 'ph-database'
+    };
+  }
   return {
     label: 'Pengaduan & Aspirasi',
     bg: 'bg-rose-100 text-rose-800 border-rose-200',
@@ -77,7 +84,7 @@ async function loadCMSPengaduan(silent = false) {
 
 function filterCMSPengaduan(type) {
   currentLayananFilter = type || 'all';
-  ['all', 'pengaduan', 'pkl', 'narasumber'].forEach((t) => {
+  ['all', 'pengaduan', 'pkl', 'narasumber', 'data'].forEach((t) => {
     const btn = document.getElementById(`filter-layanan-${t}`);
     if (!btn) return;
     if (t === currentLayananFilter) {

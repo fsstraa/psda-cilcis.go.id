@@ -83,7 +83,7 @@
           </div>
           <div id="berandaTMAMiniGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 -mt-6 w-full"></div>
 
-          <!-- 3 Layanan Cepat -->
+          <!-- 4 Layanan Cepat -->
           <div>
             <div class="text-center max-w-2xl mx-auto mb-8">
               <span class="text-xs font-bold text-jabar-gold uppercase tracking-widest bg-amber-50 px-3 py-1 rounded-full border border-jabar-gold/30">Pelayanan Terpadu</span>
@@ -91,7 +91,7 @@
               <p class="text-xs text-slate-500 mt-1">Pengajuan permohonan masyarakat dapat dilakukan secara cepat dan transparan.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               <!-- Layanan 1 -->
               <div onclick="switchPublicView('layanan'); openServiceModal('pengaduan');" class="glass-panel rounded-3xl p-6 border border-slate-200/80 hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer group">
                 <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
@@ -127,6 +127,19 @@
                 <p class="text-xs text-slate-500 mt-1 leading-relaxed">Program Praktik Kerja Lapangan dan izin penelitian data hidrometri bagi mahasiswa & siswa.</p>
                 <div class="mt-4 pt-3 border-t border-slate-100 flex items-center text-xs font-bold text-sky-600 gap-1">
                   <span>Daftar Magang</span>
+                  <i class="ph-bold ph-arrow-right"></i>
+                </div>
+              </div>
+
+              <!-- Layanan 4 -->
+              <div onclick="switchPublicView('layanan'); openServiceModal('data');" class="glass-panel rounded-3xl p-6 border border-slate-200/80 hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer group">
+                <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                  <i class="ph-bold ph-database"></i>
+                </div>
+                <h3 class="text-base font-black text-jabar-navy mt-4 group-hover:text-sky-600 transition-colors">Pengajuan Data</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Permohonan data hidrologi, elevasi TMA, curah hujan, dan informasi teknis SDA resmi.</p>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center text-xs font-bold text-sky-600 gap-1">
+                  <span>Ajukan Data</span>
                   <i class="ph-bold ph-arrow-right"></i>
                 </div>
               </div>

@@ -2,7 +2,7 @@
       <div id="tab-pengaduan" class="tab-content space-y-6">
         
         <!-- Kartu Statistik Kategori Layanan -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
           <div class="glass-panel rounded-2xl p-4 border border-white flex items-center justify-between">
             <div>
               <p class="text-[10px] font-bold text-slate-400 uppercase">Total Semua Layanan</p>
@@ -40,6 +40,16 @@
             </div>
             <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg">
               <i class="ph-bold ph-chalkboard-teacher"></i>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-4 border border-white flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold text-slate-400 uppercase">Pengajuan Data</p>
+              <p id="countDataItem" class="text-xl font-black text-sky-600 mt-0.5">0</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-lg">
+              <i class="ph-bold ph-database"></i>
             </div>
           </div>
         </div>
@@ -142,6 +152,7 @@
             <button type="button" onclick="filterCMSPengaduan('pengaduan')" id="filter-layanan-pengaduan" class="px-3.5 py-1.5 rounded-xl font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Pengaduan Air</button>
             <button type="button" onclick="filterCMSPengaduan('pkl')" id="filter-layanan-pkl" class="px-3.5 py-1.5 rounded-xl font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Pengajuan Magang / PKL</button>
             <button type="button" onclick="filterCMSPengaduan('narasumber')" id="filter-layanan-narasumber" class="px-3.5 py-1.5 rounded-xl font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Permohonan Narasumber</button>
+            <button type="button" onclick="filterCMSPengaduan('data')" id="filter-layanan-data" class="px-3.5 py-1.5 rounded-xl font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Pengajuan Data</button>
           </div>
 
           <div id="cmsPengaduanContainer" class="space-y-4"></div>

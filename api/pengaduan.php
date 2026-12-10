@@ -214,6 +214,10 @@ if ($method === 'POST') {
         $metadata['kampus'] = trim($source['kampus'] ?? '');
         $metadata['jurusan'] = trim($source['jurusan'] ?? '');
         $metadata['periode'] = trim($source['periode'] ?? '');
+    } elseif ($tipe === 'data') {
+        $metadata['instansi'] = trim($source['instansi'] ?? '');
+        $metadata['jenisData'] = trim($source['jenisData'] ?? '');
+        $metadata['periodeData'] = trim($source['periodeData'] ?? '');
     }
 
     // Tangani unggahan berkas dari field 'lampiran' (atau 'berkas')
@@ -259,7 +263,8 @@ if ($method === 'POST') {
     $prefixMap = [
         'pengaduan' => 'ADU',
         'narasumber' => 'NRS',
-        'pkl' => 'PKL'
+        'pkl' => 'PKL',
+        'data' => 'DAT'
     ];
     $prefix = $prefixMap[$tipe] ?? 'REQ';
     $tiket = $prefix . '-' . strtoupper(substr(bin2hex(random_bytes(4)), 0, 6));

@@ -330,11 +330,13 @@ function updateDashboardStats() {
   const countAdu = document.getElementById('countPengaduanItem');
   const countPKL = document.getElementById('countPKLItem');
   const countNarsum = document.getElementById('countNarsumItem');
+  const countData = document.getElementById('countDataItem');
 
   if (countAll) countAll.textContent = cmsPengaduanList.length;
   if (countAdu) countAdu.textContent = cmsPengaduanList.filter((i) => (i.tipe || 'pengaduan') === 'pengaduan').length;
   if (countPKL) countPKL.textContent = cmsPengaduanList.filter((i) => i.tipe === 'pkl').length;
   if (countNarsum) countNarsum.textContent = cmsPengaduanList.filter((i) => i.tipe === 'narasumber').length;
+  if (countData) countData.textContent = cmsPengaduanList.filter((i) => i.tipe === 'data').length;
 
   renderDashboardRecentPengaduan();
 

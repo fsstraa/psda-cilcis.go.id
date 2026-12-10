@@ -64,6 +64,9 @@ function getServiceTypeLabel($tipe) {
     if ($t === 'narasumber' || $t === 'narsum') {
         return 'Permohonan Narasumber Teknis';
     }
+    if ($t === 'data' || $t === 'permohonan_data') {
+        return 'Permohonan Pengajuan Data';
+    }
     return 'Pengaduan & Aspirasi Masyarakat';
 }
 

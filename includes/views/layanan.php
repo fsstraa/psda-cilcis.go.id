@@ -8,7 +8,7 @@
           <p class="text-slate-500 text-xs sm:text-sm">Silakan pilih jenis permohonan di bawah ini. Pengisian formulir online dilengkapi pengunggahan berkas digital dan notifikasi tiket resmi.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <!-- Card 1: Pengaduan -->
           <div class="glass-panel rounded-3xl p-8 border border-slate-200/80 flex flex-col justify-between hover:shadow-2xl transition-all space-y-6">
             <div class="space-y-4">
@@ -57,6 +57,23 @@
             <button onclick="openServiceModal('pkl')" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2">
               <i class="ph-bold ph-graduation-cap"></i>
               <span>Daftar Magang / Riset</span>
+            </button>
+          </div>
+
+          <!-- Card 4: Pengajuan Data -->
+          <div class="glass-panel rounded-3xl p-8 border border-slate-200/80 flex flex-col justify-between hover:shadow-2xl transition-all space-y-6">
+            <div class="space-y-4">
+              <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-3xl">
+                <i class="ph-bold ph-database"></i>
+              </div>
+              <h3 class="text-xl font-black text-jabar-navy">Permohonan Pengajuan Data</h3>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                Permohonan data hidrologi, tinggi muka air (TMA), curah hujan, debit sungai, atau data teknis SDA untuk kajian dan instansi.
+              </p>
+            </div>
+            <button onclick="openServiceModal('data')" class="w-full py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2">
+              <i class="ph-bold ph-file-arrow-down"></i>
+              <span>Ajukan Permohonan Data</span>
             </button>
           </div>
         </div>
