@@ -115,8 +115,11 @@ function buildReceiptHtml(r) {
     nim: 'NIM / NISN', kampus: 'Asal Kampus / Sekolah', jurusan: 'Jurusan / Program Studi', periode: 'Periode Magang',
     jenisData: 'Jenis Data Dimohonkan', periodeData: 'Periode Data'
   };
+  const tiketCode = r.tiket || '-';
+  const baseUrl = window.location.href.split('#')[0];
+  const cekUrl = `${baseUrl}#layanan?tiket=${encodeURIComponent(tiketCode)}`;
   const rows = [
-    ['Nomor Tiket', `<strong style="font-size:14px;letter-spacing:0.8px;color:#0f2b5c;">${escapeHtml(r.tiket || '-')}</strong>`],
+    ['Nomor Tiket', `<a href="${escapeHtml(cekUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:14px;letter-spacing:0.8px;color:#0284c7;font-weight:800;text-decoration:underline;">${escapeHtml(tiketCode)}</a>`],
     ['Jenis Layanan', escapeHtml(r.labelTipe || r.tipe || '-')],
     ['Tanggal &amp; Waktu Pengiriman', escapeHtml(receiptFmtDate(r.tanggal))],
     ['Status', escapeHtml(r.status || 'Menunggu Verifikasi')],
@@ -129,7 +132,6 @@ function buildReceiptHtml(r) {
     if (v) rows.push([metaLabels[k] || escapeHtml(k), escapeHtml(v)]);
   });
   rows.push(['Rincian Laporan / Pengajuan', `<div style="white-space:pre-line;word-break:break-word;">${escapeHtml(r.detail || '-')}</div>`]);
-  rows.push(['Berkas Lampiran', r.lampiran ? 'Terlampir' : 'Tidak ada lampiran']);
 
   const tr = rows.map(([k, v], i) => `
     <tr style="background:${i % 2 ? '#f8fafc' : '#ffffff'};">
@@ -163,7 +165,7 @@ function buildReceiptHtml(r) {
 
     <div style="text-align:center;margin-bottom:16px;">
       <div style="font-size:15px;font-weight:700;text-decoration:underline;letter-spacing:0.8px;">BUKTI PENGIRIMAN LAYANAN PUBLIK</div>
-      <div style="font-size:11px;color:#475569;margin-top:4px;font-family:Arial,Helvetica,sans-serif;">Nomor Tiket: <strong style="color:#0f2b5c;">${escapeHtml(r.tiket || '-')}</strong></div>
+      <div style="font-size:11px;color:#475569;margin-top:4px;font-family:Arial,Helvetica,sans-serif;">Nomor Tiket: <a href="${escapeHtml(cekUrl)}" target="_blank" rel="noopener noreferrer" style="color:#0284c7;font-weight:800;text-decoration:underline;">${escapeHtml(tiketCode)}</a></div>
     </div>
 
     <p style="font-size:12px;line-height:1.6;margin:0 0 14px;text-align:justify;">
@@ -173,7 +175,7 @@ function buildReceiptHtml(r) {
     <table style="width:100%;border-collapse:collapse;font-size:11.5px;font-family:Arial,Helvetica,sans-serif;">${tr}</table>
 
     <p style="font-size:11px;line-height:1.55;margin:14px 0 0;color:#334155;">
-      Simpan dokumen ini sebagai bukti resmi pengajuan. Pemberitahuan tindak lanjut akan dikirimkan melalui email dan nomor WhatsApp yang tercantum di atas.
+      Simpan dokumen ini sebagai bukti resmi pengajuan. <strong>Untuk mengecek status layanan, silakan klik nomor tiket pada dokumen ini</strong> atau masukkan nomor tiket pada menu <em>Lacak Status Tiket Layanan</em>.
     </p>
 
     <table style="width:100%;margin-top:24px;border-collapse:collapse;">
@@ -245,6 +247,7 @@ async function downloadBuktiPdf() {
     await html2pdf().set({
       margin: 0,
       filename,
+      enableLinks: true,
       image: { type: 'jpeg', quality: 0.98 },
       html2canvas: {
         scale: 2,
@@ -434,8 +437,18 @@ async function handlePublicServiceSubmit(e) {
         data: 'Permohonan Pengajuan Data'
       };
       const prefixMap = { pengaduan: 'ADU', narasumber: 'NRS', pkl: 'PKL', data: 'DAT' };
+      const prefix = prefixMap[type] || 'REQ';
+      let maxSeq = 0;
+      let existingList = [];
+      try {
+        existingList = JSON.parse(localStorage.getItem(PSDA_DEMO_PENGADUAN_KEY) || '[]');
+        existingList.forEach((it) => {
+          const m = String((it && it.tiket) || '').match(new RegExp(`^${prefix}-(\\d+)$`, 'i'));
+          if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10));
+        });
+      } catch (_) {}
       recordData = {
-        tiket: (prefixMap[type] || 'REQ') + '-' + Math.random().toString(36).substring(2, 8).toUpperCase(),
+        tiket: `${prefix}-${String(maxSeq + 1).padStart(3, '0')}`,
         tipe: type,
         labelTipe: labelMap[type] || 'Layanan Publik',
         nama: nama,
@@ -447,9 +460,8 @@ async function handlePublicServiceSubmit(e) {
         status: 'Menunggu Verifikasi'
       };
       try {
-        const list = JSON.parse(localStorage.getItem(PSDA_DEMO_PENGADUAN_KEY) || '[]');
-        list.unshift(recordData);
-        localStorage.setItem(PSDA_DEMO_PENGADUAN_KEY, JSON.stringify(list));
+        existingList.unshift(recordData);
+        localStorage.setItem(PSDA_DEMO_PENGADUAN_KEY, JSON.stringify(existingList));
       } catch (_) {}
     }
 
@@ -480,10 +492,14 @@ async function handlePublicServiceSubmit(e) {
 async function handleCekStatusTiket(e) {
   e.preventDefault();
   const input = document.getElementById('cekTiketInput');
+  if (!input) return;
+  await cekStatusTiketByCode(input.value);
+}
+
+async function cekStatusTiketByCode(rawKode) {
   const out = document.getElementById('cekTiketResult');
-  if (!input || !out) return;
-  const kode = input.value.trim().toUpperCase();
-  if (!kode) return;
+  const kode = String(rawKode || '').trim().toUpperCase();
+  if (!out || !kode) return;
 
   const render = (rec) => {
     out.innerHTML = `

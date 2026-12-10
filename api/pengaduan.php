@@ -259,7 +259,7 @@ if ($method === 'POST') {
         jsonResponse('error', 'Alamat email aktif wajib diisi dengan benar untuk menerima bukti laporan otomatis', null, 400);
     }
 
-    // Buat kode tiket unik sesuai jenis layanan
+    // Buat kode tiket berurutan mulai dari 001 sesuai jenis layanan
     $prefixMap = [
         'pengaduan' => 'ADU',
         'narasumber' => 'NRS',
@@ -267,7 +267,14 @@ if ($method === 'POST') {
         'data' => 'DAT'
     ];
     $prefix = $prefixMap[$tipe] ?? 'REQ';
-    $tiket = $prefix . '-' . strtoupper(substr(bin2hex(random_bytes(4)), 0, 6));
+    $currentList = readJsonFile(PENGADUAN_FILE, []);
+    $maxSeq = 0;
+    foreach ($currentList as $existingItem) {
+        if (preg_match('/^' . preg_quote($prefix, '/') . '-(\d+)$/i', (string)($existingItem['tiket'] ?? ''), $m)) {
+            $maxSeq = max($maxSeq, (int)$m[1]);
+        }
+    }
+    $tiket = $prefix . '-' . str_pad((string)($maxSeq + 1), 3, '0', STR_PAD_LEFT);
 
     $sanitizedMeta = [];
     foreach ($metadata as $mk => $mv) {
@@ -292,7 +299,6 @@ if ($method === 'POST') {
     ];
 
     // Simpan ke data/pengaduan.json (Dashboard Admin) terlebih dahulu agar laporan tidak hilang
-    $currentList = readJsonFile(PENGADUAN_FILE, []);
     array_unshift($currentList, $recordBaru);
     writeJsonFile(PENGADUAN_FILE, $currentList);
 

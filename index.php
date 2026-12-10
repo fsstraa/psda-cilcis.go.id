@@ -105,12 +105,12 @@ $hero = $siteData['hero'] ?? [
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="js/data.js?v=20261207-clean"></script>
-  <script src="js/public/core.js?v=20261207-clean"></script>
+  <script src="js/public/core.js?v=20261210-tiket001"></script>
   <script src="js/public/beranda.js?v=20261207-clean"></script>
   <script src="js/public/tma.js?v=20261207-clean"></script>
   <script src="js/public/profil-wilayah.js?v=20261209-peg-smooth"></script>
   <script src="js/public/berita.js?v=20261207-clean"></script>
-  <script src="js/public/layanan.js?v=20261210-pdf2"></script>
+  <script src="js/public/layanan.js?v=20261210-tiket001"></script>
   <script src="js/public/peta-kantor.js?v=20261207-clean"></script>
 </body>
 </html>

@@ -82,7 +82,7 @@
           <h3 class="text-base font-black text-jabar-navy flex items-center gap-2"><i class="ph-bold ph-magnifying-glass text-sky-600 text-xl"></i><span>Lacak Status Tiket Layanan</span></h3>
           <p class="text-xs text-slate-500">Masukkan nomor tiket pada bukti pengiriman untuk melihat status permohonan Anda.</p>
           <form onsubmit="handleCekStatusTiket(event)" class="flex flex-col sm:flex-row gap-2">
-            <input type="text" id="cekTiketInput" required placeholder="Contoh: ADU-1A2B3C" class="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none uppercase">
+            <input type="text" id="cekTiketInput" required placeholder="Contoh: ADU-001" class="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none uppercase">
             <button type="submit" class="px-5 py-2.5 rounded-xl bg-jabar-navy hover:bg-jabar-blue text-white text-xs font-bold">Cek Status</button>
           </form>
           <div id="cekTiketResult" aria-live="polite"></div>

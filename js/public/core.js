@@ -133,17 +133,32 @@ function switchPublicView(viewName) {
   }
 }
 
-function initViewRouting() {
-  const hash = window.location.hash.replace('#', '').trim();
-  if (hash) {
-    switchPublicView(hash);
+function applyRouteFromHash(rawHash) {
+  const clean = String(rawHash || '').replace('#', '').trim();
+  if (!clean) return;
+  const [viewPart, queryPart] = clean.split('?');
+  switchPublicView(viewPart);
+  if (queryPart) {
+    const params = new URLSearchParams(queryPart);
+    const tiket = (params.get('tiket') || '').trim();
+    if (tiket && viewPart === 'layanan' && typeof cekStatusTiketByCode === 'function') {
+      setTimeout(() => {
+        const inp = document.getElementById('cekTiketInput');
+        if (inp) {
+          inp.value = tiket.toUpperCase();
+          inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        cekStatusTiketByCode(tiket);
+      }, 150);
+    }
   }
+}
+
+function initViewRouting() {
+  applyRouteFromHash(window.location.hash);
 
   window.addEventListener('hashchange', () => {
-    const newHash = window.location.hash.replace('#', '').trim();
-    if (newHash) {
-      switchPublicView(newHash);
-    }
+    applyRouteFromHash(window.location.hash);
   });
 }
 
