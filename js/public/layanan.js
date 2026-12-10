@@ -99,6 +99,12 @@ function receiptFmtDate(iso) {
   return d.toLocaleString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB';
 }
 
+function receiptFmtDateOnly(iso) {
+  const d = iso ? new Date(iso) : new Date();
+  if (isNaN(d.getTime())) return '-';
+  return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
 function buildReceiptHtml(r) {
   const kontak = (currentPSDAData && currentPSDAData.kontak) || {};
   const alamat = kontak.alamat || 'Jl. Paledang No. 35, Bogor, Jawa Barat 16122';
@@ -110,80 +116,81 @@ function buildReceiptHtml(r) {
     jenisData: 'Jenis Data Dimohonkan', periodeData: 'Periode Data'
   };
   const rows = [
-    ['Nomor Tiket', `<strong style="font-size:15px;letter-spacing:1px;color:#0f2b5c;">${escapeHtml(r.tiket || '-')}</strong>`],
-    ['Jenis Layanan', r.labelTipe || r.tipe || '-'],
-    ['Tanggal & Waktu Pengiriman', receiptFmtDate(r.tanggal)],
-    ['Status', r.status || 'Menunggu Verifikasi'],
-    ['Nama Pemohon', r.nama || '-'],
-    ['Nomor WhatsApp', r.kontak || '-'],
-    ['Email', r.email || '-'],
-    ['Lokasi / Instansi', r.lokasi || '-']
+    ['Nomor Tiket', `<strong style="font-size:14px;letter-spacing:0.8px;color:#0f2b5c;">${escapeHtml(r.tiket || '-')}</strong>`],
+    ['Jenis Layanan', escapeHtml(r.labelTipe || r.tipe || '-')],
+    ['Tanggal &amp; Waktu Pengiriman', escapeHtml(receiptFmtDate(r.tanggal))],
+    ['Status', escapeHtml(r.status || 'Menunggu Verifikasi')],
+    ['Nama Pemohon', escapeHtml(r.nama || '-')],
+    ['Nomor WhatsApp', escapeHtml(r.kontak || '-')],
+    ['Email', escapeHtml(r.email || '-')],
+    ['Lokasi / Instansi', escapeHtml(r.lokasi || '-')]
   ];
   Object.entries(r.metadata || {}).forEach(([k, v]) => {
-    if (v) rows.push([metaLabels[k] || k, escapeHtml(v)]);
+    if (v) rows.push([metaLabels[k] || escapeHtml(k), escapeHtml(v)]);
   });
-  rows.push(['Rincian Laporan / Pengajuan', `<div style="white-space:pre-line;">${r.detail || '-'}</div>`]);
+  rows.push(['Rincian Laporan / Pengajuan', `<div style="white-space:pre-line;word-break:break-word;">${escapeHtml(r.detail || '-')}</div>`]);
   rows.push(['Berkas Lampiran', r.lampiran ? 'Terlampir' : 'Tidak ada lampiran']);
 
   const tr = rows.map(([k, v], i) => `
     <tr style="background:${i % 2 ? '#f8fafc' : '#ffffff'};">
-      <td style="width:32%;padding:8px 12px;border:1px solid #cbd5e1;font-weight:bold;color:#334155;vertical-align:top;">${k}</td>
-      <td style="padding:8px 12px;border:1px solid #cbd5e1;color:#0f172a;vertical-align:top;">${v}</td>
+      <td style="width:31%;padding:7px 10px;border:1px solid #cbd5e1;font-weight:700;color:#334155;vertical-align:top;">${k}</td>
+      <td style="padding:7px 10px;border:1px solid #cbd5e1;color:#0f172a;vertical-align:top;word-break:break-word;">${v}</td>
     </tr>`).join('');
 
   return `
-  <div id="buktiReceiptDoc" style="width:794px;min-height:1000px;box-sizing:border-box;padding:40px 48px;background:#ffffff;color:#0f172a;font-family:'Times New Roman',Georgia,serif;position:relative;">
+  <div id="buktiReceiptDoc" style="width:794px;box-sizing:border-box;padding:36px 46px 30px;background:#ffffff;color:#0f172a;font-family:'Times New Roman',Georgia,serif;line-height:1.45;">
     <table style="width:100%;border-collapse:collapse;">
       <tr>
-        <td style="width:210px;vertical-align:middle;">
-          <img src="assets/images/logo-jabar.png" style="height:70px;margin-right:6px;" alt="Jabar">
-          <img src="assets/images/logo-dsda.png" style="height:60px;margin-right:6px;" alt="DSDA">
+        <td style="width:130px;vertical-align:middle;text-align:left;white-space:nowrap;">
+          <img src="assets/images/logo-jabar.png" style="height:64px;width:auto;display:inline-block;vertical-align:middle;margin-right:6px;" alt="Jabar">
+          <img src="assets/images/logo-dsda.png" style="height:54px;width:auto;display:inline-block;vertical-align:middle;" alt="DSDA">
         </td>
-        <td style="text-align:center;vertical-align:middle;line-height:1.3;">
-          <div style="font-size:14px;font-weight:bold;">PEMERINTAH PROVINSI JAWA BARAT</div>
-          <div style="font-size:15px;font-weight:bold;">DINAS SUMBER DAYA AIR</div>
-          <div style="font-size:13px;font-weight:bold;">UPTD PENGELOLAAN SUMBER DAYA AIR</div>
-          <div style="font-size:13px;font-weight:bold;">WILAYAH SUNGAI CILIWUNG - CISADANE</div>
-          <div style="font-size:10.5px;margin-top:4px;">${escapeHtml(alamat)}</div>
-          <div style="font-size:10.5px;">Telp. ${escapeHtml(telp)} &nbsp;|&nbsp; Email: ${escapeHtml(mail)}</div>
+        <td style="text-align:center;vertical-align:middle;padding:0 8px;line-height:1.28;">
+          <div style="font-size:13px;font-weight:700;letter-spacing:0.3px;">PEMERINTAH DAERAH PROVINSI JAWA BARAT</div>
+          <div style="font-size:15px;font-weight:700;letter-spacing:0.4px;">DINAS SUMBER DAYA AIR</div>
+          <div style="font-size:12.5px;font-weight:700;">UPTD PENGELOLAAN SUMBER DAYA AIR</div>
+          <div style="font-size:12.5px;font-weight:700;">WILAYAH SUNGAI CILIWUNG - CISADANE</div>
+          <div style="font-size:10px;color:#334155;margin-top:4px;">${escapeHtml(alamat)}</div>
+          <div style="font-size:10px;color:#334155;">Telp. ${escapeHtml(telp)} &nbsp;|&nbsp; Email: ${escapeHtml(mail)}</div>
         </td>
-        <td style="width:90px;text-align:right;vertical-align:middle;">
-          <img src="assets/images/logo-psda.png" style="height:70px;" alt="PSDA CILCIS">
+        <td style="width:84px;vertical-align:middle;text-align:right;">
+          <img src="assets/images/logo-psda.png" style="height:64px;width:auto;display:inline-block;vertical-align:middle;" alt="PSDA CILCIS">
         </td>
       </tr>
     </table>
-    <div style="border-top:3px solid #0f2b5c;border-bottom:1px solid #0f2b5c;height:3px;margin:8px 0 18px;"></div>
+    <div style="border-top:3px solid #0f2b5c;margin-top:10px;"></div>
+    <div style="border-top:1px solid #0f2b5c;margin-top:2px;margin-bottom:20px;"></div>
 
     <div style="text-align:center;margin-bottom:16px;">
-      <div style="font-size:16px;font-weight:bold;text-decoration:underline;letter-spacing:1px;">BUKTI PENGIRIMAN LAYANAN PUBLIK</div>
-      <div style="font-size:11px;color:#475569;margin-top:3px;">Nomor Tiket: ${escapeHtml(r.tiket || '-')}</div>
+      <div style="font-size:15px;font-weight:700;text-decoration:underline;letter-spacing:0.8px;">BUKTI PENGIRIMAN LAYANAN PUBLIK</div>
+      <div style="font-size:11px;color:#475569;margin-top:4px;font-family:Arial,Helvetica,sans-serif;">Nomor Tiket: <strong style="color:#0f2b5c;">${escapeHtml(r.tiket || '-')}</strong></div>
     </div>
 
-    <p style="font-size:12px;line-height:1.6;margin:0 0 12px;text-align:justify;">
+    <p style="font-size:12px;line-height:1.6;margin:0 0 14px;text-align:justify;">
       Dengan ini menerangkan bahwa permohonan/laporan berikut telah <strong>diterima</strong> melalui Portal Layanan Publik Online UPTD PSDA Wilayah Sungai Ciliwung - Cisadane dan akan diverifikasi oleh petugas.
     </p>
 
-    <table style="width:100%;border-collapse:collapse;font-size:12px;font-family:Arial,Helvetica,sans-serif;">${tr}</table>
+    <table style="width:100%;border-collapse:collapse;font-size:11.5px;font-family:Arial,Helvetica,sans-serif;">${tr}</table>
 
-    <p style="font-size:11px;line-height:1.6;margin:16px 0 0;color:#334155;">
-      Simpan dokumen ini sebagai bukti. Notifikasi persetujuan akan dikirim otomatis ke email dan nomor WhatsApp yang tercantum di atas.
+    <p style="font-size:11px;line-height:1.55;margin:14px 0 0;color:#334155;">
+      Simpan dokumen ini sebagai bukti resmi pengajuan. Pemberitahuan tindak lanjut akan dikirimkan melalui email dan nomor WhatsApp yang tercantum di atas.
     </p>
 
-    <table style="width:100%;margin-top:26px;border-collapse:collapse;">
+    <table style="width:100%;margin-top:24px;border-collapse:collapse;">
       <tr>
         <td style="width:55%;"></td>
-        <td style="text-align:center;font-size:12px;">
-          Bogor, ${receiptFmtDate(r.tanggal).replace(/, \d{2}\.\d{2} WIB$/, '')}<br>
+        <td style="text-align:center;font-size:12px;line-height:1.45;">
+          Bogor, ${escapeHtml(receiptFmtDateOnly(r.tanggal))}<br>
           <strong>Admin Pelayanan</strong><br>
           <strong>UPTD PSDA WS Ciliwung - Cisadane</strong>
-          <div style="height:46px;"></div>
-          <span style="font-size:10px;color:#64748b;">(Dokumen dihasilkan otomatis oleh sistem)</span>
+          <div style="height:42px;"></div>
+          <span style="font-size:10px;color:#64748b;font-family:Arial,Helvetica,sans-serif;">(Dokumen dihasilkan otomatis oleh sistem)</span>
         </td>
       </tr>
     </table>
 
-    <div style="position:absolute;left:48px;right:48px;bottom:18px;border-top:1px solid #cbd5e1;padding-top:6px;font-size:9.5px;color:#64748b;text-align:center;font-family:Arial,sans-serif;">
-      Dicetak pada ${receiptFmtDate()} &bull; Portal UPTD PSDA WS Ciliwung - Cisadane
+    <div style="margin-top:28px;border-top:1px solid #cbd5e1;padding-top:8px;font-size:9.5px;color:#64748b;text-align:center;font-family:Arial,Helvetica,sans-serif;">
+      Dicetak pada ${escapeHtml(receiptFmtDate())} &bull; Portal Resmi UPTD PSDA WS Ciliwung - Cisadane
     </div>
   </div>`;
 }
@@ -205,10 +212,9 @@ async function downloadBuktiPdf() {
   const filename = `Bukti-Pengiriman-${lastReceiptRecord.tiket || 'PSDA'}.pdf`;
 
   if (typeof html2pdf === 'undefined') {
-    // Fallback: cetak -> Simpan sebagai PDF
     const w = window.open('', '_blank');
     if (w) {
-      w.document.write(`<html><head><title>${filename}</title></head><body style="margin:0">${el.outerHTML}</body></html>`);
+      w.document.write(`<html><head><title>${escapeHtml(filename)}</title></head><body style="margin:0">${el.outerHTML}</body></html>`);
       w.document.close();
       w.onload = () => w.print();
     }
@@ -216,18 +222,36 @@ async function downloadBuktiPdf() {
   }
 
   if (btn) btn.disabled = true;
+  // Buat salinan bersih di luar modal agar tidak terpotong oleh lebar/scroll modal
+  const sandbox = document.createElement('div');
+  sandbox.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;background:#ffffff;z-index:-1;';
+  const clone = el.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.style.width = '794px';
+  sandbox.appendChild(clone);
+  document.body.appendChild(sandbox);
+
   try {
     await html2pdf().set({
-      margin: 0,
+      margin: [6, 0, 6, 0],
       filename,
       image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 2, useCORS: true, scrollY: 0, windowWidth: 794 },
-      jsPDF: { unit: 'px', format: [794, 1123], orientation: 'portrait', hotfixes: ['px_scaling'] }
-    }).from(el).save();
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#ffffff',
+        width: 794,
+        windowWidth: 794,
+        scrollX: 0,
+        scrollY: 0
+      },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    }).from(clone).save();
     showToast('Bukti pengiriman berhasil diunduh (PDF).', 'success');
   } catch (err) {
     showToast('Gagal membuat PDF, coba lagi.', 'error');
   } finally {
+    sandbox.remove();
     if (btn) btn.disabled = false;
   }
 }
