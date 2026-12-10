@@ -222,18 +222,28 @@ async function downloadBuktiPdf() {
   }
 
   if (btn) btn.disabled = true;
-  // Buat salinan bersih di luar modal agar tidak terpotong oleh lebar/scroll modal
-  const sandbox = document.createElement('div');
-  sandbox.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;background:#ffffff;z-index:-1;';
-  const clone = el.cloneNode(true);
-  clone.removeAttribute('id');
-  clone.style.width = '794px';
-  sandbox.appendChild(clone);
-  document.body.appendChild(sandbox);
+  // Render di iframe terisolasi selebar tepat 794px (A4) agar bebas scroll/clipping modal & layar HP
+  const iframe = document.createElement('iframe');
+  iframe.setAttribute('aria-hidden', 'true');
+  iframe.style.cssText = 'position:fixed;left:0;top:0;width:794px;height:1123px;opacity:0;pointer-events:none;border:0;z-index:-1;';
+  document.body.appendChild(iframe);
 
   try {
+    const idoc = iframe.contentDocument || iframe.contentWindow.document;
+    const baseHref = window.location.href.split('#')[0];
+    idoc.open();
+    idoc.write(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><base href="${escapeHtml(baseHref)}"><style>html,body{margin:0;padding:0;background:#ffffff;width:794px;}*{box-sizing:border-box;}</style></head><body>${buildReceiptHtml(lastReceiptRecord)}</body></html>`);
+    idoc.close();
+
+    const imgs = Array.from(idoc.images || []);
+    await Promise.all(imgs.map((img) => (
+      img.complete ? Promise.resolve() : new Promise((res) => { img.onload = res; img.onerror = res; })
+    )));
+    await new Promise((r) => setTimeout(r, 80));
+
+    const targetEl = idoc.getElementById('buktiReceiptDoc') || idoc.body;
     await html2pdf().set({
-      margin: [6, 0, 6, 0],
+      margin: 0,
       filename,
       image: { type: 'jpeg', quality: 0.98 },
       html2canvas: {
@@ -243,15 +253,17 @@ async function downloadBuktiPdf() {
         width: 794,
         windowWidth: 794,
         scrollX: 0,
-        scrollY: 0
+        scrollY: 0,
+        x: 0,
+        y: 0
       },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-    }).from(clone).save();
+    }).from(targetEl).save();
     showToast('Bukti pengiriman berhasil diunduh (PDF).', 'success');
   } catch (err) {
     showToast('Gagal membuat PDF, coba lagi.', 'error');
   } finally {
-    sandbox.remove();
+    iframe.remove();
     if (btn) btn.disabled = false;
   }
 }
