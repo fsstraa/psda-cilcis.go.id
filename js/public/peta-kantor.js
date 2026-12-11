@@ -3,9 +3,9 @@
  * 12. PETA 3D KANTOR (MapLibre GL) & HELPER KOORDINAT
  * ------------------------------------------------------------------------------
  */
-const DEFAULT_OFFICE_LAT = -6.597611;
-const DEFAULT_OFFICE_LNG = 106.7915;
-const DEFAULT_OFFICE_DMS = '6°35\'51.4"S 106°47\'29.4"E';
+const DEFAULT_OFFICE_LAT = -6.6002273;
+const DEFAULT_OFFICE_LNG = 106.7912986;
+const DEFAULT_OFFICE_DMS = '6°36\'0.8"S 106°47\'28.7"E';
 
 let officeMapInstance = null;
 let officeMapMarker = null;

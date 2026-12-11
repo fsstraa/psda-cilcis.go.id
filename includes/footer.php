@@ -60,7 +60,7 @@
         <p class="text-white font-bold text-sm tracking-wider uppercase">Kontak Informasi</p>
         <ul class="space-y-2 text-slate-400 leading-relaxed">
           <li>
-            <a id="footerAlamatLink" href="https://www.google.com/maps/place/6%C2%B035'51.4%22S+106%C2%B047'29.4%22E/@-6.597611,106.791500,165a,35y,352h,55t/data=!3m1!1e3" target="_blank" rel="noopener noreferrer" class="hover:text-jabar-gold transition-colors flex items-center gap-1.5">
+            <a id="footerAlamatLink" href="https://www.google.com/maps/place/6%C2%B036'0.8%22S+106%C2%B047'28.7%22E/@-6.600227,106.791299,165a,35y,352h,55t/data=!3m1!1e3" target="_blank" rel="noopener noreferrer" class="hover:text-jabar-gold transition-colors flex items-center gap-1.5">
               <i class="ph-fill ph-map-pin text-jabar-gold"></i>
               <span id="footerAlamatText">Jl. Paledang No. 35, Bogor 16122</span>
             </a>

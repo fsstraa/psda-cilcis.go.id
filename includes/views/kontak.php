@@ -14,7 +14,7 @@
               <h3 class="text-base font-black text-jabar-navy border-b border-slate-100 pb-3">Informasi Kantor Resmi</h3>
 
               <div class="space-y-4 text-xs">
-                <a id="kontakAlamatLink" href="https://www.google.com/maps/place/6%C2%B035'51.4%22S+106%C2%B047'29.4%22E/@-6.597611,106.791500,165a,35y,352h,55t/data=!3m1!1e3" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3.5 p-2.5 -mx-2.5 rounded-2xl hover:bg-sky-50/70 transition-all group">
+                <a id="kontakAlamatLink" href="https://www.google.com/maps/place/6%C2%B036'0.8%22S+106%C2%B047'28.7%22E/@-6.600227,106.791299,165a,35y,352h,55t/data=!3m1!1e3" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3.5 p-2.5 -mx-2.5 rounded-2xl hover:bg-sky-50/70 transition-all group">
                   <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 group-hover:bg-sky-600 group-hover:text-white flex items-center justify-center text-lg flex-shrink-0 mt-0.5 transition-colors">
                     <i class="ph-bold ph-map-pin"></i>
                   </div>
@@ -84,14 +84,14 @@
               <div class="flex items-start justify-between gap-3 flex-wrap">
                 <div>
                   <h3 class="text-base font-black text-jabar-navy">Peta 3D Lokasi Gedung Kantor</h3>
-                  <p id="kontakKoordinatText" class="text-[11px] text-slate-500">Koordinat: 6°35'51.4"S 106°47'29.4"E (-6.597611, 106.791500)</p>
+                  <p id="kontakKoordinatText" class="text-[11px] text-slate-500">Koordinat: 6°36'0.8"S 106°47'28.7"E (-6.600227, 106.791299)</p>
                 </div>
                 <div class="flex items-center gap-3">
-                  <a id="kontakDirectionsLink" href="https://www.google.com/maps/dir/?api=1&destination=-6.597611,106.791500" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1">
+                  <a id="kontakDirectionsLink" href="https://www.google.com/maps/dir/?api=1&destination=-6.600227,106.791299" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1">
                     <span>Rute</span>
                     <i class="ph-bold ph-navigation-arrow"></i>
                   </a>
-                  <a id="kontakMaps3DLink" href="https://www.google.com/maps/place/6%C2%B035'51.4%22S+106%C2%B047'29.4%22E/@-6.597611,106.791500,165a,35y,352h,55t/data=!3m1!1e3" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1">
+                  <a id="kontakMaps3DLink" href="https://www.google.com/maps/place/6%C2%B036'0.8%22S+106%C2%B047'28.7%22E/@-6.600227,106.791299,165a,35y,352h,55t/data=!3m1!1e3" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1">
                     <span>Buka Google Maps 3D</span>
                     <i class="ph-bold ph-arrow-square-out"></i>
                   </a>
@@ -104,11 +104,11 @@
 
                 <div id="gmapsPlaceCard" class="gmaps-place-card">
                   <div class="gmaps-place-info">
-                    <p id="gmapsCardCoord" class="gmaps-place-title">6°35'51.4"S 106°47'29.4"E</p>
+                    <p id="gmapsCardCoord" class="gmaps-place-title">6°36'0.8"S 106°47'28.7"E</p>
                     <p id="gmapsCardAddr" class="gmaps-place-sub">UPTD PSDA WS Ciliwung - Cisadane • Jl. Paledang No. 35, Bogor</p>
-                    <a id="gmapsCardExternalLink" href="https://www.google.com/maps/place/6%C2%B035'51.4%22S+106%C2%B047'29.4%22E/@-6.597611,106.791500,165a,35y,352h,55t/data=!3m1!1e3" target="_blank" rel="noopener noreferrer" class="gmaps-place-link">Lihat di Google Maps 3D</a>
+                    <a id="gmapsCardExternalLink" href="https://www.google.com/maps/place/6%C2%B036'0.8%22S+106%C2%B047'28.7%22E/@-6.600227,106.791299,165a,35y,352h,55t/data=!3m1!1e3" target="_blank" rel="noopener noreferrer" class="gmaps-place-link">Lihat di Google Maps 3D</a>
                   </div>
-                  <a id="gmapsCardDirLink" href="https://www.google.com/maps/dir/?api=1&destination=-6.597611,106.791500" target="_blank" rel="noopener noreferrer" class="gmaps-place-dir" aria-label="Rute">
+                  <a id="gmapsCardDirLink" href="https://www.google.com/maps/dir/?api=1&destination=-6.600227,106.791299" target="_blank" rel="noopener noreferrer" class="gmaps-place-dir" aria-label="Rute">
                     <i class="ph-bold ph-navigation-arrow"></i><span>Rute</span>
                   </a>
                 </div>

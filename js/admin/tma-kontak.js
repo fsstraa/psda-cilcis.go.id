@@ -193,7 +193,7 @@ async function handleSaveKontakCMS(e) {
   if (koordEl && koordEl.value.trim()) {
     const c = cmsParseCoord(koordEl.value);
     if (!c || Math.abs(c.lat) > 90 || Math.abs(c.lng) > 180) {
-      alert('Format koordinat tidak valid. Gunakan DMS (6°35\'51.4"S 106°47\'29.4"E) atau desimal (-6.597611, 106.791500).');
+      alert('Format koordinat tidak valid. Gunakan DMS (6°36\'0.8"S 106°47\'28.7"E) atau desimal (-6.600227, 106.791299).');
       return;
     }
     cmsData.kontak.koordinat = `${c.lat.toFixed(6)}, ${c.lng.toFixed(6)}`;
