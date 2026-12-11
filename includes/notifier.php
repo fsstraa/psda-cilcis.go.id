@@ -28,12 +28,19 @@ function getNotificationConfig() {
         'fonnteToken' => '',
         'telegramBotName' => 'ADMIN PSDA CILCIS',
         'telegramAdminPhone' => '',
-        'telegramBotToken' => '',
-        'telegramChatId' => '',
+        'telegramBotToken' => getenv('PSDA_TELEGRAM_BOT_TOKEN') ?: '',
+        'telegramChatId' => getenv('PSDA_TELEGRAM_CHAT_ID') ?: '',
         'autoRedirectWa' => false
     ];
     $saved = readJsonFile(NOTIF_CONFIG_FILE, []);
-    return array_merge($defaults, is_array($saved) ? $saved : []);
+    $merged = array_merge($defaults, is_array($saved) ? $saved : []);
+    if (trim((string)$merged['telegramBotToken']) === '' && getenv('PSDA_TELEGRAM_BOT_TOKEN')) {
+        $merged['telegramBotToken'] = getenv('PSDA_TELEGRAM_BOT_TOKEN');
+    }
+    if (trim((string)$merged['telegramChatId']) === '' && getenv('PSDA_TELEGRAM_CHAT_ID')) {
+        $merged['telegramChatId'] = getenv('PSDA_TELEGRAM_CHAT_ID');
+    }
+    return $merged;
 }
 
 /**

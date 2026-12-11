@@ -168,7 +168,12 @@ if ($method === 'POST') {
             requireAdmin();
             $currentCfg = getNotificationConfig();
             $keep = function ($key) use ($body, $currentCfg) {
-                return isset($body[$key]) ? trim($body[$key]) : ($currentCfg[$key] ?? '');
+                if (!isset($body[$key])) {
+                    return $currentCfg[$key] ?? '';
+                }
+                $val = trim((string)$body[$key]);
+                // Jangan hapus token/sandi yang sudah tersimpan bila kolom dikosongkan
+                return $val !== '' ? $val : ($currentCfg[$key] ?? '');
             };
             $newCfg = array_merge($currentCfg, [
                 'adminEmail' => trim($body['adminEmail'] ?? ADMIN_NOTIFY_EMAIL) ?: ADMIN_NOTIFY_EMAIL,
@@ -179,7 +184,7 @@ if ($method === 'POST') {
                 'telegramChatId' => $keep('telegramChatId')
             ]);
             writeJsonFile(NOTIF_CONFIG_FILE, $newCfg);
-            jsonResponse('success', 'Konfigurasi notifikasi berhasil disimpan', $newCfg);
+            jsonResponse('success', 'Konfigurasi notifikasi berhasil disimpan secara permanen di server', $newCfg);
         }
     }
 
