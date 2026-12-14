@@ -113,8 +113,8 @@ $isPhpLoggedIn = isAdminLoggedIn();
 
   <script src="js/data.js?v=20261211-coords"></script>
   <script src="js/admin/auth.js?v=20261210-data"></script>
-  <script src="js/admin/tma-kontak.js?v=20261211-coords"></script>
-  <script src="js/admin/konten.js?v=20261209-peg-smooth"></script>
-  <script src="js/admin/pengaduan.js?v=20261210-data"></script>
+  <script src="js/admin/tma-kontak.js?v=20261214-sec2"></script>
+  <script src="js/admin/konten.js?v=20261214-sec2"></script>
+  <script src="js/admin/pengaduan.js?v=20261214-sec2"></script>
 </body>
 </html>

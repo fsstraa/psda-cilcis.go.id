@@ -140,10 +140,10 @@ function renderCMSBeritaList() {
     const card = document.createElement('div');
     card.className = 'flex items-center gap-4 p-3 rounded-2xl bg-slate-50 border border-slate-200 hover:border-sky-200 transition-all';
     card.innerHTML = `
-      <img src="${item.foto}" class="w-16 h-12 object-cover rounded-xl flex-shrink-0 border border-slate-200">
+      <img src="${escapeHtml(item.foto)}" class="w-16 h-12 object-cover rounded-xl flex-shrink-0 border border-slate-200">
       <div class="flex-1 min-w-0">
-        <span class="text-[10px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">${item.kategori || 'Publikasi'}</span>
-        <p class="text-xs font-black text-slate-800 truncate mt-0.5">${item.judul}</p>
+        <span class="text-[10px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">${escapeHtml(item.kategori || 'Publikasi')}</span>
+        <p class="text-xs font-black text-slate-800 truncate mt-0.5">${escapeHtml(item.judul)}</p>
         <p class="text-[10px] text-slate-400">${formatTanggalIndo(item.tanggal)}</p>
       </div>
       <button onclick="handleHapusBeritaCMS(${idx})" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 transition-colors flex-shrink-0" title="Hapus Berita">

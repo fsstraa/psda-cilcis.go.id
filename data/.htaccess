@@ -1,3 +1,5 @@
+Options -Indexes
+
 # Cegah akses unduh langsung ke berkas database JSON
 <IfModule mod_authz_core.c>
     Require all denied

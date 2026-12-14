@@ -118,16 +118,16 @@ function renderDashboardRecentPengaduan() {
     row.innerHTML = `
       <div class="space-y-1">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="font-mono font-black text-jabar-navy bg-white px-2 py-0.5 rounded border border-slate-200">${item.tiket || 'REQ'}</span>
+          <span class="font-mono font-black text-jabar-navy bg-white px-2 py-0.5 rounded border border-slate-200">${escapeHtml(item.tiket || 'REQ')}</span>
           <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${badge.bg} flex items-center gap-1">
             <i class="ph-bold ${badge.icon}"></i>
-            <span>${item.labelTipe || badge.label}</span>
+            <span>${escapeHtml(item.labelTipe || badge.label)}</span>
           </span>
           <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${stClass}">${escapeHtml(item.status || 'Menunggu Verifikasi')}</span>
           <span class="text-[10px] text-slate-400">${formatTanggalIndo(item.tanggal)}</span>
         </div>
-        <p class="font-bold text-slate-800">${escapeHtml(item.nama)} • <span class="text-emerald-700">${escapeHtml(item.kontak)}</span> ${item.email ? `• <span class="text-sky-700">${item.email}</span>` : ''}</p>
-        <p class="text-[11px] text-slate-600 line-clamp-1">${item.lokasi} — ${escapeHtml(item.detail)}</p>
+        <p class="font-bold text-slate-800">${escapeHtml(item.nama)} • <span class="text-emerald-700">${escapeHtml(item.kontak)}</span> ${item.email ? `• <span class="text-sky-700">${escapeHtml(item.email)}</span>` : ''}</p>
+        <p class="text-[11px] text-slate-600 line-clamp-1">${escapeHtml(item.lokasi || '-')} — ${escapeHtml(item.detail)}</p>
       </div>
       <div class="flex items-center gap-2 flex-shrink-0">
         <button onclick="switchTab('tab-pengaduan')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-bold">Detail</button>
@@ -173,10 +173,10 @@ function renderCMSPengaduan() {
     card.innerHTML = `
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 pb-3">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="font-mono font-black text-xs text-jabar-navy bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-sm">${item.tiket || 'TIKET'}</span>
+          <span class="font-mono font-black text-xs text-jabar-navy bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-sm">${escapeHtml(item.tiket || 'TIKET')}</span>
           <span class="text-[11px] font-bold px-3 py-1 rounded-full border ${badge.bg} flex items-center gap-1.5">
             <i class="ph-bold ${badge.icon}"></i>
-            <span>${item.labelTipe || badge.label}</span>
+            <span>${escapeHtml(item.labelTipe || badge.label)}</span>
           </span>
           <span class="text-[11px] font-bold px-2.5 py-1 rounded-full border ${stClass}">${escapeHtml(item.status || 'Menunggu Verifikasi')}</span>
         </div>
@@ -207,7 +207,7 @@ function renderCMSPengaduan() {
         <p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(item.detail)}</p>
         ${item.lampiran ? `
           <div class="pt-2">
-            <a href="${escapeHtml(item.lampiran)}" target="_blank" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-[11px] font-bold inline-flex items-center gap-1.5">
+            <a href="api/lampiran.php?file=${encodeURIComponent(String(item.lampiran).split('/').pop())}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-[11px] font-bold inline-flex items-center gap-1.5">
               <i class="ph-bold ph-paperclip"></i>
               <span>Buka Berkas Lampiran Pemohon</span>
             </a>

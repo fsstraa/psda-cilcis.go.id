@@ -78,7 +78,7 @@ function getServiceTypeLabel($tipe) {
 }
 
 /**
- * Membuat teks pesan WhatsApp lengkap untuk dikirim ke Admin (085778837136)
+ * Membuat teks pesan WhatsApp lengkap untuk dikirim ke Admin Pelayanan
  */
 function buildAdminWhatsAppMessage(array $record) {
     $label = getServiceTypeLabel($record['tipe'] ?? 'pengaduan');
