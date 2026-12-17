@@ -3,20 +3,14 @@
   <!-- ========================================================================= -->
   <div id="adminApp" class="flex-1 flex flex-col md:flex-row <?php echo $isPhpLoggedIn ? '' : 'hidden'; ?> min-h-screen">
     
-    <!-- SIDEBAR macOS-LIKE -->
+    <!-- SIDEBAR ADMIN -->
     <aside class="w-full md:w-64 bg-jabar-dark text-slate-300 flex flex-col justify-between border-r border-slate-800 flex-shrink-0">
       <div>
         <div class="p-6 border-b border-slate-800/80">
-          <div class="flex items-center gap-2 mb-4">
-            <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
-            <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
-            <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
-            <span class="text-[10px] font-mono text-slate-500 ml-2">cms.psda.cilcis</span>
-          </div>
           <div class="flex items-center gap-2.5">
             <img src="assets/images/logo-psda.png" alt="Logo PSDA" class="h-9 w-auto object-contain drop-shadow-[0_0_6px_rgba(255,255,255,0.85)]">
             <div>
-              <h2 class="text-xs font-black text-white">CMS PSDA CILCIS</h2>
+              <h2 class="text-xs font-black text-white">ADMIN PSDA CILCIS</h2>
               <p class="text-[9px] text-jabar-gold">Provinsi Jawa Barat</p>
             </div>
           </div>
