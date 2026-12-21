@@ -20,6 +20,7 @@
  */
 
 require_once __DIR__ . '/../includes/config.php';
+require_once __DIR__ . '/../includes/db.php';
 
 /**
  * Daftar konfigurasi & pemetaan pos pantau resmi WS Ciliwung-Cisadane
@@ -28,11 +29,12 @@ function getOfficialStationRegistry() {
     return [
         'katulampa' => [
             'id'           => 'katulampa',
-            'kodeStasiun'  => 'AWLR-CC-01 (PDA Katulampa)',
+            'kodeStasiun'  => 'AWLR-CC-01 (PDA-KTL)',
             'namaPos'      => 'Bendung Katulampa',
             'sungai'       => 'Sungai Ciliwung (Hulu)',
+            'wilayah'      => 'Kel. Katulampa, Kec. Bogor Timur, Kota Bogor',
             'koordinatPos' => '-6.6335, 106.8369',
-            'sumberData'   => 'BBWS Ciliwung Cisadane (SIH3/FMSCC) & DSDA',
+            'sumberData'   => 'BBWS Ciliwung Cisadane (SIH3/FMSCC) & Dinas SDA Jabar',
             'urlSumber'    => 'https://fmscc.sdatelemetry.com/live-report',
             'keywords'     => ['katulampa', 'bendung katulampa', 'bdg. katulampa', 'bdg katulampa'],
             'ambang'       => ['normal' => 50, 'siaga4' => 80, 'siaga3' => 150, 'siaga2' => 200, 'siaga1' => 250]
@@ -42,6 +44,7 @@ function getOfficialStationRegistry() {
             'kodeStasiun'  => 'AWLR-CS-02 (PDA Empang - Cisadane)',
             'namaPos'      => 'Pos Duga Air Empang',
             'sungai'       => 'Sungai Cisadane',
+            'wilayah'      => 'Kec. Bogor Selatan, Kota Bogor',
             'koordinatPos' => '-6.6068, 106.7942',
             'sumberData'   => 'BBWS Ciliwung Cisadane (SIH3 Telemetri AWLR)',
             'urlSumber'    => 'https://sih3.sdatelemetry.com/pos-duga-air',
@@ -50,11 +53,12 @@ function getOfficialStationRegistry() {
         ],
         'depok' => [
             'id'           => 'depok',
-            'kodeStasiun'  => 'AWLR-CC-04 (PDA Ratujaya Depok)',
+            'kodeStasiun'  => 'AWLR-CC-04 (PDA-DPK Jembatan Panus)',
             'namaPos'      => 'Pos Duga Air Depok',
             'sungai'       => 'Sungai Ciliwung (Tengah)',
-            'koordinatPos' => '-6.4025, 106.8312',
-            'sumberData'   => 'BBWS Ciliwung Cisadane (FMSCC) & Posko SDA',
+            'wilayah'      => 'Kec. Pancoran Mas, Kota Depok',
+            'koordinatPos' => '-6.4004, 106.8314',
+            'sumberData'   => 'BBWS Ciliwung Cisadane (FMSCC), Posko SDA & Dinas SDA Jabar',
             'urlSumber'    => 'https://poskobanjir.dsdadki.web.id/',
             'keywords'     => ['depok', 'pos depok', 'p.s. depok', 'ps depok', 'ratujaya', 'jembatan panus'],
             'ambang'       => ['normal' => 200, 'siaga4' => 270, 'siaga3' => 350, 'siaga2' => 450, 'siaga1' => 550]
@@ -64,6 +68,7 @@ function getOfficialStationRegistry() {
             'kodeStasiun'  => 'AWLR-BK-01 (PDA Bendung Kali Bekasi)',
             'namaPos'      => 'Pos Pantau Kali Bekasi',
             'sungai'       => 'Sungai Kali Bekasi',
+            'wilayah'      => 'Kota Bekasi',
             'koordinatPos' => '-6.2474, 106.9925',
             'sumberData'   => 'BBWS Ciliwung Cisadane (FMSCC & Higertech AWLR)',
             'urlSumber'    => 'https://hkabbwscc.higertech.com/',
@@ -396,6 +401,123 @@ function parseTelemetryHtmlTable($html, $registry) {
 }
 
 /**
+ * ------------------------------------------------------------------------------
+ * SUMBER 4: Layanan ArcGIS Dinas SDA Jawa Barat (SISDA) - WebGIS Pos Hidrologi
+ * Endpoint: https://arcgis.jabarprov.go.id/arcgis/rest/services/perangkat_daerah/DSDA/MapServer/
+ *   - PDA (Pos Duga Air): Layer 9, 13, 11
+ *   - PCH (Pos Curah Hujan): Layer 4, 8, 6
+ *   - Cakupan BBOX Bodebek / WS Ciliwung-Cisadane: 106.39,-6.80,107.30,-5.90
+ * ------------------------------------------------------------------------------
+ */
+function getDefaultWebGISPosAcuan() {
+    return [
+        [
+            'id'         => 'PDA-KTL',
+            'kodePos'    => 'PDA-KTL',
+            'jenis'      => 'PDA',
+            'namaPos'    => 'Bendung Katulampa',
+            'sungai'     => 'Ciliwung',
+            'wilayah'    => 'Kel. Katulampa, Kec. Bogor Timur, Kota Bogor',
+            'lat'        => -6.6330,
+            'lng'        => 106.8370,
+            'siaga3_cm'  => 80,
+            'siaga2_cm'  => 150,
+            'siaga1_cm'  => 200,
+            'sumberData' => 'Pos Acuan Ciliwung (WebGIS PSDA & BPBD DKI)',
+            'isAcuan'    => true
+        ],
+        [
+            'id'         => 'PDA-DPK',
+            'kodePos'    => 'PDA-DPK',
+            'jenis'      => 'PDA',
+            'namaPos'    => 'Pos Pantau Depok (Jembatan Panus)',
+            'sungai'     => 'Ciliwung',
+            'wilayah'    => 'Kec. Pancoran Mas, Kota Depok',
+            'lat'        => -6.40039,
+            'lng'        => 106.83139,
+            'siaga3_cm'  => 200,
+            'siaga2_cm'  => 270,
+            'siaga1_cm'  => 350,
+            'sumberData' => 'Pos Acuan Ciliwung (WebGIS PSDA & BPBD DKI)',
+            'isAcuan'    => true
+        ]
+    ];
+}
+
+function fetchFromDinasSDAJabarArcGIS() {
+    $baseUrl = 'https://arcgis.jabarprov.go.id/arcgis/rest/services/perangkat_daerah/DSDA/MapServer/';
+    $layerGroups = [
+        'PDA' => [9, 13, 11],
+        'PCH' => [4, 8, 6]
+    ];
+
+    $collected = [];
+    $seenKeys = [];
+    $hasRemoteSuccess = false;
+
+    foreach ($layerGroups as $jenis => $layers) {
+        foreach ($layers as $layerId) {
+            $url = $baseUrl . $layerId . '/query?where=1%3D1&geometry=106.39,-6.80,107.30,-5.90'
+                . '&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects'
+                . '&outFields=*&returnGeometry=true&outSR=4326&f=json';
+
+            $raw = fetchExternalUrl($url, 4, 'application/json');
+            if (!$raw) continue;
+
+            $json = @json_decode($raw, true);
+            if (!is_array($json) || !isset($json['features']) || !is_array($json['features'])) {
+                continue;
+            }
+
+            $hasRemoteSuccess = true;
+            foreach ($json['features'] as $f) {
+                $geom = $f['geometry'] ?? null;
+                if (!$geom || !isset($geom['x'], $geom['y']) || !is_numeric($geom['x']) || !is_numeric($geom['y'])) {
+                    continue;
+                }
+
+                $attrs = $f['attributes'] ?? [];
+                $nama = trim((string) ($attrs['NAMOBJ'] ?? ($attrs['NAMA'] ?? ($attrs['nama'] ?? ($attrs['NAMA_POS'] ?? '')))));
+                if ($nama === '') {
+                    $nama = $jenis . ' Dinas SDA Jabar #' . ($attrs['OBJECTID'] ?? count($collected) + 1);
+                }
+
+                $dedupKey = $jenis . '|' . strtolower($nama);
+                if (isset($seenKeys[$dedupKey])) continue;
+                $seenKeys[$dedupKey] = true;
+
+                // Bersihkan atribut teknis ArcGIS
+                $cleanAttrs = [];
+                foreach ($attrs as $k => $v) {
+                    if (!preg_match('/^(shape|objectid$|fid$)/i', (string) $k) && $v !== null && trim((string) $v) !== '') {
+                        $cleanAttrs[$k] = $v;
+                    }
+                }
+
+                $collected[] = [
+                    'id'         => strtolower($jenis) . '-' . substr(md5($dedupKey), 0, 8),
+                    'kodePos'    => (string) ($attrs['KODE_POS'] ?? ($attrs['ID_POS'] ?? strtoupper($jenis . '-' . ($attrs['OBJECTID'] ?? 'JBR')))),
+                    'jenis'      => $jenis,
+                    'namaPos'    => $nama,
+                    'sungai'     => (string) ($attrs['SUNGAI'] ?? ($attrs['DAS'] ?? ($attrs['WILAYAH_SUNGAI'] ?? 'WS Ciliwung-Cisadane'))),
+                    'wilayah'    => (string) ($attrs['KAB_KOTA'] ?? ($attrs['WILAYAH'] ?? ($attrs['KECAMATAN'] ?? 'Wilayah Bodebek'))),
+                    'lat'        => round((float) $geom['y'], 6),
+                    'lng'        => round((float) $geom['x'], 6),
+                    'sumberData' => 'Dinas SDA Jawa Barat (SISDA ArcGIS)',
+                    'isAcuan'    => false,
+                    'attributes' => $cleanAttrs
+                ];
+            }
+        }
+    }
+
+    return [
+        'remoteOk' => $hasRemoteSuccess,
+        'items'    => $collected
+    ];
+}
+
+/**
  * Fungsi Utama: Sinkronisasi Data TMA dari Sumber Resmi & Update ke psda_data.json
  * @param bool $force Bypass interval cache (digunakan saat klik tombol Segarkan / Sync)
  * @return array Data lengkap beserta metadata hasil sinkronisasi
@@ -453,6 +575,19 @@ function syncOfficialTMAData($force = false) {
         }
     }
 
+    // 4. Dinas SDA Jawa Barat (SISDA ArcGIS - Pos Duga Air & Pos Curah Hujan WebGIS)
+    $jabarWebGIS = fetchFromDinasSDAJabarArcGIS();
+    if (!empty($jabarWebGIS['remoteOk'])) {
+        $activeSources[] = 'Dinas SDA Jawa Barat (SISDA ArcGIS PDA/PCH)';
+    }
+
+    $acuanList = getDefaultWebGISPosAcuan();
+    if (!empty($jabarWebGIS['items'])) {
+        $data['webgisPosHidrologi'] = array_merge($acuanList, $jabarWebGIS['items']);
+    } elseif (empty($data['webgisPosHidrologi']) || !is_array($data['webgisPosHidrologi'])) {
+        $data['webgisPosHidrologi'] = $acuanList;
+    }
+
     $nowClock = date('H:i');
     $nowIso = date('c');
 
@@ -468,6 +603,9 @@ function syncOfficialTMAData($force = false) {
         if ($reg) {
             $pos['kodeStasiun']  = $reg['kodeStasiun'];
             $pos['koordinatPos'] = $reg['koordinatPos'];
+            if (!empty($reg['wilayah'])) {
+                $pos['wilayah'] = $reg['wilayah'];
+            }
             $pos['sumberData']   = $pos['sumberData'] ?? $reg['sumberData'];
             $pos['urlSumber']    = $pos['urlSumber'] ?? $reg['urlSumber'];
             $pos['ambang']       = $pos['ambang'] ?? $reg['ambang'];
@@ -540,8 +678,13 @@ function syncOfficialTMAData($force = false) {
             [
                 'nama' => 'PetaBencana.id Open API (/floodgauges GeoJSON)',
                 'url'  => 'https://data.petabencana.id/floodgauges?admin=ID-JK&geoformat=geojson'
+            ],
+            [
+                'nama' => 'Dinas SDA Jawa Barat - SISDA ArcGIS (Pos Duga Air & Pos Curah Hujan)',
+                'url'  => 'https://arcgis.jabarprov.go.id/arcgis/rest/services/perangkat_daerah/DSDA/MapServer/'
             ]
         ],
+        'databaseStatus'        => getDatabaseStatusMeta(),
         'liveStasiunTerhubung'  => array_keys($liveByStation),
         'sumberAktifTerdeteksi' => !empty($activeSources)
             ? implode(', ', $activeSources)
@@ -551,6 +694,12 @@ function syncOfficialTMAData($force = false) {
     ];
 
     writeJsonFile(DATA_FILE, $data);
+
+    // Sinkronkan ke database MySQL/MariaDB jika DB_ENABLED = true
+    syncTMAToDatabase($data['monitoringTMA']);
+    if (!empty($data['webgisPosHidrologi'])) {
+        syncWebGISPosToDatabase($data['webgisPosHidrologi']);
+    }
 
     return [
         'synced'    => !empty($liveByStation),

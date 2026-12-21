@@ -129,6 +129,9 @@ function switchPublicView(viewName) {
       } else {
         initTMAChart();
       }
+      if (typeof ensureTMAWebGISReady === 'function') {
+        ensureTMAWebGISReady();
+      }
     }, 120);
   }
 }

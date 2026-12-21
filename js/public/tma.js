@@ -88,6 +88,9 @@ function renderTMACards() {
   });
 
   renderBerandaTMAMini();
+  if (typeof renderTMAWebGISData === 'function') {
+    renderTMAWebGISData();
+  }
 }
 
 
@@ -370,5 +373,274 @@ function updateTMAChart() {
 
   tmaChartInstance.update();
   renderTMAChartLegend();
+}
+
+/**
+ * ------------------------------------------------------------------------------
+ * 6. WEBGIS TERINTEGRASI POS TMA, PDA & PCH (DINAS SDA JABAR + BBWS)
+ * ------------------------------------------------------------------------------
+ */
+let tmaWebgisMap = null;
+let tmaWebgisMarkers = [];
+let tmaWebgisFilter = 'all';
+let tmaWebgisArcGISLoaded = false;
+
+function parseLatLngString(coordStr) {
+  const m = String(coordStr || '').match(/(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)/);
+  if (!m) return null;
+  const lat = parseFloat(m[1]);
+  const lng = parseFloat(m[2]);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  return { lat, lng };
+}
+
+function getCombinedWebGISStations() {
+  const items = [];
+  const tmaList = (currentPSDAData && currentPSDAData.monitoringTMA) || [];
+
+  tmaList.forEach((pos) => {
+    const coords = parseLatLngString(pos.koordinatPos);
+    if (!coords) return;
+    items.push({
+      key: `tma-${pos.id}`,
+      category: 'tma',
+      jenis: 'TMA',
+      namaPos: pos.namaPos,
+      kodePos: pos.kodeStasiun || pos.id,
+      sungai: pos.sungai || '-',
+      wilayah: pos.wilayah || 'WS Ciliwung-Cisadane',
+      lat: coords.lat,
+      lng: coords.lng,
+      tinggi: pos.tinggi,
+      debit: pos.debit,
+      status: pos.status || 'Normal',
+      sumberData: pos.sumberData || 'BBWS Ciliwung Cisadane',
+      lastUpdate: pos.lastUpdate
+    });
+  });
+
+  const hidroList = (currentPSDAData && currentPSDAData.webgisPosHidrologi) || [];
+  hidroList.forEach((pos) => {
+    if (!Number.isFinite(Number(pos.lat)) || !Number.isFinite(Number(pos.lng))) return;
+    items.push({
+      key: `hidro-${pos.id || pos.namaPos}`,
+      category: pos.jenis === 'PCH' ? 'PCH' : 'PDA',
+      jenis: pos.jenis === 'PCH' ? 'PCH' : 'PDA',
+      namaPos: pos.namaPos,
+      kodePos: pos.kodePos || pos.jenis,
+      sungai: pos.sungai || 'WS Ciliwung-Cisadane',
+      wilayah: pos.wilayah || 'Wilayah Bodebek',
+      lat: Number(pos.lat),
+      lng: Number(pos.lng),
+      siaga3_cm: pos.siaga3_cm,
+      siaga2_cm: pos.siaga2_cm,
+      siaga1_cm: pos.siaga1_cm,
+      sumberData: pos.sumberData || 'Dinas SDA Jawa Barat (SISDA)'
+    });
+  });
+
+  return items;
+}
+
+async function fetchArcGISJabarFallbackIfNeeded() {
+  if (tmaWebgisArcGISLoaded || !currentPSDAData) return;
+  const existing = currentPSDAData.webgisPosHidrologi || [];
+  // Jika sudah ada lebih dari 2 pos (hasil sinkronisasi server PHP), tidak perlu fetch ulang
+  if (existing.length > 2) {
+    tmaWebgisArcGISLoaded = true;
+    return;
+  }
+  tmaWebgisArcGISLoaded = true;
+
+  const base = 'https://arcgis.jabarprov.go.id/arcgis/rest/services/perangkat_daerah/DSDA/MapServer/';
+  const specs = [
+    { jenis: 'PDA', layers: [9, 13, 11] },
+    { jenis: 'PCH', layers: [4, 8, 6] }
+  ];
+
+  const fetched = [];
+  const seen = new Set(existing.map((x) => `${x.jenis}|${String(x.namaPos || '').toLowerCase()}`));
+
+  await Promise.allSettled(specs.flatMap((spec) => spec.layers.map(async (layerId) => {
+    const url = `${base}${layerId}/query?where=1%3D1&geometry=106.39,-6.80,107.30,-5.90`
+      + '&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects'
+      + '&outFields=*&returnGeometry=true&outSR=4326&f=json';
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) return;
+      const json = await res.json();
+      if (!Array.isArray(json.features)) return;
+
+      json.features.forEach((f) => {
+        if (!f.geometry || !Number.isFinite(f.geometry.x) || !Number.isFinite(f.geometry.y)) return;
+        const a = f.attributes || {};
+        const nama = String(a.NAMOBJ || a.NAMA || a.nama || a.NAMA_POS || `${spec.jenis} DSDA Jabar`).trim();
+        const key = `${spec.jenis}|${nama.toLowerCase()}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+
+        fetched.push({
+          id: `${spec.jenis.toLowerCase()}-${a.OBJECTID || fetched.length}`,
+          kodePos: a.KODE_POS || a.ID_POS || `${spec.jenis}-JBR`,
+          jenis: spec.jenis,
+          namaPos: nama,
+          sungai: a.SUNGAI || a.DAS || 'WS Ciliwung-Cisadane',
+          wilayah: a.KAB_KOTA || a.WILAYAH || 'Wilayah Bodebek',
+          lat: Number(f.geometry.y.toFixed(6)),
+          lng: Number(f.geometry.x.toFixed(6)),
+          sumberData: 'Dinas SDA Jawa Barat (SISDA ArcGIS)'
+        });
+      });
+    } catch (_) {
+      clearTimeout(timer);
+    }
+  })));
+
+  if (fetched.length > 0) {
+    currentPSDAData.webgisPosHidrologi = existing.concat(fetched);
+    renderTMAWebGISData();
+  }
+}
+
+function ensureTMAWebGISReady() {
+  const container = document.getElementById('tmaWebgisMap');
+  if (!container || typeof maplibregl === 'undefined') return;
+
+  if (!tmaWebgisMap) {
+    tmaWebgisMap = new maplibregl.Map({
+      container: 'tmaWebgisMap',
+      style: {
+        version: 8,
+        sources: {
+          osm: {
+            type: 'raster',
+            tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            attribution: '&copy; OpenStreetMap contributors | Dinas SDA Jabar & BBWS'
+          }
+        },
+        layers: [{ id: 'osm-tiles', type: 'raster', source: 'osm' }]
+      },
+      center: [106.85, -6.44],
+      zoom: 9.6
+    });
+    tmaWebgisMap.addControl(new maplibregl.NavigationControl(), 'top-right');
+    tmaWebgisMap.on('load', () => {
+      renderTMAWebGISData();
+    });
+  } else {
+    tmaWebgisMap.resize();
+    renderTMAWebGISData();
+  }
+
+  fetchArcGISJabarFallbackIfNeeded();
+}
+
+function setTMAWebGISFilter(filter) {
+  tmaWebgisFilter = filter || 'all';
+  document.querySelectorAll('.webgis-filter-btn').forEach((btn) => {
+    const active = btn.getAttribute('data-webgis-filter') === tmaWebgisFilter;
+    btn.className = active
+      ? 'webgis-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-jabar-navy text-white transition-all'
+      : 'webgis-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
+  });
+  renderTMAWebGISData();
+}
+
+function focusTMAWebGISStation(lat, lng) {
+  if (!tmaWebgisMap) return;
+  tmaWebgisMap.flyTo({ center: [lng, lat], zoom: 13.5, speed: 1.2 });
+}
+
+function renderTMAWebGISData() {
+  const listEl = document.getElementById('tmaWebgisPosList');
+  const countBadge = document.getElementById('tmaWebgisCountBadge');
+  const dbBadge = document.getElementById('tmaDbStatusBadge');
+
+  if (dbBadge && currentPSDAData && currentPSDAData.tmaMeta && currentPSDAData.tmaMeta.databaseStatus) {
+    const dbMeta = currentPSDAData.tmaMeta.databaseStatus;
+    dbBadge.innerHTML = `
+      <i class="ph-bold ph-database ${dbMeta.connected ? 'text-emerald-600' : 'text-sky-600'}"></i>
+      <span>${escapeHtml(dbMeta.message)}</span>
+    `;
+  }
+
+  const allItems = getCombinedWebGISStations();
+  const filtered = tmaWebgisFilter === 'all'
+    ? allItems
+    : allItems.filter((item) => item.category === tmaWebgisFilter);
+
+  if (countBadge) {
+    countBadge.textContent = `${filtered.length} Pos`;
+  }
+
+  if (listEl) {
+    listEl.innerHTML = '';
+    if (!filtered.length) {
+      listEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">Tidak ada pos pada filter ini.</p>';
+    } else {
+      filtered.forEach((item) => {
+        const badgeClass = item.jenis === 'TMA'
+          ? 'bg-emerald-100 text-emerald-800'
+          : (item.jenis === 'PDA' ? 'bg-cyan-100 text-cyan-800' : 'bg-sky-100 text-sky-800');
+        const extraInfo = item.jenis === 'TMA'
+          ? `<span class="font-black text-jabar-navy">${escapeHtml(item.tinggi)} cm</span> · <span class="text-slate-500">${escapeHtml(item.status)}</span>`
+          : `<span class="text-slate-500">${escapeHtml(item.wilayah)}</span>`;
+
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.onclick = () => focusTMAWebGISStation(item.lat, item.lng);
+        row.className = 'w-full text-left bg-white hover:bg-sky-50/70 border border-slate-200/80 rounded-xl p-2.5 transition-all space-y-1 shadow-sm';
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-jabar-navy truncate">${escapeHtml(item.namaPos)}</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full flex-shrink-0 ${badgeClass}">${escapeHtml(item.jenis)}</span>
+          </div>
+          <div class="text-[11px] flex items-center justify-between gap-2">
+            <span class="text-slate-500 truncate">${escapeHtml(item.sungai)}</span>
+            <span class="flex-shrink-0">${extraInfo}</span>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+  }
+
+  if (tmaWebgisMap && typeof maplibregl !== 'undefined') {
+    tmaWebgisMarkers.forEach((m) => m.remove());
+    tmaWebgisMarkers = [];
+
+    filtered.forEach((item) => {
+      const el = document.createElement('div');
+      const color = item.jenis === 'TMA' ? '#10b981' : (item.jenis === 'PDA' ? '#0891b2' : '#0284c7');
+      const size = item.jenis === 'TMA' ? '16px' : '12px';
+      el.style.cssText = `width:${size};height:${size};border-radius:9999px;background:${color};border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.35);cursor:pointer;`;
+
+      let popupHtml = `<div style="font-family:'Plus Jakarta Sans',sans-serif;min-width:190px;font-size:12px;">
+        <div style="font-weight:800;color:#0f2b5c;margin-bottom:2px;">${escapeHtml(item.namaPos)}</div>
+        <div style="font-size:10px;color:#64748b;margin-bottom:6px;">${escapeHtml(item.kodePos)} · ${escapeHtml(item.sungai)}</div>`;
+      if (item.jenis === 'TMA') {
+        popupHtml += `<div style="background:#f8fafc;padding:6px;border-radius:8px;margin-bottom:4px;">
+          <div>TMA Terkini: <strong>${escapeHtml(item.tinggi)} cm</strong> (${escapeHtml(item.status)})</div>
+          <div>Estimasi Debit: <strong>${escapeHtml(item.debit ?? '-')} m³/dtk</strong></div>
+        </div>`;
+      } else if (item.siaga3_cm || item.siaga1_cm) {
+        popupHtml += `<div style="background:#f8fafc;padding:6px;border-radius:8px;margin-bottom:4px;font-size:11px;">
+          Siaga 3: ${escapeHtml(item.siaga3_cm ?? '-')} cm | Siaga 1: ${escapeHtml(item.siaga1_cm ?? '-')} cm
+        </div>`;
+      }
+      popupHtml += `<div style="font-size:10px;color:#0284c7;">${escapeHtml(item.sumberData)}</div></div>`;
+
+      const marker = new maplibregl.Marker({ element: el })
+        .setLngLat([item.lng, item.lat])
+        .setPopup(new maplibregl.Popup({ offset: 14 }).setHTML(popupHtml))
+        .addTo(tmaWebgisMap);
+
+      tmaWebgisMarkers.push(marker);
+    });
+  }
 }
 

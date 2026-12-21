@@ -86,15 +86,57 @@
             {
                 "nama": "PetaBencana.id Open API (/floodgauges GeoJSON)",
                 "url": "https://data.petabencana.id/floodgauges?admin=ID-JK&geoformat=geojson"
+            },
+            {
+                "nama": "Dinas SDA Jawa Barat - SISDA ArcGIS (Pos Duga Air & Pos Curah Hujan)",
+                "url": "https://arcgis.jabarprov.go.id/arcgis/rest/services/perangkat_daerah/DSDA/MapServer/"
             }
         ],
+        "databaseStatus": {
+            "enabled": false,
+            "connected": false,
+            "mode": "JSON_FALLBACK",
+            "message": "Database belum diaktifkan (menggunakan data/psda_data.json). Siap dihubungkan lewat includes/db_config.php."
+        },
         "liveStasiunTerhubung": [
             "depok"
         ],
-        "sumberAktifTerdeteksi": "Posko Banjir Dinas SDA (EWS)",
+        "sumberAktifTerdeteksi": "Posko Banjir Dinas SDA (EWS) & Dinas SDA Jawa Barat (SISDA)",
         "lastExternalSync": "2026-11-23T08:47:57+01:00",
         "lastExternalSyncEpoch": 1795420077
     },
+    "webgisPosHidrologi": [
+        {
+            "id": "PDA-KTL",
+            "kodePos": "PDA-KTL",
+            "jenis": "PDA",
+            "namaPos": "Bendung Katulampa",
+            "sungai": "Ciliwung",
+            "wilayah": "Kel. Katulampa, Kec. Bogor Timur, Kota Bogor",
+            "lat": -6.633,
+            "lng": 106.837,
+            "siaga3_cm": 80,
+            "siaga2_cm": 150,
+            "siaga1_cm": 200,
+            "sumberData": "Pos Acuan Ciliwung (WebGIS PSDA & BPBD DKI)",
+            "isAcuan": true
+        },
+        {
+            "id": "PDA-DPK",
+            "kodePos": "PDA-DPK",
+            "jenis": "PDA",
+            "namaPos": "Pos Pantau Depok (Jembatan Panus)",
+            "sungai": "Ciliwung",
+            "wilayah": "Kec. Pancoran Mas, Kota Depok",
+            "lat": -6.40039,
+            "lng": 106.83139,
+            "siaga3_cm": 200,
+            "siaga2_cm": 270,
+            "siaga1_cm": 350,
+            "sumberData": "Pos Acuan Ciliwung (WebGIS PSDA & BPBD DKI)",
+            "isAcuan": true
+        }
+    ],
     "monitoringTMA": [
         {
             "id": "katulampa",

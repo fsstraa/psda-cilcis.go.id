@@ -52,6 +52,50 @@
           </div>
         </div>
 
+        <!-- Peta WebGIS Sebaran Pos TMA, PDA & PCH (Integrasi Dinas SDA Jabar & BBWS) -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl space-y-5 relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-jabar-navy via-sky-500 to-emerald-500"></div>
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <div class="flex items-center gap-2 text-[11px] font-extrabold text-sky-600 uppercase tracking-wider mb-1">
+                <i class="ph-bold ph-map-trifold"></i>
+                <span>WebGIS Hidrologi WS Ciliwung - Cisadane</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-black text-jabar-navy">Peta Sebaran Pos Duga Air (PDA) & Pos Curah Hujan (PCH)</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Integrasi titik pos pantau TMA utama dengan layanan ArcGIS Dinas SDA Jawa Barat (SISDA) wilayah Bodebek.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="setTMAWebGISFilter('all')" data-webgis-filter="all" class="webgis-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-jabar-navy text-white transition-all">Semua Pos</button>
+              <button type="button" onclick="setTMAWebGISFilter('tma')" data-webgis-filter="tma" class="webgis-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">TMA Utama</button>
+              <button type="button" onclick="setTMAWebGISFilter('PDA')" data-webgis-filter="PDA" class="webgis-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">PDA Jabar</button>
+              <button type="button" onclick="setTMAWebGISFilter('PCH')" data-webgis-filter="PCH" class="webgis-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">PCH Hujan</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 h-80 sm:h-[420px]">
+              <div id="tmaWebgisMap" class="w-full h-full"></div>
+              <div class="absolute bottom-3 left-3 bg-white/95 backdrop-blur px-3 py-2 rounded-xl border border-slate-200 shadow-md text-[11px] space-y-1 pointer-events-none">
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border border-white shadow-sm"></span><span class="font-semibold text-slate-700">Pos TMA Utama (Live)</span></div>
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-cyan-600 border border-white shadow-sm"></span><span class="font-semibold text-slate-700">Pos Duga Air (PDA Jabar)</span></div>
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-sky-600 border border-white shadow-sm"></span><span class="font-semibold text-slate-700">Pos Curah Hujan (PCH Jabar)</span></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col justify-between bg-slate-50/80 rounded-2xl border border-slate-200/80 p-4 space-y-3 h-80 sm:h-[420px]">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                <span class="text-xs font-extrabold text-jabar-navy uppercase tracking-wider">Daftar Pos Terintegrasi</span>
+                <span id="tmaWebgisCountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700">0 Pos</span>
+              </div>
+              <div id="tmaWebgisPosList" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
+              <div id="tmaDbStatusBadge" class="text-[10px] text-slate-500 bg-white px-3 py-2 rounded-xl border border-slate-200 flex items-center gap-2">
+                <i class="ph-bold ph-database text-sky-600"></i>
+                <span>Mode Penyimpanan: JSON (Siap terhubung ke Database MySQL)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Legend Ambang Batas Siaga Banjir -->
         <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
           <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Kriteria Status Siaga Banjir Bendung Katulampa (Batas Elevasi):</h4>
