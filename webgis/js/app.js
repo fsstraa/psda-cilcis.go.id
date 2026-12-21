@@ -139,7 +139,13 @@ document.getElementById('kaki-sumber').title = ID.sumber || '';   // teks lengka
   }
   if (tombolMenu) tombolMenu.addEventListener('click', () => aturMenu(document.getElementById('menu').classList.contains('tutup')));
   if (tombolMenuEmbed) tombolMenuEmbed.addEventListener('click', () => aturMenu(document.getElementById('menu').classList.contains('tutup')));
-  if (window.matchMedia('(max-width:700px)').matches) aturMenu(false);
+  aturMenu(true);
+  window.addEventListener('message', (e) => {
+    if (e && e.data === 'open-webgis-menu') {
+      aturMenu(true);
+      setTimeout(() => peta.invalidateSize(), 100);
+    }
+  });
 
   /* Daftarkan layer ke menu:
      Fitur.daftar('sungai', layer, true, { judul: 'Sungai', isi: [{ warna: '#1c5fa8', label: 'Sungai utama' }] }); */

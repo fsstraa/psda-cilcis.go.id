@@ -9,8 +9,13 @@ function ensureWebGISTMAReady() {
   const frame = document.getElementById('webgisTmaFrame');
   if (!frame) return;
   if (!frame.getAttribute('src')) {
-    frame.setAttribute('src', 'webgis/index.html');
+    frame.setAttribute('src', 'webgis/index.html?embed=1');
   }
+  try {
+    if (frame.contentWindow) {
+      frame.contentWindow.postMessage('open-webgis-menu', '*');
+    }
+  } catch (_) {}
 }
 
 function renderTMACards() {
