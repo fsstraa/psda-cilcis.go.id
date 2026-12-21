@@ -144,22 +144,3 @@ function initWaterParticleCanvas() {
   animateParticles();
 }
 
-
-function renderBerandaTMAMini() {
-  const grid = document.getElementById('berandaTMAMiniGrid');
-  if (!grid || !currentPSDAData.monitoringTMA) return;
-  grid.innerHTML = '';
-  currentPSDAData.monitoringTMA.forEach((pos) => {
-    const st = hitungStatusTMA(pos.tinggi, pos.ambang);
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.onclick = () => switchPublicView('tma');
-    btn.className = `text-left p-4 rounded-2xl bg-white border ${st.border} shadow-sm hover:shadow-md transition-all`;
-    btn.innerHTML = `
-      <p class="text-[11px] font-bold text-slate-500 truncate">${escapeHtml(pos.namaPos)}</p>
-      <p class="mt-1 text-2xl font-black ${st.textColor}">${escapeHtml(pos.tinggi)} <span class="text-xs font-bold text-slate-400">cm</span></p>
-      <span class="mt-1 inline-block text-[10px] font-black px-2 py-0.5 rounded-full ${st.bg} ${st.badgeColor}">${escapeHtml(pos.status)}</span>`;
-    grid.appendChild(btn);
-  });
-}
-

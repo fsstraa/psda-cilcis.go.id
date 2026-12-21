@@ -123,16 +123,10 @@ function switchPublicView(viewName) {
   }
   if (target === 'tma') {
     setTimeout(() => {
-      if (tmaChartInstance) {
-        tmaChartInstance.resize();
-        tmaChartInstance.update();
-      } else {
-        initTMAChart();
+      if (typeof ensureWebGISTMAReady === 'function') {
+        ensureWebGISTMAReady();
       }
-      if (typeof ensureTMAWebGISReady === 'function') {
-        ensureTMAWebGISReady();
-      }
-    }, 120);
+    }, 80);
   }
 }
 

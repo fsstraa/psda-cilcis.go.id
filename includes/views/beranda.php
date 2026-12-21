@@ -61,27 +61,26 @@
       <div class="py-12 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
-          <!-- Banner Cepat TMA Real-time -->
+          <!-- Banner Cepat WebGIS & Data TMA -->
           <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-sky-200/80 bg-gradient-to-br from-sky-50 to-blue-50/50 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
             <div class="flex items-center gap-4">
               <div class="w-14 h-14 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-3xl shadow-lg shadow-sky-600/30 flex-shrink-0 animate-pulse">
-                <i class="ph-bold ph-gauge"></i>
+                <i class="ph-bold ph-map-trifold"></i>
               </div>
               <div>
-                <span class="text-[10px] font-bold text-sky-700 uppercase tracking-widest bg-sky-100 px-2.5 py-0.5 rounded-full">Telemetri Siaga Banjir</span>
-                <h3 class="text-lg sm:text-xl font-black text-jabar-navy mt-1">Status Pantauan Muka Air Terkini</h3>
-                <p class="text-xs text-slate-600 mt-0.5">Bendung Katulampa & Pos Empang termonitor secara real-time dari pos telemetri hulu Ciliwung.</p>
+                <span class="text-[10px] font-bold text-sky-700 uppercase tracking-widest bg-sky-100 px-2.5 py-0.5 rounded-full">WebGIS Hidrologi & TMA</span>
+                <h3 class="text-lg sm:text-xl font-black text-jabar-navy mt-1">Peta Interaktif WebGIS Sumber Daya Air</h3>
+                <p class="text-xs text-slate-600 mt-0.5">Pos Duga Air (PDA), Pos Curah Hujan (PCH), CH Satelit, Irigasi, Situ, dan Peta 3D WS Ciliwung-Cisadane.</p>
               </div>
             </div>
 
             <div class="flex items-center gap-3 flex-shrink-0">
               <button onclick="switchPublicView('tma')" class="px-5 py-3 rounded-2xl bg-jabar-navy hover:bg-jabar-blue text-white text-xs font-bold shadow-md flex items-center gap-2 transition-all">
-                <span>Buka Dashboard Lengkap TMA</span>
+                <span>Buka WebGIS Data TMA</span>
                 <i class="ph-bold ph-arrow-right"></i>
               </button>
             </div>
           </div>
-          <div id="berandaTMAMiniGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 -mt-6 w-full"></div>
 
           <!-- 4 Layanan Cepat -->
           <div>

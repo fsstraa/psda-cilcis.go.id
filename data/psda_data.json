@@ -1,418 +1,261 @@
-{
-    "kontak": {
-        "instansi": "UPTD PSDA Wilayah Sungai Ciliwung - Cisadane",
-        "dinas": "Dinas Sumber Daya Air Provinsi Jawa Barat",
-        "alamat": "Jl. Paledang No. 35, Bogor, Jawa Barat 16122",
-        "telepon": "(0251) 8355254",
-        "email": "dissda@jabarprov.go.id",
-        "jamKerja": "Senin - Jumat 07:30 - 16:00 WIB",
-        "instagram": "@uptdpsdacilcis",
-        "koordinat": "-6.600227, 106.791299",
-        "koordinatDMS": "6°36'0.8\"S 106°47'28.7\"E"
-    },
-    "hero": {
-        "badge": "Pemerintah Provinsi Jawa Barat",
-        "tagline": "Pengelolaan Sumber Daya Air Berkelanjutan, Berkeadilan, dan Siaga",
-        "deskripsi": "UPTD PSDA Wilayah Sungai Ciliwung-Cisadane bertugas menyelenggarakan pemantauan tinggi muka air, operasi & pemeliharaan prasarana jaringan irigasi, serta perlindungan kawasan sungai.",
-        "sliderImages": [
-            {
-                "url": "uploads/images/img_20261123_083648_344182fb.jpg",
-                "judul": "Kegiatan Operasional Lapangan UPTD PSDA",
-                "keterangan": ""
-            },
-            {
-                "url": "uploads/images/img_20261123_083932_9c69111a.jpg",
-                "judul": "Penyoliran Air Bersih",
-                "keterangan": "BERBAGI AIR BERSIH"
-            },
-            {
-                "url": "uploads/images/img_20261123_083941_776c4bc0.jpg",
-                "judul": "Pemeliharaan Prasarana Sumber Daya Air",
-                "keterangan": ""
-            },
-            {
-                "url": "uploads/images/img_20261123_083947_e5d9b9cc.jpg",
-                "judul": "Pemantauan Jaringan Irigasi dan Sungai",
-                "keterangan": ""
-            }
-        ]
-    },
-    "profil": {
-        "deskripsi": "UPTD Pengelolaan Sumber Daya Air (PSDA) Wilayah Sungai Ciliwung-Cisadane merupakan Unit Pelaksana Teknis Dinas di bawah Dinas Sumber Daya Air Provinsi Jawa Barat yang bertugas melaksanakan sebagian kegiatan teknis operasional dan penunjang di bidang pengelolaan sumber daya air pada Wilayah Sungai Ciliwung-Cisadane.",
-        "visi": "Terwujudnya Pengelolaan Sumber Daya Air yang Berkelanjutan, Berkeadilan, dan Berwawasan Lingkungan Menuju Jawa Barat Juara Lahir Batin.",
-        "misi": [
-            "Meningkatkan konservasi sumber daya air dan perlindungan daerah tangkapan air secara berkelanjutan.",
-            "Mengoptimalkan pendayagunaan sumber daya air untuk ketahanan pangan dan kebutuhan air baku masyarakat.",
-            "Mengendalikan daya rusak air dan memitigasi risiko bencana banjir di sepanjang aliran sungai.",
-            "Meningkatkan pemberdayaan masyarakat dan kelembagaan petani pemakai air (P3A)."
-        ],
-        "tugasPokok": "Melaksanakan sebagian kegiatan teknis operasional Dinas di bidang pengelolaan sumber daya air yang meliputi operasi dan pemeliharaan jaringan irigasi, pengelolaan sumber air, dan pemantauan kondisi sungai di Wilayah Sungai Ciliwung-Cisadane.",
-        "fungsi": [
-            "Penyusunan rencana teknis dan program operasional pengelolaan sumber daya air.",
-            "Pelaksanaan operasi dan pemeliharaan jaringan irigasi dan prasarana sumber daya air.",
-            "Pemantauan dan evaluasi kondisi sungai, situ/waduk, dan sumber air lainnya.",
-            "Pengelolaan data hidrologi, telemetri pos duga air, dan kualitas air sungai.",
-            "Koordinasi teknis dengan instansi terkait dan pemerintah daerah perbatasan.",
-            "Pemberian bimbingan teknis dan pelayanan partisipasi masyarakat."
-        ],
-        "sliderImages": [
-            {
-                "url": "uploads/images/img_20261123_083332_8ac4b7ba.jpg",
-                "judul": "Halaman Gedung Kantor UPTD PSDA WS Ciliwung - Cisadane",
-                "keterangan": ""
-            }
-        ],
-        "pegawai": []
-    },
-    "tmaMeta": {
-        "providerUtama": "BBWS Ciliwung Cisadane (SIH3 / FMSCC) & Dinas SDA",
-        "daftarSumberResmi": [
-            {
-                "nama": "BBWS Ciliwung Cisadane - Flood Monitoring System (FMSCC)",
-                "url": "https://fmscc.sdatelemetry.com/live-report"
-            },
-            {
-                "nama": "BBWS Ciliwung Cisadane - SIH3 Pos Duga Air (AWLR)",
-                "url": "https://sih3.sdatelemetry.com/pos-duga-air"
-            },
-            {
-                "nama": "BBWS Ciliwung Cisadane - Higertech Telemetry AWLR",
-                "url": "https://hkabbwscc.higertech.com/"
-            },
-            {
-                "nama": "Posko Banjir Dinas SDA DKI Jakarta (EWS Katulampa & Depok)",
-                "url": "https://poskobanjir.dsdadki.web.id/"
-            },
-            {
-                "nama": "PetaBencana.id Open API (/floodgauges GeoJSON)",
-                "url": "https://data.petabencana.id/floodgauges?admin=ID-JK&geoformat=geojson"
-            },
-            {
-                "nama": "Dinas SDA Jawa Barat - SISDA ArcGIS (Pos Duga Air & Pos Curah Hujan)",
-                "url": "https://arcgis.jabarprov.go.id/arcgis/rest/services/perangkat_daerah/DSDA/MapServer/"
-            }
-        ],
-        "databaseStatus": {
-            "enabled": false,
-            "connected": false,
-            "mode": "JSON_FALLBACK",
-            "message": "Database belum diaktifkan (menggunakan data/psda_data.json). Siap dihubungkan lewat includes/db_config.php."
-        },
-        "liveStasiunTerhubung": [
-            "depok"
-        ],
-        "sumberAktifTerdeteksi": "Posko Banjir Dinas SDA (EWS) & Dinas SDA Jawa Barat (SISDA)",
-        "lastExternalSync": "2026-11-23T08:47:57+01:00",
-        "lastExternalSyncEpoch": 1795420077
-    },
-    "webgisPosHidrologi": [
-        {
-            "id": "PDA-KTL",
-            "kodePos": "PDA-KTL",
-            "jenis": "PDA",
-            "namaPos": "Bendung Katulampa",
-            "sungai": "Ciliwung",
-            "wilayah": "Kel. Katulampa, Kec. Bogor Timur, Kota Bogor",
-            "lat": -6.633,
-            "lng": 106.837,
-            "siaga3_cm": 80,
-            "siaga2_cm": 150,
-            "siaga1_cm": 200,
-            "sumberData": "Pos Acuan Ciliwung (WebGIS PSDA & BPBD DKI)",
-            "isAcuan": true
-        },
-        {
-            "id": "PDA-DPK",
-            "kodePos": "PDA-DPK",
-            "jenis": "PDA",
-            "namaPos": "Pos Pantau Depok (Jembatan Panus)",
-            "sungai": "Ciliwung",
-            "wilayah": "Kec. Pancoran Mas, Kota Depok",
-            "lat": -6.40039,
-            "lng": 106.83139,
-            "siaga3_cm": 200,
-            "siaga2_cm": 270,
-            "siaga1_cm": 350,
-            "sumberData": "Pos Acuan Ciliwung (WebGIS PSDA & BPBD DKI)",
-            "isAcuan": true
-        }
-    ],
-    "monitoringTMA": [
-        {
-            "id": "katulampa",
-            "kodeStasiun": "AWLR-CC-01 (PDA Katulampa)",
-            "namaPos": "Bendung Katulampa",
-            "sungai": "Sungai Ciliwung (Hulu)",
-            "koordinatPos": "-6.6335, 106.8369",
-            "tinggi": 29,
-            "debit": 2.9,
-            "satuan": "cm",
-            "status": "Normal",
-            "ambang": {
-                "normal": 50,
-                "siaga4": 80,
-                "siaga3": 150,
-                "siaga2": 200,
-                "siaga1": 250
-            },
-            "kondisiCuaca": "Hujan Ringan",
-            "lastUpdate": "2026-11-19T03:41:39+01:00",
-            "petugasPiket": "Telemetri AWLR Resmi",
-            "sumberData": "BBWS Ciliwung Cisadane (SIH3/FMSCC) & DSDA",
-            "urlSumber": "https://fmscc.sdatelemetry.com/live-report",
-            "modeData": "LIVE_API_RESMI",
-            "histori": [
-                50,
-                65,
-                75,
-                80,
-                29,
-                29
-            ],
-            "historiWaktu": [
-                "11:00",
-                "12:00",
-                "13:00",
-                "14:00",
-                "03:37",
-                "03:41"
-            ]
-        },
-        {
-            "id": "empang",
-            "kodeStasiun": "AWLR-CS-02 (PDA Empang - Cisadane)",
-            "namaPos": "Pos Duga Air Empang",
-            "sungai": "Sungai Cisadane",
-            "koordinatPos": "-6.6068, 106.7942",
-            "tinggi": 40,
-            "debit": 6.8,
-            "satuan": "cm",
-            "status": "Normal",
-            "ambang": {
-                "normal": 60,
-                "siaga4": 100,
-                "siaga3": 160,
-                "siaga2": 220,
-                "siaga1": 300
-            },
-            "kondisiCuaca": "Berawan",
-            "lastUpdate": "2026-11-18T14:00:00+07:00",
-            "petugasPiket": "Telemetri AWLR BBWS Cilicis",
-            "sumberData": "BBWS Ciliwung Cisadane (SIH3 Telemetri AWLR)",
-            "urlSumber": "https://sih3.sdatelemetry.com/pos-duga-air",
-            "modeData": "TELEMETRI_TERINTEGRASI",
-            "histori": [
-                35,
-                38,
-                40,
-                42,
-                40,
-                40
-            ],
-            "historiWaktu": [
-                "09:00",
-                "10:00",
-                "11:00",
-                "12:00",
-                "13:00",
-                "14:00"
-            ]
-        },
-        {
-            "id": "depok",
-            "kodeStasiun": "AWLR-CC-04 (PDA Ratujaya Depok)",
-            "namaPos": "Pos Duga Air Depok",
-            "sungai": "Sungai Ciliwung (Tengah)",
-            "koordinatPos": "-6.4025, 106.8312",
-            "tinggi": 86,
-            "debit": 18.3,
-            "satuan": "cm",
-            "status": "Normal",
-            "ambang": {
-                "normal": 200,
-                "siaga4": 270,
-                "siaga3": 350,
-                "siaga2": 450,
-                "siaga1": 550
-            },
-            "kondisiCuaca": "Gerimis",
-            "lastUpdate": "2026-11-23T08:47:57+01:00",
-            "petugasPiket": "Telemetri AWLR Resmi",
-            "sumberData": "Posko Banjir Dinas SDA & BBWS Ciliwung Cisadane",
-            "urlSumber": "https://poskobanjir.dsdadki.web.id/",
-            "modeData": "LIVE_API_RESMI",
-            "histori": [
-                87,
-                86,
-                86,
-                87,
-                87,
-                86
-            ],
-            "historiWaktu": [
-                "07:55",
-                "08:29",
-                "08:30",
-                "08:40",
-                "08:43",
-                "08:47"
-            ]
-        },
-        {
-            "id": "bekasi",
-            "kodeStasiun": "AWLR-BK-01 (PDA Bendung Kali Bekasi)",
-            "namaPos": "Pos Pantau Kali Bekasi",
-            "sungai": "Sungai Kali Bekasi",
-            "koordinatPos": "-6.2474, 106.9925",
-            "tinggi": 310,
-            "debit": 136.5,
-            "satuan": "cm",
-            "status": "Normal",
-            "ambang": {
-                "normal": 400,
-                "siaga4": 500,
-                "siaga3": 600,
-                "siaga2": 700,
-                "siaga1": 850
-            },
-            "kondisiCuaca": "Cerah Berawan",
-            "lastUpdate": "2026-11-18T14:00:00+07:00",
-            "petugasPiket": "Telemetri AWLR BBWS Cilicis",
-            "sumberData": "BBWS Ciliwung Cisadane (FMSCC & Higertech AWLR)",
-            "urlSumber": "https://hkabbwscc.higertech.com/",
-            "modeData": "TELEMETRI_TERINTEGRASI",
-            "histori": [
-                290,
-                300,
-                305,
-                315,
-                312,
-                310
-            ],
-            "historiWaktu": [
-                "09:00",
-                "10:00",
-                "11:00",
-                "12:00",
-                "13:00",
-                "14:00"
-            ]
-        }
-    ],
-    "wilayahLayanan": [
-        {
-            "id": "sp1",
-            "nama": "Satuan Pelayanan Cimanceuri - Cisadane",
-            "kode": "SP-01",
-            "cakupan": "Kabupaten Bogor bagian barat & perbatasan Tangerang",
-            "panjangSungai": "126 km",
-            "jumlahPos": 8,
-            "luasIrigasi": "4.250 Ha",
-            "koordinat": "-6.4139, 106.5832",
-            "sungaiUtama": [
-                "Sungai Cisadane",
-                "Sungai Cimanceuri",
-                "Sungai Cianten"
-            ],
-            "infrastruktur": [
-                "Bendung Empang",
-                "Bendung Pasar Baru Tangerang",
-                "Saluran Sekunder Ciampea"
-            ],
-            "deskripsi": "Mengelola aliran Sungai Cisadane utama dan anak sungai Cimanceuri, mencakup pengawasan daerah irigasi teknis dan pencegahan sedimentasi."
-        },
-        {
-            "id": "sp2",
-            "nama": "Satuan Pelayanan Kaliangke - Pasanggrahan",
-            "kode": "SP-02",
-            "cakupan": "Perbatasan Kota Depok, Jakarta Selatan & Jakarta Barat",
-            "panjangSungai": "91 km",
-            "jumlahPos": 6,
-            "luasIrigasi": "1.120 Ha",
-            "koordinat": "-6.1835, 106.7527",
-            "sungaiUtama": [
-                "Kali Angke",
-                "Sungai Pesanggrahan",
-                "Kali Krukut"
-            ],
-            "infrastruktur": [
-                "Pintu Air Angke Hulu",
-                "Pos Pantau Sawangan",
-                "Retensi Kolam Pengendali Banjir"
-            ],
-            "deskripsi": "Fokus pada retensi luapan air perkotaan, pemeliharaan tebing pelindung sungai, dan koordinasi hidrometri lintas batas daerah."
-        },
-        {
-            "id": "sp3",
-            "nama": "Satuan Pelayanan Ciliwung (Hulu - Hilir)",
-            "kode": "SP-03",
-            "cakupan": "Puncak, Kota & Kab. Bogor, Kota Depok, hingga Manggarai",
-            "panjangSungai": "119 km",
-            "jumlahPos": 12,
-            "luasIrigasi": "3.680 Ha",
-            "koordinat": "-6.5950, 106.8375",
-            "sungaiUtama": [
-                "Sungai Ciliwung",
-                "Sungai Ciesek",
-                "Sungai Cibalok"
-            ],
-            "infrastruktur": [
-                "Bendung Katulampa",
-                "Pos Depok",
-                "Pintu Air Manggarai",
-                "Saluran Irigasi Ciawi"
-            ],
-            "deskripsi": "Pusat mitigasi banjir Jabodetabek dengan simpul utama Bendung Katulampa, mengontrol debit limpasan air hujan dari kawasan pegunungan."
-        },
-        {
-            "id": "sp4",
-            "nama": "Satuan Pelayanan Cikarang - Bekasi",
-            "kode": "SP-04",
-            "cakupan": "Kabupaten Bekasi & Kota Bekasi",
-            "panjangSungai": "104 km",
-            "jumlahPos": 7,
-            "luasIrigasi": "6.800 Ha",
-            "koordinat": "-6.2297, 107.0066",
-            "sungaiUtama": [
-                "Kali Bekasi",
-                "Sungai Cikarang",
-                "Sungai Cileungsi"
-            ],
-            "infrastruktur": [
-                "Bendung Bekasi Hulu",
-                "Bendung Cikarang",
-                "Saluran Tarum Barat"
-            ],
-            "deskripsi": "Menjamin ketersediaan pasokan air baku industri dan persawahan hilir serta pengendalian debit sungai Kali Bekasi."
-        }
-    ],
-    "berita": [
-        {
-            "id": 1,
-            "judul": "Kesiapsiagaan Menghadapi Siklus Hujan Ekstrem di Wilayah Hulu Ciliwung",
-            "kategori": "Mitigasi",
-            "tanggal": "2026-11-05",
-            "penulis": "Humas UPTD PSDA",
-            "ringkasan": "UPTD PSDA Ciliwung-Cisadane menyiagakan posko 24 jam di Bendung Katulampa untuk memantau fluktuasi debit air secara telemetri.",
-            "foto": "uploads/images/img_20261123_083648_344182fb.jpg"
-        },
-        {
-            "id": 2,
-            "judul": "Pembersihan Sedimen Saluran Sekunder Irigasi di Wilayah Ciawi Rampung",
-            "kategori": "Pemeliharaan",
-            "tanggal": "2026-10-30",
-            "penulis": "Tim Operasi & Pemeliharaan",
-            "ringkasan": "Pengerukan lumpur sepanjang 2,8 km berhasil memulihkan debit distribusi air ke 450 hektar lahan persawahan petani.",
-            "foto": "uploads/images/img_20261123_083941_776c4bc0.jpg"
-        },
-        {
-            "id": 3,
-            "judul": "Sosialisasi Konservasi Sungai dan Penanaman Pohon di Sempadan Cisadane",
-            "kategori": "Konservasi",
-            "tanggal": "2026-10-22",
-            "penulis": "Satpel Cisadane",
-            "ringkasan": "Bersama komunitas peduli sungai, aksi tanam 1.000 bibit pohon penyerap air dilakukan guna memperkuat tebing alami dari abrasi.",
-            "foto": "uploads/images/img_20261123_083947_e5d9b9cc.jpg"
-        }
-    ]
+﻿{
+    "kontak":  {
+                   "instansi":  "UPTD PSDA Wilayah Sungai Ciliwung - Cisadane",
+                   "dinas":  "Dinas Sumber Daya Air Provinsi Jawa Barat",
+                   "alamat":  "Jl. Paledang No. 35, Bogor, Jawa Barat 16122",
+                   "telepon":  "(0251) 8355254",
+                   "email":  "dissda@jabarprov.go.id",
+                   "jamKerja":  "Senin - Jumat 07:30 - 16:00 WIB",
+                   "instagram":  "@uptdpsdacilcis",
+                   "koordinat":  "-6.600227, 106.791299",
+                   "koordinatDMS":  "6°36\u00270.8\"S 106°47\u002728.7\"E"
+               },
+    "hero":  {
+                 "badge":  "Pemerintah Provinsi Jawa Barat",
+                 "tagline":  "Pengelolaan Sumber Daya Air Berkelanjutan, Berkeadilan, dan Siaga",
+                 "deskripsi":  "UPTD PSDA Wilayah Sungai Ciliwung-Cisadane bertugas menyelenggarakan pemantauan tinggi muka air, operasi \u0026 pemeliharaan prasarana jaringan irigasi, serta perlindungan kawasan sungai.",
+                 "sliderImages":  [
+                                      {
+                                          "url":  "uploads/images/img_20261123_083648_344182fb.jpg",
+                                          "judul":  "Kegiatan Operasional Lapangan UPTD PSDA",
+                                          "keterangan":  ""
+                                      },
+                                      {
+                                          "url":  "uploads/images/img_20261123_083932_9c69111a.jpg",
+                                          "judul":  "Penyoliran Air Bersih",
+                                          "keterangan":  "BERBAGI AIR BERSIH"
+                                      },
+                                      {
+                                          "url":  "uploads/images/img_20261123_083941_776c4bc0.jpg",
+                                          "judul":  "Pemeliharaan Prasarana Sumber Daya Air",
+                                          "keterangan":  ""
+                                      },
+                                      {
+                                          "url":  "uploads/images/img_20261123_083947_e5d9b9cc.jpg",
+                                          "judul":  "Pemantauan Jaringan Irigasi dan Sungai",
+                                          "keterangan":  ""
+                                      }
+                                  ]
+             },
+    "profil":  {
+                   "deskripsi":  "UPTD Pengelolaan Sumber Daya Air (PSDA) Wilayah Sungai Ciliwung-Cisadane merupakan Unit Pelaksana Teknis Dinas di bawah Dinas Sumber Daya Air Provinsi Jawa Barat yang bertugas melaksanakan sebagian kegiatan teknis operasional dan penunjang di bidang pengelolaan sumber daya air pada Wilayah Sungai Ciliwung-Cisadane.",
+                   "visi":  "Terwujudnya Pengelolaan Sumber Daya Air yang Berkelanjutan, Berkeadilan, dan Berwawasan Lingkungan Menuju Jawa Barat Juara Lahir Batin.",
+                   "misi":  [
+                                "Meningkatkan konservasi sumber daya air dan perlindungan daerah tangkapan air secara berkelanjutan.",
+                                "Mengoptimalkan pendayagunaan sumber daya air untuk ketahanan pangan dan kebutuhan air baku masyarakat.",
+                                "Mengendalikan daya rusak air dan memitigasi risiko bencana banjir di sepanjang aliran sungai.",
+                                "Meningkatkan pemberdayaan masyarakat dan kelembagaan petani pemakai air (P3A)."
+                            ],
+                   "tugasPokok":  "Melaksanakan sebagian kegiatan teknis operasional Dinas di bidang pengelolaan sumber daya air yang meliputi operasi dan pemeliharaan jaringan irigasi, pengelolaan sumber air, dan pemantauan kondisi sungai di Wilayah Sungai Ciliwung-Cisadane.",
+                   "fungsi":  [
+                                  "Penyusunan rencana teknis dan program operasional pengelolaan sumber daya air.",
+                                  "Pelaksanaan operasi dan pemeliharaan jaringan irigasi dan prasarana sumber daya air.",
+                                  "Pemantauan dan evaluasi kondisi sungai, situ/waduk, dan sumber air lainnya.",
+                                  "Pengelolaan data hidrologi, telemetri pos duga air, dan kualitas air sungai.",
+                                  "Koordinasi teknis dengan instansi terkait dan pemerintah daerah perbatasan.",
+                                  "Pemberian bimbingan teknis dan pelayanan partisipasi masyarakat."
+                              ],
+                   "sliderImages":  [
+                                        {
+                                            "url":  "uploads/images/img_20261123_083332_8ac4b7ba.jpg",
+                                            "judul":  "Halaman Gedung Kantor UPTD PSDA WS Ciliwung - Cisadane",
+                                            "keterangan":  ""
+                                        }
+                                    ],
+                   "pegawai":  [
+
+                               ]
+               },
+    "tmaMeta":  {
+                    "providerUtama":  "BBWS Ciliwung Cisadane (SIH3 / FMSCC) \u0026 Dinas SDA",
+                    "daftarSumberResmi":  [
+                                              {
+                                                  "nama":  "BBWS Ciliwung Cisadane - Flood Monitoring System (FMSCC)",
+                                                  "url":  "https://fmscc.sdatelemetry.com/live-report"
+                                              },
+                                              {
+                                                  "nama":  "BBWS Ciliwung Cisadane - SIH3 Pos Duga Air (AWLR)",
+                                                  "url":  "https://sih3.sdatelemetry.com/pos-duga-air"
+                                              },
+                                              {
+                                                  "nama":  "BBWS Ciliwung Cisadane - Higertech Telemetry AWLR",
+                                                  "url":  "https://hkabbwscc.higertech.com/"
+                                              },
+                                              {
+                                                  "nama":  "Posko Banjir Dinas SDA DKI Jakarta (EWS Katulampa \u0026 Depok)",
+                                                  "url":  "https://poskobanjir.dsdadki.web.id/"
+                                              },
+                                              {
+                                                  "nama":  "PetaBencana.id Open API (/floodgauges GeoJSON)",
+                                                  "url":  "https://data.petabencana.id/floodgauges?admin=ID-JK\u0026geoformat=geojson"
+                                              },
+                                              {
+                                                  "nama":  "Dinas SDA Jawa Barat - SISDA ArcGIS (Pos Duga Air \u0026 Pos Curah Hujan)",
+                                                  "url":  "https://arcgis.jabarprov.go.id/arcgis/rest/services/perangkat_daerah/DSDA/MapServer/"
+                                              }
+                                          ],
+                    "databaseStatus":  {
+                                           "enabled":  false,
+                                           "connected":  false,
+                                           "mode":  "JSON_FALLBACK",
+                                           "message":  "Database belum diaktifkan (menggunakan data/psda_data.json). Siap dihubungkan lewat includes/db_config.php."
+                                       },
+                    "liveStasiunTerhubung":  [
+                                                 "depok"
+                                             ],
+                    "sumberAktifTerdeteksi":  "Posko Banjir Dinas SDA (EWS) \u0026 Dinas SDA Jawa Barat (SISDA)",
+                    "lastExternalSync":  "2026-11-23T08:47:57+01:00",
+                    "lastExternalSyncEpoch":  1795420077
+                },
+    "webgisPosHidrologi":  [
+                               {
+                                   "id":  "PDA-KTL",
+                                   "kodePos":  "PDA-KTL",
+                                   "jenis":  "PDA",
+                                   "namaPos":  "Bendung Katulampa",
+                                   "sungai":  "Ciliwung",
+                                   "wilayah":  "Kel. Katulampa, Kec. Bogor Timur, Kota Bogor",
+                                   "lat":  -6.633,
+                                   "lng":  106.837,
+                                   "siaga3_cm":  80,
+                                   "siaga2_cm":  150,
+                                   "siaga1_cm":  200,
+                                   "sumberData":  "Pos Acuan Ciliwung (WebGIS PSDA \u0026 BPBD DKI)",
+                                   "isAcuan":  true
+                               },
+                               {
+                                   "id":  "PDA-DPK",
+                                   "kodePos":  "PDA-DPK",
+                                   "jenis":  "PDA",
+                                   "namaPos":  "Pos Pantau Depok (Jembatan Panus)",
+                                   "sungai":  "Ciliwung",
+                                   "wilayah":  "Kec. Pancoran Mas, Kota Depok",
+                                   "lat":  -6.40039,
+                                   "lng":  106.83139,
+                                   "siaga3_cm":  200,
+                                   "siaga2_cm":  270,
+                                   "siaga1_cm":  350,
+                                   "sumberData":  "Pos Acuan Ciliwung (WebGIS PSDA \u0026 BPBD DKI)",
+                                   "isAcuan":  true
+                               }
+                           ],
+    "monitoringTMA":  [
+
+                      ],
+    "wilayahLayanan":  [
+                           {
+                               "id":  "sp1",
+                               "nama":  "Satuan Pelayanan Cimanceuri - Cisadane",
+                               "kode":  "SP-01",
+                               "cakupan":  "Kabupaten Bogor bagian barat \u0026 perbatasan Tangerang",
+                               "panjangSungai":  "126 km",
+                               "jumlahPos":  8,
+                               "luasIrigasi":  "4.250 Ha",
+                               "koordinat":  "-6.4139, 106.5832",
+                               "sungaiUtama":  [
+                                                   "Sungai Cisadane",
+                                                   "Sungai Cimanceuri",
+                                                   "Sungai Cianten"
+                                               ],
+                               "infrastruktur":  [
+                                                     "Bendung Empang",
+                                                     "Bendung Pasar Baru Tangerang",
+                                                     "Saluran Sekunder Ciampea"
+                                                 ],
+                               "deskripsi":  "Mengelola aliran Sungai Cisadane utama dan anak sungai Cimanceuri, mencakup pengawasan daerah irigasi teknis dan pencegahan sedimentasi."
+                           },
+                           {
+                               "id":  "sp2",
+                               "nama":  "Satuan Pelayanan Kaliangke - Pasanggrahan",
+                               "kode":  "SP-02",
+                               "cakupan":  "Perbatasan Kota Depok, Jakarta Selatan \u0026 Jakarta Barat",
+                               "panjangSungai":  "91 km",
+                               "jumlahPos":  6,
+                               "luasIrigasi":  "1.120 Ha",
+                               "koordinat":  "-6.1835, 106.7527",
+                               "sungaiUtama":  [
+                                                   "Kali Angke",
+                                                   "Sungai Pesanggrahan",
+                                                   "Kali Krukut"
+                                               ],
+                               "infrastruktur":  [
+                                                     "Pintu Air Angke Hulu",
+                                                     "Pos Pantau Sawangan",
+                                                     "Retensi Kolam Pengendali Banjir"
+                                                 ],
+                               "deskripsi":  "Fokus pada retensi luapan air perkotaan, pemeliharaan tebing pelindung sungai, dan koordinasi hidrometri lintas batas daerah."
+                           },
+                           {
+                               "id":  "sp3",
+                               "nama":  "Satuan Pelayanan Ciliwung (Hulu - Hilir)",
+                               "kode":  "SP-03",
+                               "cakupan":  "Puncak, Kota \u0026 Kab. Bogor, Kota Depok, hingga Manggarai",
+                               "panjangSungai":  "119 km",
+                               "jumlahPos":  12,
+                               "luasIrigasi":  "3.680 Ha",
+                               "koordinat":  "-6.5950, 106.8375",
+                               "sungaiUtama":  [
+                                                   "Sungai Ciliwung",
+                                                   "Sungai Ciesek",
+                                                   "Sungai Cibalok"
+                                               ],
+                               "infrastruktur":  [
+                                                     "Bendung Katulampa",
+                                                     "Pos Depok",
+                                                     "Pintu Air Manggarai",
+                                                     "Saluran Irigasi Ciawi"
+                                                 ],
+                               "deskripsi":  "Pusat mitigasi banjir Jabodetabek dengan simpul utama Bendung Katulampa, mengontrol debit limpasan air hujan dari kawasan pegunungan."
+                           },
+                           {
+                               "id":  "sp4",
+                               "nama":  "Satuan Pelayanan Cikarang - Bekasi",
+                               "kode":  "SP-04",
+                               "cakupan":  "Kabupaten Bekasi \u0026 Kota Bekasi",
+                               "panjangSungai":  "104 km",
+                               "jumlahPos":  7,
+                               "luasIrigasi":  "6.800 Ha",
+                               "koordinat":  "-6.2297, 107.0066",
+                               "sungaiUtama":  [
+                                                   "Kali Bekasi",
+                                                   "Sungai Cikarang",
+                                                   "Sungai Cileungsi"
+                                               ],
+                               "infrastruktur":  [
+                                                     "Bendung Bekasi Hulu",
+                                                     "Bendung Cikarang",
+                                                     "Saluran Tarum Barat"
+                                                 ],
+                               "deskripsi":  "Menjamin ketersediaan pasokan air baku industri dan persawahan hilir serta pengendalian debit sungai Kali Bekasi."
+                           }
+                       ],
+    "berita":  [
+                   {
+                       "id":  1,
+                       "judul":  "Kesiapsiagaan Menghadapi Siklus Hujan Ekstrem di Wilayah Hulu Ciliwung",
+                       "kategori":  "Mitigasi",
+                       "tanggal":  "2026-11-05",
+                       "penulis":  "Humas UPTD PSDA",
+                       "ringkasan":  "UPTD PSDA Ciliwung-Cisadane menyiagakan posko 24 jam di Bendung Katulampa untuk memantau fluktuasi debit air secara telemetri.",
+                       "foto":  "uploads/images/img_20261123_083648_344182fb.jpg"
+                   },
+                   {
+                       "id":  2,
+                       "judul":  "Pembersihan Sedimen Saluran Sekunder Irigasi di Wilayah Ciawi Rampung",
+                       "kategori":  "Pemeliharaan",
+                       "tanggal":  "2026-10-30",
+                       "penulis":  "Tim Operasi \u0026 Pemeliharaan",
+                       "ringkasan":  "Pengerukan lumpur sepanjang 2,8 km berhasil memulihkan debit distribusi air ke 450 hektar lahan persawahan petani.",
+                       "foto":  "uploads/images/img_20261123_083941_776c4bc0.jpg"
+                   },
+                   {
+                       "id":  3,
+                       "judul":  "Sosialisasi Konservasi Sungai dan Penanaman Pohon di Sempadan Cisadane",
+                       "kategori":  "Konservasi",
+                       "tanggal":  "2026-10-22",
+                       "penulis":  "Satpel Cisadane",
+                       "ringkasan":  "Bersama komunitas peduli sungai, aksi tanam 1.000 bibit pohon penyerap air dilakukan guna memperkuat tebing alami dari abrasi.",
+                       "foto":  "uploads/images/img_20261123_083947_e5d9b9cc.jpg"
+                   }
+               ]
 }
