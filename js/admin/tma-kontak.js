@@ -9,6 +9,16 @@ function renderTMAFormInputs() {
 
   container.innerHTML = '';
 
+  if (!cmsData.monitoringTMA.length) {
+    container.innerHTML = `
+      <div class="md:col-span-2 bg-sky-50 border border-sky-200 rounded-2xl p-6 text-center space-y-2">
+        <p class="text-sm font-bold text-jabar-navy">Data TMA Publik Menggunakan WebGIS Terintegrasi</p>
+        <p class="text-xs text-slate-600">Tampilan dan data TMA publik saat ini menggunakan modul WebGIS (Pos Duga Air & Pos Curah Hujan) pada folder <code>webgis/</code>.</p>
+      </div>
+    `;
+    return;
+  }
+
   cmsData.monitoringTMA.forEach((pos) => {
     const statusMeta = hitungStatusTMA(pos.tinggi, pos.ambang);
     const amb = pos.ambang || {};

@@ -9,8 +9,8 @@ window.KONFIG = {
     subjudul: 'WS Ciliwung - Cisadane',
     sumber: 'Sumber data: BIG (batas wilayah, DEMNAS), KLHK (DAS), Dinas SDA Jabar (PCH, PDA), UPTD PSDA & BBWS Ciliwung-Cisadane (irigasi, situ, orthophoto), NASA GPM (CH satelit), Satu Peta BIG (RTRW dari ATR/BPN, kawasan hutan dari KLHK)'
 },
-  /* Tombol Login di kop. true = tampil, false = disembunyikan. */
-  tampilLogin: true,
+  /* Tombol Login di kop. true = tampil, false = disembunyikan (menyatu dengan Admin CMS utama). */
+  tampilLogin: false,
 
   peta: {
     pusat: [-6.40, 106.85],  // [lintang, bujur]

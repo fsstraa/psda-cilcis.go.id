@@ -126,13 +126,19 @@ document.getElementById('kaki-sumber').title = ID.sumber || '';   // teks lengka
     ringkas();
   });
 
+  const isEmbed = new URLSearchParams(window.location.search).get('embed') === '1' || window.self !== window.top;
+  if (isEmbed) document.body.classList.add('embed-mode');
+
   const tombolMenu = document.getElementById('tombol-menu');
+  const tombolMenuEmbed = document.getElementById('tombol-menu-embed');
   function aturMenu(tampil) {
     document.getElementById('menu').classList.toggle('tutup', !tampil);
-    tombolMenu.setAttribute('aria-expanded', String(tampil));
+    if (tombolMenu) tombolMenu.setAttribute('aria-expanded', String(tampil));
+    if (tombolMenuEmbed) tombolMenuEmbed.setAttribute('aria-expanded', String(tampil));
     setTimeout(() => peta.invalidateSize(), 50);
   }
-  tombolMenu.addEventListener('click', () => aturMenu(document.getElementById('menu').classList.contains('tutup')));
+  if (tombolMenu) tombolMenu.addEventListener('click', () => aturMenu(document.getElementById('menu').classList.contains('tutup')));
+  if (tombolMenuEmbed) tombolMenuEmbed.addEventListener('click', () => aturMenu(document.getElementById('menu').classList.contains('tutup')));
   if (window.matchMedia('(max-width:700px)').matches) aturMenu(false);
 
   /* Daftarkan layer ke menu:
@@ -1207,8 +1213,8 @@ document.addEventListener('keydown', (e) => {
 
 formLogin.addEventListener('submit', (e) => {
     e.preventDefault();
-
-    alert('Fitur autentikasi belum terhubung ke database.');
+    const isGitHubPages = /\.github\.io$/i.test(window.location.hostname);
+    window.top.location.href = isGitHubPages ? '../admin.html' : '../admin.php';
 });
 
 /* ==========================================================================

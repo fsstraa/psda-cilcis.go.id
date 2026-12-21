@@ -13,7 +13,7 @@
         </a>
         <iframe
           id="webgisTmaFrame"
-          src="webgis/index.html"
+          src="webgis/index.html?embed=1"
           class="w-full h-full border-0 block"
           title="WebGIS Sumber Daya Air UPTD PSDA WS Ciliwung-Cisadane"
           allowfullscreen>
