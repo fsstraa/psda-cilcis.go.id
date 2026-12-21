@@ -17,7 +17,6 @@ body.embed-mode .kop{display:none}
 #tombol-menu-embed:hover{background:var(--aktif)}
 body.embed-mode #tombol-menu-embed{display:inline-flex}
 body.embed-mode #menu:not(.tutup) ~ #peta #tombol-menu-embed{left:12px}
-@media(max-width:700px){body.embed-mode #tombol-menu-embed{left:54px!important}body.embed-mode #menu:not(.tutup) ~ #peta #tombol-menu-embed{left:auto!important;right:12px!important}}
 #tombol-menu{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.35);border-radius:6px;background:transparent;color:#fff;cursor:pointer}
 #tombol-menu:hover{background:var(--navy-2)}
 .logo{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--navy);flex:none;overflow:hidden}
@@ -108,8 +107,12 @@ body.embed-mode #menu:not(.tutup) ~ #peta #tombol-menu-embed{left:12px}
   .kop{padding:8px 12px;gap:10px}
   .judul h1{font-size:1.05rem}
   .judul .sub,.judul .instansi{font-size:.72rem}
-  #menu{position:absolute;left:0;top:0;bottom:0;width:86%;max-width:330px;box-shadow:3px 0 12px rgba(0,0,0,.3)}
-  .legenda{width:170px;max-height:35%}
+  .isi{flex-direction:column}
+  #peta{order:1;flex:1 1 56%;min-height:220px;width:100%}
+  #menu{order:2;position:relative;left:auto;top:auto;bottom:auto;width:100%;max-width:none;height:44%;min-height:170px;border-right:0;border-top:2px solid var(--line);box-shadow:0 -4px 12px rgba(10,46,92,.12)}
+  body.embed-mode #tombol-menu-embed{left:54px!important;right:auto!important;top:10px;padding:6px 10px;font-size:.75rem}
+  .legenda{width:155px;max-height:36%;font-size:.72rem;right:8px;bottom:8px}
+  .kaki{padding:5px 12px;font-size:.72rem}
   #kaki-sumber{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

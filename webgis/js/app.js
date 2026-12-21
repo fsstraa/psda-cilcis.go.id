@@ -146,6 +146,9 @@ document.getElementById('kaki-sumber').title = ID.sumber || '';   // teks lengka
       setTimeout(() => peta.invalidateSize(), 100);
     }
   });
+  window.addEventListener('resize', () => {
+    setTimeout(() => peta.invalidateSize(), 80);
+  });
 
   /* Daftarkan layer ke menu:
      Fitur.daftar('sungai', layer, true, { judul: 'Sungai', isi: [{ warna: '#1c5fa8', label: 'Sungai utama' }] }); */
