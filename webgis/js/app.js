@@ -1140,6 +1140,74 @@ async function bacaShp(base, namaDI) {
     Fitur.daftar(idItem, layer, false, legenda);
   }
 
+  /* ---------- TMA Real-Time (Katulampa, Empang, Depok, Bekasi) ---------- */
+  peta.createPane('pTMALive').style.zIndex = 495;
+  const tmaLiveLayer = L.layerGroup();
+  function warnaStatusTMA(status) {
+    const s = String(status || '').toLowerCase();
+    if (s.includes('siaga 1') || s.includes('siaga 2')) return '#dc2626';
+    if (s.includes('siaga 3')) return '#f59e0b';
+    if (s.includes('siaga 4')) return '#0284c7';
+    return '#10b981';
+  }
+  async function muatTMARealtimeLayer() {
+    let payload = null;
+    try {
+      const r = await fetch('../api/data.php', { cache: 'no-store' });
+      const ct = r.headers.get('content-type') || '';
+      if (r.ok && ct.includes('application/json')) {
+        const j = await r.json();
+        if (j && j.status === 'success' && j.data) payload = j.data;
+      }
+    } catch (_) {}
+    if (!payload) {
+      try {
+        const r2 = await fetch('../data/psda_data.json', { cache: 'no-store' });
+        if (r2.ok) payload = await r2.json();
+      } catch (_) {}
+    }
+    if (!payload || !Array.isArray(payload.monitoringTMA)) return;
+    tmaLiveLayer.clearLayers();
+    payload.monitoringTMA.forEach((pos) => {
+      const m = String(pos.koordinatPos || '').match(/(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)/);
+      if (!m) return;
+      const lat = parseFloat(m[1]), lng = parseFloat(m[2]);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+      const warna = warnaStatusTMA(pos.status);
+      const marker = L.circleMarker([lat, lng], {
+        pane: 'pTMALive', radius: 9, color: '#ffffff', weight: 2.5, fillColor: warna, fillOpacity: 0.95
+      });
+      marker.bindTooltip(`${esc(pos.namaPos)}: ${esc(pos.tinggi)} cm (${esc(pos.status)})`, { sticky: true });
+      marker.bindPopup(
+        `<b>${esc(pos.namaPos)}</b><br><small>${esc(pos.kodeStasiun || pos.id || '')}</small>`
+        + tabel([
+          ['Sungai', pos.sungai],
+          ['Tinggi Muka Air', `${pos.tinggi} cm`],
+          ['Status Siaga', pos.status],
+          ['Estimasi Debit', pos.debit !== undefined ? `${pos.debit} m³/dtk` : '-'],
+          ['Cuaca', pos.kondisiCuaca],
+          ['Unit / Piket', pos.petugasPiket],
+          ['Sumber', pos.sumberData],
+          ['Update', pos.lastUpdate]
+        ])
+      );
+      marker.addTo(tmaLiveLayer);
+    });
+  }
+  muatTMARealtimeLayer();
+  window.addEventListener('message', (e) => {
+    if (e && e.data === 'refresh-webgis-tma') muatTMARealtimeLayer();
+  });
+  Fitur.daftar('tma-realtime', tmaLiveLayer, true, {
+    judul: 'TMA Real-Time (BBWS & DSDA)',
+    isi: [
+      { warna: '#10b981', label: 'Normal' },
+      { warna: '#0284c7', label: 'Siaga 4' },
+      { warna: '#f59e0b', label: 'Siaga 3' },
+      { warna: '#dc2626', label: 'Siaga 2 / Siaga 1' }
+    ]
+  });
+
   /* ---------- PCH ---------- */
   layerDSDA({
     idItem: id('PCH', 'pch'), judul: 'Pos Curah Hujan', nomor: [4, 8, 6], warna: '#0b6fb8',

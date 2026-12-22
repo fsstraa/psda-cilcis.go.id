@@ -126,7 +126,13 @@ function switchPublicView(viewName) {
       if (typeof ensureWebGISTMAReady === 'function') {
         ensureWebGISTMAReady();
       }
-    }, 80);
+      if (tmaChartInstance) {
+        tmaChartInstance.resize();
+        tmaChartInstance.update();
+      } else {
+        initTMAChart();
+      }
+    }, 100);
   }
 }
 

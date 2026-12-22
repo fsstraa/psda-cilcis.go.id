@@ -140,7 +140,166 @@
                                }
                            ],
     "monitoringTMA":  [
-
+                          {
+                              "id":  "katulampa",
+                              "kodeStasiun":  "AWLR-CC-01 (PDA Katulampa)",
+                              "namaPos":  "Bendung Katulampa",
+                              "sungai":  "Sungai Ciliwung (Hulu)",
+                              "koordinatPos":  "-6.6335, 106.8369",
+                              "tinggi":  29,
+                              "debit":  2.9,
+                              "satuan":  "cm",
+                              "status":  "Normal",
+                              "ambang":  {
+                                             "normal":  50,
+                                             "siaga4":  80,
+                                             "siaga3":  150,
+                                             "siaga2":  200,
+                                             "siaga1":  250
+                                         },
+                              "kondisiCuaca":  "Hujan Ringan",
+                              "lastUpdate":  "2026-11-19T03:41:39+01:00",
+                              "petugasPiket":  "Telemetri AWLR Resmi",
+                              "sumberData":  "BBWS Ciliwung Cisadane (SIH3/FMSCC) \u0026 DSDA",
+                              "urlSumber":  "https://fmscc.sdatelemetry.com/live-report",
+                              "modeData":  "LIVE_API_RESMI",
+                              "histori":  [
+                                              50,
+                                              65,
+                                              75,
+                                              80,
+                                              29,
+                                              29
+                                          ],
+                              "historiWaktu":  [
+                                                   "11:00",
+                                                   "12:00",
+                                                   "13:00",
+                                                   "14:00",
+                                                   "03:37",
+                                                   "03:41"
+                                               ]
+                          },
+                          {
+                              "id":  "empang",
+                              "kodeStasiun":  "AWLR-CS-02 (PDA Empang - Cisadane)",
+                              "namaPos":  "Pos Duga Air Empang",
+                              "sungai":  "Sungai Cisadane",
+                              "koordinatPos":  "-6.6068, 106.7942",
+                              "tinggi":  40,
+                              "debit":  6.8,
+                              "satuan":  "cm",
+                              "status":  "Normal",
+                              "ambang":  {
+                                             "normal":  60,
+                                             "siaga4":  100,
+                                             "siaga3":  160,
+                                             "siaga2":  220,
+                                             "siaga1":  300
+                                         },
+                              "kondisiCuaca":  "Berawan",
+                              "lastUpdate":  "2026-11-18T14:00:00+07:00",
+                              "petugasPiket":  "Telemetri AWLR BBWS Cilicis",
+                              "sumberData":  "BBWS Ciliwung Cisadane (SIH3 Telemetri AWLR)",
+                              "urlSumber":  "https://sih3.sdatelemetry.com/pos-duga-air",
+                              "modeData":  "TELEMETRI_TERINTEGRASI",
+                              "histori":  [
+                                              35,
+                                              38,
+                                              40,
+                                              42,
+                                              40,
+                                              40
+                                          ],
+                              "historiWaktu":  [
+                                                   "09:00",
+                                                   "10:00",
+                                                   "11:00",
+                                                   "12:00",
+                                                   "13:00",
+                                                   "14:00"
+                                               ]
+                          },
+                          {
+                              "id":  "depok",
+                              "kodeStasiun":  "AWLR-CC-04 (PDA Ratujaya Depok)",
+                              "namaPos":  "Pos Duga Air Depok",
+                              "sungai":  "Sungai Ciliwung (Tengah)",
+                              "koordinatPos":  "-6.4025, 106.8312",
+                              "tinggi":  86,
+                              "debit":  18.3,
+                              "satuan":  "cm",
+                              "status":  "Normal",
+                              "ambang":  {
+                                             "normal":  200,
+                                             "siaga4":  270,
+                                             "siaga3":  350,
+                                             "siaga2":  450,
+                                             "siaga1":  550
+                                         },
+                              "kondisiCuaca":  "Gerimis",
+                              "lastUpdate":  "2026-11-23T08:47:57+01:00",
+                              "petugasPiket":  "Telemetri AWLR Resmi",
+                              "sumberData":  "Posko Banjir Dinas SDA \u0026 BBWS Ciliwung Cisadane",
+                              "urlSumber":  "https://poskobanjir.dsdadki.web.id/",
+                              "modeData":  "LIVE_API_RESMI",
+                              "histori":  [
+                                              87,
+                                              86,
+                                              86,
+                                              87,
+                                              87,
+                                              86
+                                          ],
+                              "historiWaktu":  [
+                                                   "07:55",
+                                                   "08:29",
+                                                   "08:30",
+                                                   "08:40",
+                                                   "08:43",
+                                                   "08:47"
+                                               ]
+                          },
+                          {
+                              "id":  "bekasi",
+                              "kodeStasiun":  "AWLR-BK-01 (PDA Bendung Kali Bekasi)",
+                              "namaPos":  "Pos Pantau Kali Bekasi",
+                              "sungai":  "Sungai Kali Bekasi",
+                              "koordinatPos":  "-6.2474, 106.9925",
+                              "tinggi":  310,
+                              "debit":  136.5,
+                              "satuan":  "cm",
+                              "status":  "Normal",
+                              "ambang":  {
+                                             "normal":  400,
+                                             "siaga4":  500,
+                                             "siaga3":  600,
+                                             "siaga2":  700,
+                                             "siaga1":  850
+                                         },
+                              "kondisiCuaca":  "Cerah Berawan",
+                              "lastUpdate":  "2026-11-18T14:00:00+07:00",
+                              "petugasPiket":  "Telemetri AWLR BBWS Cilicis",
+                              "sumberData":  "BBWS Ciliwung Cisadane (FMSCC \u0026 Higertech AWLR)",
+                              "urlSumber":  "https://hkabbwscc.higertech.com/",
+                              "modeData":  "TELEMETRI_TERINTEGRASI",
+                              "histori":  [
+                                              290,
+                                              300,
+                                              305,
+                                              315,
+                                              312,
+                                              310
+                                          ],
+                              "historiWaktu":  [
+                                                   "09:00",
+                                                   "10:00",
+                                                   "11:00",
+                                                   "12:00",
+                                                   "13:00",
+                                                   "14:00"
+                                               ]
+                          }
                       ],
     "wilayahLayanan":  [
                            {
