@@ -1,8 +1,8 @@
     <!-- VIEW 2: DATA TMA & WEBGIS SUMBER DAYA AIR (WEBGIS + TMA REAL-TIME)       -->
     <!-- ======================================================================= -->
     <section id="view-tma" class="view-panel bg-slate-50">
-      <!-- Bagian 1: WebGIS Interaktif (Full-Viewport Responsif HP & Laptop) -->
-      <div class="w-full h-[calc(100vh-5rem)] relative bg-slate-100" style="height: calc(100dvh - 5rem); min-height: calc(100dvh - 5rem);">
+      <!-- Bagian 1: WebGIS Interaktif (Responsif HP & Laptop) -->
+      <div class="w-full h-[calc(100vh-10rem)] min-h-[440px] relative bg-slate-100 border-b border-slate-200" style="height: calc(100dvh - 10rem); min-height: 440px;">
         <iframe
           id="webgisTmaFrame"
           src="webgis/index.html?embed=1"
@@ -15,8 +15,8 @@
           onclick="document.getElementById('tmaRealtimeSection').scrollIntoView({ behavior: 'smooth' })"
           class="absolute bottom-9 right-3 z-30 px-3.5 py-2 rounded-xl bg-jabar-navy/90 hover:bg-jabar-navy text-white text-[11px] font-bold shadow-lg border border-jabar-gold/40 flex items-center gap-1.5 backdrop-blur transition-all"
           title="Lihat Kartu & Grafik TMA Real-Time">
-          <i class="ph-bold ph-gauge text-jabar-gold text-sm"></i>
-          <span>TMA Real-Time</span>
+          <i class="ph-bold ph-chart-line-up text-jabar-gold text-sm"></i>
+          <span>Kartu & Grafik TMA</span>
           <i class="ph-bold ph-arrow-down text-xs"></i>
         </button>
       </div>
