@@ -1212,7 +1212,15 @@ async function bacaShp(base, namaDI) {
   window.addEventListener('message', (e) => {
     if (e && e.data === 'refresh-webgis-tma') muatTMARealtimeLayer();
   });
-  tmaLiveLayer.addTo(peta);
+  Fitur.daftar('tma-realtime', tmaLiveLayer, true, {
+    judul: 'Titik TMA (BBWS & DSDA)',
+    isi: [
+      { warna: '#10b981', label: 'Normal' },
+      { warna: '#0284c7', label: 'Siaga 4' },
+      { warna: '#f59e0b', label: 'Siaga 3' },
+      { warna: '#dc2626', label: 'Siaga 2 / Siaga 1' }
+    ]
+  });
 
   /* ---------- PCH ---------- */
   layerDSDA({
