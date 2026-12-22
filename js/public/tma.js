@@ -21,66 +21,70 @@ function renderTMACards() {
     const debitAir = typeof pos.debit !== 'undefined' ? `${pos.debit} m³/dtk` : '-';
 
     const card = document.createElement('div');
-    card.className = `glass-panel rounded-3xl p-6 sm:p-8 border ${statusMeta.border} shadow-lg transition-all hover:shadow-2xl relative overflow-hidden`;
+    card.className = `glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-6 border ${statusMeta.border} shadow-md sm:shadow-lg transition-all hover:shadow-xl relative overflow-hidden flex flex-col justify-between h-full`;
 
     card.innerHTML = `
-      <!-- Status Badge Top -->
-      <div class="flex items-start justify-between gap-2 pb-4 border-b border-slate-100">
-        <div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">${escapeHtml(pos.sungai)}</span>
-            <span class="text-[9px] font-mono font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md border border-slate-200">${escapeHtml(kodeStasiun)}</span>
+      <div>
+        <!-- Status Badge Top -->
+        <div class="flex items-start justify-between gap-2 pb-3.5 border-b border-slate-100">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">${escapeHtml(pos.sungai)}</span>
+              <span class="text-[9px] font-mono font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md border border-slate-200">${escapeHtml(kodeStasiun)}</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-black text-jabar-navy mt-1 leading-snug">${escapeHtml(pos.namaPos)}</h3>
           </div>
-          <h3 class="text-xl sm:text-2xl font-black text-jabar-navy mt-1">${escapeHtml(pos.namaPos)}</h3>
-        </div>
-        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full ${statusMeta.bg} ${statusMeta.badgeColor} text-xs font-black uppercase tracking-wider flex-shrink-0">
-          <span class="w-2 h-2 rounded-full ${statusMeta.indicator}"></span>
-          <span>${escapeHtml(pos.status)}</span>
-        </div>
-      </div>
-
-      <!-- Main Elevation Gauge Display -->
-      <div class="py-6 flex items-baseline justify-between gap-4">
-        <div>
-          <p class="text-xs font-bold text-slate-400 uppercase">Tinggi Muka Air (TMA)</p>
-          <div class="flex items-baseline gap-2 mt-1">
-            <span class="text-5xl sm:text-6xl font-black ${statusMeta.textColor} tracking-tight">${escapeHtml(pos.tinggi)}</span>
-            <span class="text-xl font-bold text-slate-500">cm</span>
+          <div class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full ${statusMeta.bg} ${statusMeta.badgeColor} text-[11px] sm:text-xs font-black uppercase tracking-wider flex-shrink-0">
+            <span class="w-2 h-2 rounded-full ${statusMeta.indicator}"></span>
+            <span>${escapeHtml(pos.status)}</span>
           </div>
-          <p class="text-[11px] font-semibold text-slate-500 mt-1">
-            Estimasi Debit: <span class="font-bold text-jabar-navy">${escapeHtml(debitAir)}</span>
-          </p>
         </div>
 
-        <!-- Mini Weather & Telemetry Info -->
-        <div class="text-right text-xs space-y-1.5">
-          <p class="font-bold text-slate-700 flex items-center justify-end gap-1">
-            <i class="ph-bold ph-cloud-sun text-sky-500"></i>
-            <span>${escapeHtml(pos.kondisiCuaca || 'Berawan')}</span>
-          </p>
-          <p class="text-[11px] text-slate-500">Unit: <span class="font-semibold text-slate-800">${escapeHtml(pos.petugasPiket || 'Telemetri AWLR')}</span></p>
-          ${pos.koordinatPos ? `<p class="text-[10px] font-mono text-slate-400"><i class="ph-fill ph-map-pin text-rose-500"></i> ${escapeHtml(pos.koordinatPos)}</p>` : ''}
+        <!-- Main Elevation Gauge Display -->
+        <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+          <div>
+            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">Tinggi Muka Air (TMA)</p>
+            <div class="flex items-baseline gap-1.5 mt-0.5">
+              <span class="text-4xl sm:text-5xl font-black ${statusMeta.textColor} tracking-tight tabular-nums">${escapeHtml(pos.tinggi)}</span>
+              <span class="text-base sm:text-lg font-bold text-slate-500">cm</span>
+            </div>
+            <p class="text-[11px] font-semibold text-slate-500 mt-1">
+              Estimasi Debit: <span class="font-bold text-jabar-navy tabular-nums">${escapeHtml(debitAir)}</span>
+            </p>
+          </div>
+
+          <!-- Mini Weather & Telemetry Info -->
+          <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl px-3 py-2.5 text-xs space-y-1 sm:text-right sm:min-w-[175px]">
+            <p class="font-bold text-slate-700 flex items-center sm:justify-end gap-1.5">
+              <i class="ph-bold ph-cloud-sun text-sky-500 shrink-0"></i>
+              <span>${escapeHtml(pos.kondisiCuaca || 'Berawan')}</span>
+            </p>
+            <p class="text-[11px] text-slate-500">Unit: <span class="font-semibold text-slate-800">${escapeHtml(pos.petugasPiket || 'Telemetri AWLR')}</span></p>
+            ${pos.koordinatPos ? `<p class="text-[10px] font-mono text-slate-400 truncate"><i class="ph-fill ph-map-pin text-rose-500"></i> ${escapeHtml(pos.koordinatPos)}</p>` : ''}
+          </div>
         </div>
       </div>
 
-      <!-- Progress Meter Bar -->
-      <div class="space-y-1.5">
-        <div class="flex justify-between text-[11px] font-semibold text-slate-500">
-          <span>Level Tampungan: ${persentase}%</span>
-          <span>Batas Siaga 4: ${ambang.siaga4 ?? '-'} cm | Siaga 1: ${ambang.siaga1 ?? '-'} cm</span>
+      <div>
+        <!-- Progress Meter Bar -->
+        <div class="space-y-1.5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 text-[11px] font-semibold text-slate-500">
+            <span>Level Tampungan: <strong class="text-slate-700 tabular-nums">${persentase}%</strong></span>
+            <span class="text-[10px] sm:text-[11px] text-slate-400 tabular-nums">Siaga 4: ${ambang.siaga4 ?? '-'} cm &bull; Siaga 1: ${ambang.siaga1 ?? '-'} cm</span>
+          </div>
+          <div class="w-full h-2.5 sm:h-3 rounded-full bg-slate-100 overflow-hidden p-0.5 border border-slate-200">
+            <div class="h-full rounded-full transition-all duration-700 ${statusMeta.barColor}" style="width: ${persentase}%"></div>
+          </div>
         </div>
-        <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden p-0.5 border border-slate-200">
-          <div class="h-full rounded-full transition-all duration-700 ${statusMeta.barColor}" style="width: ${persentase}%"></div>
-        </div>
-      </div>
 
-      <!-- Card Footer: Last Update -->
-      <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-400">
-        <span class="flex items-center gap-1.5 text-sky-600 font-bold">
-          <i class="ph-bold ph-broadcast text-sky-500"></i>
-          <span>Pos Telemetri AWLR</span>
-        </span>
-        <span>Update: <strong class="text-slate-600">${formatTanggalIndo(pos.lastUpdate)}</strong></span>
+        <!-- Card Footer: Last Update -->
+        <div class="mt-4 sm:mt-5 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span class="flex items-center gap-1.5 text-sky-600 font-bold">
+            <i class="ph-bold ph-broadcast text-sky-500"></i>
+            <span>Pos Telemetri AWLR</span>
+          </span>
+          <span>Update: <strong class="text-slate-600">${formatTanggalIndo(pos.lastUpdate)}</strong></span>
+        </div>
       </div>
     `;
 
@@ -161,11 +165,12 @@ const tmaModernOverlayPlugin = {
         ctx.lineTo(chartArea.right, yPos);
         ctx.stroke();
 
-        // Label Ambang Siaga 4
+        // Label Ambang Siaga 4 (terjepit aman di dalam area grafik agar tidak terpotong di HP)
         const labelText = `Batas Siaga 4 (${activePos.namaPos}): ${siaga4Val} cm`;
         ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
         const textWidth = ctx.measureText(labelText).width;
-        const boxX = chartArea.right - textWidth - 16;
+        const boxWidth = Math.min(textWidth + 12, Math.max(80, chartArea.right - chartArea.left - 8));
+        const boxX = Math.max(chartArea.left + 4, chartArea.right - boxWidth - 4);
         const boxY = Math.max(chartArea.top + 4, yPos - 20);
 
         ctx.fillStyle = 'rgba(254, 242, 242, 0.92)';
@@ -173,12 +178,12 @@ const tmaModernOverlayPlugin = {
         ctx.setLineDash([]);
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.roundRect(boxX, boxY, textWidth + 12, 17, 6);
+        ctx.roundRect(boxX, boxY, boxWidth, 17, 6);
         ctx.fill();
         ctx.stroke();
 
         ctx.fillStyle = '#dc2626';
-        ctx.fillText(labelText, boxX + 6, boxY + 12);
+        ctx.fillText(labelText, boxX + 6, boxY + 12, boxWidth - 12);
         ctx.restore();
       }
     }
