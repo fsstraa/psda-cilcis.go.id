@@ -61,6 +61,12 @@ body.embed-mode #menu:not(.tutup) ~ #peta #tombol-menu-embed{left:12px}
 #menu summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;margin-right:4px}
 #menu details[open]>summary::after{transform:rotate(45deg)}
 #menu details[open]>summary{background:var(--aktif)}
+.menu-aksi-wrap{border-bottom:1px solid var(--line)}
+.menu-aksi{width:100%;border:0;background:transparent;cursor:pointer;padding:12px 14px;font-family:inherit;font-size:inherit;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:10px;text-align:left;transition:background .15s}
+.menu-aksi:hover{background:var(--aktif)}
+.menu-aksi .ik{width:30px;height:30px;border-radius:6px;background:var(--aktif);color:var(--biru);display:grid;place-items:center;flex:none}
+.menu-aksi .nm{flex:1}
+.menu-aksi .aksi-badge{font-size:.7rem;font-weight:700;color:#fff;background:var(--biru);border-radius:999px;padding:2px 9px}
 .daftar{padding:6px 14px 12px 54px}
 .item{display:flex;align-items:center;gap:8px;padding:5px 0}
 .item label{display:flex;align-items:center;gap:9px;cursor:pointer;flex:1;line-height:1.3}

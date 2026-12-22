@@ -107,7 +107,7 @@ $hero = $siteData['hero'] ?? [
   <script src="js/data.js?v=20261211-coords"></script>
   <script src="js/public/core.js?v=20261210-tiket001"></script>
   <script src="js/public/beranda.js?v=20261207-clean"></script>
-  <script src="js/public/tma.js?v=20261222-tma-ui"></script>
+  <script src="js/public/tma.js?v=20261222-peta-tma"></script>
   <script src="js/public/profil-wilayah.js?v=20261209-peg-smooth"></script>
   <script src="js/public/berita.js?v=20261207-clean"></script>
   <script src="js/public/layanan.js?v=20261210-daily001"></script>

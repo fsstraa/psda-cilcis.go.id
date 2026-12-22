@@ -42,7 +42,7 @@ require_once __DIR__ . '/config.php';
           Beranda
         </button>
         <button onclick="switchPublicView('tma')" data-view-target="tma" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-sky-600 hover:bg-white transition-all flex items-center gap-1.5">
-          <span>Data TMA</span>
+          <span>Peta &amp; TMA</span>
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
         </button>
         <button onclick="switchPublicView('profil')" data-view-target="profil" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-sky-600 hover:bg-white transition-all">
@@ -76,7 +76,7 @@ require_once __DIR__ . '/config.php';
   <div id="mobileNavMenu" class="hidden lg:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-2 shadow-xl">
     <button onclick="switchPublicView('beranda'); toggleMobileNav();" data-view-target="beranda" class="mobile-nav-link block w-full text-left py-2 text-sm font-semibold text-slate-700 hover:text-sky-600 border-b border-slate-100">Beranda</button>
     <button onclick="switchPublicView('tma'); toggleMobileNav();" data-view-target="tma" class="mobile-nav-link block w-full text-left py-2 text-sm font-semibold text-slate-700 hover:text-sky-600 border-b border-slate-100 flex items-center justify-between">
-      <span>Monitoring TMA Real-Time</span>
+      <span>Peta &amp; TMA</span>
       <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
     </button>
     <button onclick="switchPublicView('profil'); toggleMobileNav();" data-view-target="profil" class="mobile-nav-link block w-full text-left py-2 text-sm font-semibold text-slate-700 hover:text-sky-600 border-b border-slate-100">Profil & Struktur Pegawai</button>

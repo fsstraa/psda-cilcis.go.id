@@ -38,11 +38,11 @@ window.KONFIG = {
       { id: 'sungai',         nama: 'Sungai' }
     ]},
     { id: 'hidrologi', ikon: 'drop', nama: 'Hidrologi', ket: 'sumber: Dinas & BBWS', isi: [
-      { id: 'tma-realtime', nama: 'TMA Real-Time', ket: 'Katulampa, Empang, Depok, Bekasi' },
       { id: 'pch',          nama: 'PCH', ket: 'Pos Curah Hujan' },
       { id: 'pda',          nama: 'PDA', ket: 'Pos Duga Air' },
       { id: 'ch-satelit',   nama: 'CH Satelit' }
     ]},
+    { id: 'status-tma', ikon: 'chart', nama: 'STATUS TMA', jenis: 'aksi-status-tma', ket: 'Grafik hidrograf & status TMA real-time' },
     { id: 'irigasi', ikon: 'canal', nama: 'Irigasi', isi: [
       { id: 'bendung',          nama: 'Bendung' },
       { id: 'saluran-irigasi',  nama: 'Saluran Irigasi' },

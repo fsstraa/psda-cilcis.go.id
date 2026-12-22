@@ -57,7 +57,8 @@ document.getElementById('kaki-sumber').title = ID.sumber || '';   // teks lengka
     lake:   '<ellipse cx="12" cy="12" rx="9" ry="5.5"/><path d="M7 12c2-1.5 3 1.500 5 0s3 1.500 5 0"/>',
     grid:   '<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',
     map:    '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
-    cube:   '<path d="M12 3 4 7.500v9L12 21l8-4.500v-9L12 3zM4 7.500l8 4.500 8-4.500M12 12v9"/>'
+    cube:   '<path d="M12 3 4 7.500v9L12 21l8-4.500v-9L12 3zM4 7.500l8 4.500 8-4.500M12 12v9"/>',
+    chart:  '<path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/>'
   };
   const ikon = (n) => `<span class="ik"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKON[n] || IKON.layers}</svg></span>`;
 
@@ -89,6 +90,9 @@ document.getElementById('kaki-sumber').title = ID.sumber || '';   // teks lengka
     const nyala = {};
     el.querySelectorAll('input[data-layer]').forEach((k) => { nyala[k.dataset.layer] = k.checked; });
     el.innerHTML = K.menu.map((g) => {
+      if (g.jenis === 'aksi-status-tma') {
+        return `<div class="menu-aksi-wrap"><button type="button" class="menu-aksi" data-action="open-status-tma">${ikon(g.ikon)}<span class="nm">${g.nama}</span><span class="aksi-badge">Grafik</span></button></div>`;
+      }
       const buka = (g.id in terbuka) ? terbuka[g.id] : g.buka;
       return `<details data-id="${g.id}"${buka ? ' open' : ''}><summary>${ikon(g.ikon)}<span class="nm">${g.nama}</span><span class="jml"></span></summary>${isiMenu(g)}</details>`;
     }).join('');
@@ -124,6 +128,16 @@ document.getElementById('kaki-sumber').title = ID.sumber || '';   // teks lengka
     if (!ly) return;
     if (t.checked) ly.addTo(peta); else peta.removeLayer(ly);
     ringkas();
+  });
+
+  document.getElementById('menu').addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-action="open-status-tma"]') : null;
+    if (!btn) return;
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage('open-status-tma', '*');
+    } else {
+      window.location.href = '../#tma';
+    }
   });
 
   const isEmbed = new URLSearchParams(window.location.search).get('embed') === '1' || window.self !== window.top;
@@ -1198,15 +1212,7 @@ async function bacaShp(base, namaDI) {
   window.addEventListener('message', (e) => {
     if (e && e.data === 'refresh-webgis-tma') muatTMARealtimeLayer();
   });
-  Fitur.daftar('tma-realtime', tmaLiveLayer, true, {
-    judul: 'TMA Real-Time (BBWS & DSDA)',
-    isi: [
-      { warna: '#10b981', label: 'Normal' },
-      { warna: '#0284c7', label: 'Siaga 4' },
-      { warna: '#f59e0b', label: 'Siaga 3' },
-      { warna: '#dc2626', label: 'Siaga 2 / Siaga 1' }
-    ]
-  });
+  tmaLiveLayer.addTo(peta);
 
   /* ---------- PCH ---------- */
   layerDSDA({

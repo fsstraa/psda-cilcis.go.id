@@ -399,3 +399,36 @@ function ensureWebGISTMAReady() {
   } catch (_) {}
 }
 
+function openStatusTmaModal() {
+  const modal = document.getElementById('statusTmaModal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  renderTMACards();
+  requestAnimationFrame(() => {
+    initTMAChart();
+  });
+}
+
+function closeStatusTmaModal() {
+  const modal = document.getElementById('statusTmaModal');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+window.addEventListener('message', (e) => {
+  if (e && e.data === 'open-status-tma') {
+    openStatusTmaModal();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const modal = document.getElementById('statusTmaModal');
+    if (modal && !modal.classList.contains('hidden')) {
+      closeStatusTmaModal();
+    }
+  }
+});
+
